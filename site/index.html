@@ -83,6 +83,12 @@ main{padding:20px 0 40px}
 .when{background:var(--accent);color:#fff;border-radius:8px;padding:10px 12px;font-size:13px;display:flex;flex-direction:column;gap:4px}
 .when span{opacity:.9;font-size:12px}
 .warn{color:var(--warn)}
+.row.act{cursor:default}.row.act:hover{background:none}
+.t2{font-size:13px;line-height:1.45}
+.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.one.x{white-space:normal}
+.atag{font-size:11px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:4px;margin-right:6px;color:#fff}
+.a-now{background:var(--up)} .a-lim{background:var(--accent)} .a-wait{background:var(--warn)} .a-in{background:var(--up)} .a-out{background:var(--muted)}
+@media (max-width:860px){.t2{white-space:normal;grid-column:1/-1}}
 .flash{background:var(--accent);color:#fff;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:13px}
 .reason{font-size:13px;background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:8px 10px;margin:0}
 .sm{font-size:12px}
@@ -288,9 +294,20 @@ function renderToday(){
       <div class="kpi"><div class="k">Страх / жадность</div><div class="v">${fg.now??"—"} <span class="muted sm">${esc(fg.label||"")}</span></div></div>
       <div class="kpi"><div class="k">Голосовали</div><div class="v">${agents.length} ИИ</div></div>
     </div></section>`;
-  const pr=j.previous_review||[];
-  if(pr.length)h+=`<div class="h"><h2>Что изменилось</h2><span class="muted">с отчёта ${esc(r.prev_id||"")}</span></div>
-    <div class="mini">${pr.map(x=>{const v=RV[x.status]||["•",""];return `<div class="it"><b class="${v[1]}">${v[0]} ${esc(x.symbol)}</b><span class="${v[1]}">${esc(x.status)}</span> — ${esc(x.reason)}</div>`}).join("")}</div>`;
+  // ПЛАН ДЕЙСТВИЙ: что делать прямо сейчас
+  const sid=p=>`${r.id}-${p.symbol}-${p.action}`, now=Date.now();
+  const acts=r.plan.map(p=>{const s=SIG.find(x=>x.id===sid(p));let st=s?.status;
+    const tag=st==="active"?["В ПОЗИЦИИ","a-in"]:st==="tp"?["ЦЕЛЬ 1 ✓","a-in"]:st==="stopped"?["СТОП","a-out"]:st==="expired"?["ОТМЕНЕНА","a-out"]:
+      p.entry_mode==="now"?["ВХОДИТЬ СЕЙЧАС","a-now"]:p.entry_mode==="trigger"?["ЖДАТЬ ТРИГГЕР","a-wait"]:["ЛИМИТКА","a-lim"];
+    return {p,tag,text:p.when||MODE[p.entry_mode]||"",until:p.valid_until}});
+  SIG.filter(s=>s.status==="active"&&!r.plan.some(p=>sid(p)===s.id)).forEach(s=>acts.unshift({p:s,tag:["В ПОЗИЦИИ","a-in"],
+    text:`Открыта по сигналу ${dt(s.created_ms)}: стоп ${fmt(s.stop)}, цель ${fmt(s.targets[0])}`,until:null}));
+  if(acts.length)h+=`<div class="h"><h2>План действий</h2><span class="muted">что делать прямо сейчас</span></div><div class="rows">
+    ${acts.map(a=>{const l=a.p.action!=="short";return `<div class="row act"><span class="s">${esc(a.p.symbol)}</span><span class="pill ${l?"p-long":"p-short"}">${l?"LONG":"SHORT"}</span>
+      <span class="t2"><span class="atag ${a.tag[1]}">${a.tag[0]}</span> ${esc(a.text)}</span><span class="mono muted sm">${a.until?"до "+esc(a.until.slice(5).replace("-",".")):""}</span></div>`}).join("")}</div>`;
+  const pr=(j.previous_review||[]).slice().sort((a,b)=>(a.status==="в силе")-(b.status==="в силе"));
+  if(pr.length)h+=`<div class="h"><h2>Что изменилось</h2><span class="muted">с отчёта ${esc(r.prev_id||"")} · нажми, чтобы раскрыть</span></div>
+    <div class="mini">${pr.map(x=>{const v=RV[x.status]||["•",""];return `<div class="it one"><b class="${v[1]}">${v[0]} ${esc(x.symbol)} · ${esc(x.status)}</b> ${esc(x.reason)}</div>`}).join("")}</div>`;
   const mounts=[];
   if(n){h+=`<div class="h"><h2>Сделки дня</h2><span class="muted">прошли голосование и риск-фильтр</span></div>`;
     r.plan.forEach(p=>{const t=tradeCard(p,{agents,ts:r.ts});h+=t.html;mounts.push(t.mount)})}
@@ -308,7 +325,7 @@ function renderToday(){
   <div class="box"><p><b>BTC:</b> ${esc(j.btc_outlook)}</p><p><b>Риск:</b> ${esc(j.risk_note)}</p>
     <details><summary class="muted sm" style="cursor:pointer">Полная сводка рынка</summary><p style="margin-top:8px">${esc(j.market_summary)}</p></details></div>`;
   const v=$("#v-today");v.innerHTML=h;mounts.forEach(m=>m(v));
-  $$(".clamp",v).forEach(e=>e.onclick=()=>e.classList.toggle("x"));
+  $$(".clamp,.one",v).forEach(e=>e.onclick=()=>e.classList.toggle("x"));
   expander(v=>$("#near",v)||v,(i,slot)=>{const t=tradeCard(near[i],{rejected:true,agents,ts:r.ts});slot.innerHTML=t.html;t.mount(slot)})(v);
   if(!n&&near.length)$("#near .row",v).click();
 }
