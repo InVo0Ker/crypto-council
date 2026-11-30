@@ -80,6 +80,10 @@ main{padding:20px 0 40px}
 .vote{font-size:11px;padding:2px 6px;border-radius:4px;background:var(--sunk);color:var(--muted)}
 .vote.on{background:var(--accent);color:#fff}
 .how{font-size:13px;margin:0}
+.when{background:var(--accent);color:#fff;border-radius:8px;padding:10px 12px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.when span{opacity:.9;font-size:12px}
+.warn{color:var(--warn)}
+.flash{background:var(--accent);color:#fff;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:13px}
 .reason{font-size:13px;background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:8px 10px;margin:0}
 .sm{font-size:12px}
 details.more{border-top:1px solid var(--line)}
@@ -158,6 +162,8 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const TT={scalp:"Скальпинг · минуты–часы",intraday:"Интрадей · в течение дня",swing:"Свинг · 2–10 дней",position:"Позиционная · недели",spot:"Спот · недели–месяцы"};
 const ttype=p=>TT[p.trade_type]?p.trade_type:({spot_long:"spot",swing:"swing",early_alts:"swing",futures:"intraday"}[p.basket]||"swing");
 const mkt=p=>p.market||(p.action==="short"||(p.leverage||1)>1?"futures":"spot");
+const MODE={now:"Входить сейчас",limit:"Выставить лимитки в зоне входа и ждать",trigger:"Ждать триггер — пока не входить"};
+const RV={"в силе":["✔","up"],"изменена":["✎","warn"],"отменена":["✕","down"],"сработала":["🎯","up"]};
 const REG={risk_on:["Risk-on","up"],neutral:["Нейтрально",""],risk_off:["Risk-off","down"]};
 const fmt=x=>{if(x==null||x===""||isNaN(x))return"—";x=+x;const a=Math.abs(x);return a>=1000?x.toLocaleString("ru-RU",{maximumFractionDigits:0}):a>=1?String(+x.toPrecision(5)):String(+x.toPrecision(4))};
 const pct=x=>x==null?"—":`<span class="${x>=0?"up":"down"}">${x>0?"+":""}${(+x).toFixed(1)}%</span>`;
@@ -231,6 +237,7 @@ function tradeCard(p,{rejected=false,agents=[],ts}={}){
    <div class="trade-b">
      <div class="chart" id="${id}"></div>
      <div class="side">
+       ${!rejected&&(p.when||p.valid_until)?`<div class="when"><b>⏰ ${esc(p.when||MODE[p.entry_mode]||"")}</b>${p.valid_until?`<span>Действует до <b class="mono">${esc(p.valid_until)}</b></span>`:""}</div>`:""}
        <dl class="lv">
          <dt>Вход</dt><dd>${fmt(lo(p.entry))} – ${fmt(hi(p.entry))}</dd>
          <dt>Стоп</dt><dd class="down">${fmt(p.stop)} <span class="muted">−${p.stop_pct??"?"}%</span></dd>
@@ -271,7 +278,8 @@ function renderToday(){
   const near=r.rejected.filter(x=>(x.votes_checked||[]).length>=r.min_votes).sort((a,b)=>(b.confidence||0)-(a.confidence||0));
   const reg=REG[j.market_regime]||["—",""],fg=c.fear_greed||{};
   const word=n===1?"сделку":n<5?"сделки":"сделок";
-  let h=`<section class="verdict ${n?"v-go":"v-no"}">
+  let h=r.reason?`<div class="flash">⚡ Внеплановый анализ: ${esc(r.reason)}</div>`:"";
+  h+=`<section class="verdict ${n?"v-go":"v-no"}">
     <div><div class="state">Решение совета ИИ · ${esc(r.id)}</div>
       <h1>${n?`Входим: ${n} ${word}`:"Сегодня не входим"}</h1><p>${esc(j.headline)}</p></div>
     <div class="kpis">
@@ -280,6 +288,9 @@ function renderToday(){
       <div class="kpi"><div class="k">Страх / жадность</div><div class="v">${fg.now??"—"} <span class="muted sm">${esc(fg.label||"")}</span></div></div>
       <div class="kpi"><div class="k">Голосовали</div><div class="v">${agents.length} ИИ</div></div>
     </div></section>`;
+  const pr=j.previous_review||[];
+  if(pr.length)h+=`<div class="h"><h2>Что изменилось</h2><span class="muted">с отчёта ${esc(r.prev_id||"")}</span></div>
+    <div class="mini">${pr.map(x=>{const v=RV[x.status]||["•",""];return `<div class="it"><b class="${v[1]}">${v[0]} ${esc(x.symbol)}</b><span class="${v[1]}">${esc(x.status)}</span> — ${esc(x.reason)}</div>`}).join("")}</div>`;
   const mounts=[];
   if(n){h+=`<div class="h"><h2>Сделки дня</h2><span class="muted">прошли голосование и риск-фильтр</span></div>`;
     r.plan.forEach(p=>{const t=tradeCard(p,{agents,ts:r.ts});h+=t.html;mounts.push(t.mount)})}
@@ -291,7 +302,7 @@ function renderToday(){
     h+=`</div>`}
   const wl=j.watchlist||[],av=j.avoid||[];
   h+=`<div class="h"><h2>Остальное</h2></div><div class="cols">
-    <div class="mini"><h3>⏳ Ждём сигнала</h3>${wl.map(w=>`<div class="it clamp"><b>${esc(w.symbol)}</b>${esc(w.trigger)}</div>`).join("")||'<div class="it muted">—</div>'}</div>
+    <div class="mini"><h3>⏳ Ждём сигнала · сторож проверяет каждый час</h3>${wl.map(w=>`<div class="it"><b>${esc(w.symbol)}</b>${w.action?`<span class="${w.action==="short"?"down":"up"}">${w.action==="short"?"▼":"▲"}</span> `:""}${esc(w.trigger)}${w.valid_until?` <span class="muted sm">· до ${esc(w.valid_until)}</span>`:""}${w.then?`<div class="muted sm clamp">👉 ${esc(w.then)}</div>`:""}</div>`).join("")||'<div class="it muted">—</div>'}</div>
     <div class="mini"><h3>⛔ Не трогать</h3>${av.map(w=>`<div class="it clamp"><b>${esc(w.symbol)}</b>${esc(w.reason)}</div>`).join("")||'<div class="it muted">—</div>'}</div></div>
   <div class="h"><h2>Рынок коротко</h2></div>
   <div class="box"><p><b>BTC:</b> ${esc(j.btc_outlook)}</p><p><b>Риск:</b> ${esc(j.risk_note)}</p>

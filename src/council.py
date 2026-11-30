@@ -17,7 +17,7 @@ def _prompt(name: str, **kw) -> str:
     return text
 
 
-def build_package(ctx: dict, scr: dict, news: list[dict], track_stats: dict | None) -> str:
+def build_package(ctx: dict, scr: dict, news: list[dict], track_stats: dict | None, prev: dict | None = None) -> str:
     j = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
     parts = [
         "## РЫНОК\n" + j(ctx),
@@ -27,6 +27,8 @@ def build_package(ctx: dict, scr: dict, news: list[dict], track_stats: dict | No
         + "\n".join(j(c) for c in scr["coins"].values()),
         "## НОВОСТИ ЗА 24Ч\n" + "\n".join(f"- [{n['time']} {n['src']}] {n['title']}" for n in news),
     ]
+    if prev:
+        parts.append("## ПРОШЛЫЙ ОТЧЁТ (что совет советовал в прошлый раз — разбери в previous_review)\n" + j(prev))
     if track_stats:
         parts.append("## ТОЧНОСТЬ СОВЕТА ПО ПРОШЛЫМ СИГНАЛАМ\n" + j(track_stats))
     return "\n\n".join(parts)

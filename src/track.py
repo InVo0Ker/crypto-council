@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import json
 import time
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from collections import defaultdict
 from pathlib import Path
 
@@ -10,6 +12,15 @@ from .collect import klines
 
 FILE = Path(__file__).resolve().parent.parent / "data" / "signals.json"
 H = 3600_000
+TZ = ZoneInfo("Europe/Kyiv")
+
+
+def kyiv_ms(s) -> int | None:
+    """'YYYY-MM-DD HH:MM' по Киеву → мс; None если не распознано."""
+    try:
+        return int(datetime.strptime(str(s).strip()[:16], "%Y-%m-%d %H:%M").replace(tzinfo=TZ).timestamp() * 1000)
+    except ValueError:
+        return None
 
 
 def load() -> list[dict]:
@@ -30,6 +41,8 @@ def add(sig: list[dict], plan: list[dict], pairs: dict, horizons: dict, report_i
             "entry": p["entry"], "stop": p["stop"], "targets": p["targets"], "rr": p["rr"],
             "confidence": p.get("confidence"), "votes": p["votes_checked"],
             "expires_ms": now + horizons.get(p["basket"], 10) * 24 * H,
+            "valid_until_ms": kyiv_ms(p.get("valid_until")), "when": p.get("when"), "entry_mode": p.get("entry_mode"),
+            "trade_type": p.get("trade_type"),
             "status": "pending" if pairs.get(p["symbol"]) else "untracked", "events": []})
 
 
@@ -48,6 +61,8 @@ def update(sig: list[dict]) -> list[dict]:
         for t, _o, hi, lo, close, _v in ks:
             if t > s["expires_ms"]:
                 break
+            if s["status"] == "pending" and s.get("valid_until_ms") and t > s["valid_until_ms"]:
+                s["status"] = "expired"; s["events"].append([t, "время вышло"]); break
             if s["status"] == "pending" and lo <= hi_e and hi >= lo_e:
                 s["status"], s["entry_px"] = "active", (lo_e + hi_e) / 2
                 s["events"].append([t, "вход"])

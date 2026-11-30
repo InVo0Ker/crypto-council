@@ -32,6 +32,25 @@ def load_env():
                 os.environ.setdefault(k.strip(), v.strip().strip('"'))
 
 
+PK = ("symbol", "action", "trade_type", "entry", "stop", "targets", "confidence", "when", "valid_until")
+
+
+def prev_summary(sig: list[dict]) -> dict | None:
+    """Сжатый прошлый отчёт — память совета между прогонами."""
+    files = sorted((ROOT / "data" / "reports").glob("*.json"))
+    if not files:
+        return None
+    r = json.loads(files[-1].read_text())
+    j, mv = r["council"]["judge"], r["council"]["min_votes"]
+    return {"id": r["id"], "btc_price_then": r["context"]["btc"].get("price"),
+            "plan": [{k: p.get(k) for k in PK} for p in r["plan"]],
+            "near": [{**{k: p.get(k) for k in PK}, "reject": p.get("reject")} for p in r["rejected"]
+                     if len(p.get("votes_checked") or []) >= mv],
+            "watchlist": j.get("watchlist") or [],
+            "open_signals": [{k: s.get(k) for k in ("symbol", "action", "status", "entry", "stop", "targets")}
+                             for s in sig if s["status"] in ("pending", "active")]}
+
+
 def log(msg: str):
     print(f"[{datetime.now(TZ):%H:%M:%S}] {msg}", flush=True)
 
@@ -47,13 +66,18 @@ def main():
     t0 = time.time()
 
     log("Сбор данных…")
+    sig = track.load()
+    prev = prev_summary(sig)
+    if prev:  # монеты из прошлого плана всегда попадают в данные
+        extra = {x["symbol"] for k in ("plan", "near", "watchlist", "open_signals") for x in prev[k] if x.get("symbol")}
+        cfg["universe"]["always_include"] = sorted(set(cfg["universe"]["always_include"]) | extra)
     data = collect.collect_all(cfg)
     log(f"  монет: {len(data['markets'])}, свечи: {len(data['klines'])}, перпы: {len(data['perps'])}, новости: {len(data['news'])}")
     scr = quant.screen(data, cfg)
     ctx = quant.market_context(data, scr)
+    ctx["now_kyiv"] = datetime.now(TZ).strftime("%Y-%m-%d %H:%M")
     log(f"  кандидаты: {json.dumps(scr['baskets'], ensure_ascii=False)}")
 
-    sig = track.load()
     changes = track.update(sig)
     st = track.stats(sig)
 
@@ -63,14 +87,15 @@ def main():
         log(f"Готово за {time.time() - t0:.0f}с (без ИИ)")
         return
 
-    package = council.build_package(ctx, scr, data["news"], st)
+    package = council.build_package(ctx, scr, data["news"], st, prev)
     log(f"Пакет данных для ИИ: {len(package)} символов")
     c = council.run_council(cfg, package, log)
     plan, rejected = risk.apply(c["judge"].get("plan"), c, scr["coins"], cfg)
     log(f"План: {len(plan)} сделок, отсеяно: {len(rejected)}")
 
     rep = {"id": rid, "context": ctx, "baskets": scr["baskets"], "table": scr["table"], "news": data["news"], "council": c, "plan": plan,
-           "rejected": rejected, "changes": changes, "stats": st, "risk_pct": cfg["risk"]["deposit_risk_pct"]}
+           "rejected": rejected, "changes": changes, "stats": st, "risk_pct": cfg["risk"]["deposit_risk_pct"],
+           "reason": os.getenv("RERUN_REASON") or None, "prev_id": prev and prev["id"]}
     msgs = deliver.render(rep)
 
     if not args.dry_run:

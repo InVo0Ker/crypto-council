@@ -36,7 +36,7 @@ def slim(r: dict) -> dict:
     return {"id": r["id"], "ts": ts, "context": r["context"], "table": r.get("table", []),
             "news": r.get("news", [])[:12], "judge": j, "judge_model": c["judge_model"], "min_votes": c["min_votes"],
             "agents": agents, "plan": r["plan"], "rejected": r["rejected"], "stats": r.get("stats") or {},
-            "risk_pct": r.get("risk_pct")}
+            "risk_pct": r.get("risk_pct"), "reason": r.get("reason"), "prev_id": r.get("prev_id")}
 
 
 def _candles(sym: str) -> list | None:

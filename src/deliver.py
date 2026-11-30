@@ -9,7 +9,7 @@ import httpx
 BASKET = {"spot_long": "🏦 Спот (недели–месяцы)", "swing": "🌊 Свинг (дни)",
           "futures": "⚡ Фьючерсы (часы–дни)", "early_alts": "🚀 Ранние альты (высокий риск)"}
 REGIME = {"risk_on": "🟢 risk-on", "neutral": "🟡 нейтрально", "risk_off": "🔴 risk-off"}
-STATUS = {"tp": "✅ цель 1", "stopped": "❌ стоп", "active": "▶️ вход исполнен", "expired": "⌛ не вошли, истёк",
+STATUS = {"tp": "✅ цель 1", "stopped": "❌ стоп", "active": "▶️ вход исполнен", "expired": "⌛ не вошли, время вышло",
           "timeout": "⏱ закрыт по времени"}
 e = lambda x: html.escape(str(x if x is not None else ""))
 
@@ -57,6 +57,7 @@ def trade_label(p) -> str:
 
 
 SEP = lambda t: f"<b>━━━ {t} ━━━</b>"
+MODE = {"now": "входить сейчас", "limit": "выставить лимитки в зоне входа и ждать", "trigger": "ждать триггер"}
 BNAME = {"spot_long": "спот", "swing": "свинг", "futures": "фьючерс", "early_alts": "ранний альт"}
 
 
@@ -73,11 +74,19 @@ def render(rep: dict) -> list[str]:
     m1 = [f"<b>📊 CRYPTO COUNCIL · {e(rep['id'])}</b>",
           f"{REGIME.get(j.get('market_regime'), '')} · Страх/жадность {fg.get('now', '?')} · "
           f"BTC ${fmt_px(ctx['btc'].get('price'))} ({ctx['btc'].get('ch24'):+}%) · BTC.D {g.get('btc_dominance', 0):.1f}%",
-          "", SEP("🧭 ИТОГ ДНЯ"), f"<b>{e(_cut(j.get('headline'), 300))}</b>", ""]
+          *([f"⚡ <b>Внеплановый анализ:</b> {e(rep['reason'])}"] if rep.get("reason") else []),
+          "", SEP("🧭 ИТОГ"), f"<b>{e(_cut(j.get('headline'), 300))}</b>", ""]
+    pr = j.get("previous_review") or []
+    if pr:
+        ICON = {"в силе": "✔️", "изменена": "✏️", "отменена": "✖️", "сработала": "🎯"}
+        m1 += [SEP(f"🔄 ЧТО ИЗМЕНИЛОСЬ С {rep.get('prev_id') or 'ПРОШЛОГО ОТЧЁТА'}")]
+        m1 += [f"{ICON.get(x.get('status'), '•')} <b>{e(x.get('symbol'))}</b> — {e(x.get('status'))}: {e(_cut(x.get('reason'), 160))}" for x in pr[:8]]
+        m1.append("")
     if plan:
         m1.append("<b>✅ Входим:</b>")
         m1 += [f"• <b>{e(p['symbol'])}</b> {_arrow(p['action'])} · {e(trade_label(p))} · "
-               f"{e(p.get('confidence'))}% · {len(p['votes_checked'])}/{len(c['agents'])} ИИ" for p in plan]
+               f"{e(p.get('confidence'))}% · {len(p['votes_checked'])}/{len(c['agents'])} ИИ"
+               + (f"\n  ⏰ {e(_cut(p.get('when'), 200))}" if p.get("when") else "") for p in plan]
     else:
         m1.append("<b>✅ Входим:</b> сегодня нет — ни одна идея не прошла консенсус и риск-фильтр. Ждём.")
     if near:
@@ -86,7 +95,10 @@ def render(rep: dict) -> list[str]:
                f"{_lvl(r)}" for r in near[:4]]
     if j.get("watchlist"):
         m1 += ["", "<b>👀 Ждём сигнала:</b>"]
-        m1 += [f"• <b>{e(w.get('symbol'))}</b> — {e(_cut(w.get('trigger'), 160))}" for w in j["watchlist"][:6]]
+        m1 += [f"• <b>{e(w.get('symbol'))}</b> {_arrow(w.get('action')) if w.get('action') else ''} — {e(_cut(w.get('trigger'), 160))}"
+               + (f" · <i>до {e(w.get('valid_until'))}</i>" if w.get("valid_until") else "")
+               + (f"\n  👉 {e(_cut(w.get('then'), 200))}" if w.get("then") else "") for w in j["watchlist"][:6]]
+        m1.append("<i>Сторож проверяет триггеры каждый час и напишет, когда сработает.</i>")
     if j.get("avoid"):
         m1 += ["", "<b>⛔ Не трогать:</b> " + ", ".join(e(a.get("symbol")) for a in j["avoid"])]
         m1 += [f"• {e(a.get('symbol'))} — {e(_cut(a.get('reason'), 120))}" for a in j["avoid"][:6]]
@@ -95,6 +107,8 @@ def render(rep: dict) -> list[str]:
         lev = f" · плечо x{p['leverage']}" if p["leverage"] > 1 else ""
         m1 += ["", SEP(f"🎯 {p['symbol']} {_arrow(p['action']).upper()}"),
                f"<b>{e(trade_label(p))}</b> · срок {e(p.get('horizon'))}",
+               f"⏰ <b>Когда:</b> {e(_cut(p.get('when'), 250)) or MODE.get(p.get('entry_mode'), '—')}"
+               + (f" · <b>действует до {e(p.get('valid_until'))}</b>" if p.get("valid_until") else ""),
                f"📍 {_lvl(p)}",
                f"📐 R:R {p['rr']} · стоп −{p['stop_pct']}%{lev} · размер ~{p['position_pct_of_deposit']}% депо (риск {rep['risk_pct']}%)",
                f"🗳 {p.get('confidence')}% · за: {e(', '.join(p['votes_checked']))}",

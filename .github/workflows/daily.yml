@@ -1,7 +1,8 @@
 name: daily
 on:
   schedule:
-    - cron: "0 6,18 * * *"   # 08:00 и 20:00 по Киеву (зимой; летом 09:00 и 21:00)
+    - cron: "0 6,18 * * *"   # полный совет: 08:00 и 20:00 по Киеву (летом 09:00 и 21:00)
+    - cron: "30 * * * *"     # сторож каждый час: цены, триггеры, резкие движения
   workflow_dispatch:
     inputs:
       site_only:
@@ -25,9 +26,21 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: npm i -g @anthropic-ai/claude-code && pip install -r requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Сторож
+        id: watch
+        if: ${{ github.event.schedule == '30 * * * *' }}
+        run: python -m src.watch
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Нужен ли совет
+        id: need
+        run: echo "council=${{ (github.event_name == 'workflow_dispatch' && !inputs.site_only) || github.event.schedule == '0 6,18 * * *' || steps.watch.outputs.rerun == 'true' }}" >> "$GITHUB_OUTPUT"
+      - if: ${{ steps.need.outputs.council == 'true' }}
+        run: npm i -g @anthropic-ai/claude-code
       - name: Совет ИИ
-        if: ${{ !inputs.site_only }}
+        if: ${{ steps.need.outputs.council == 'true' }}
         run: python -m src.main
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -38,6 +51,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          RERUN_REASON: ${{ steps.watch.outputs.reason }}
       - name: Сохранить отчёт и журнал
         if: always()
         run: |
