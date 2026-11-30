@@ -1,0 +1,62 @@
+# ===== Crypto Council — настройки =====
+
+universe:
+  top_n: 150                 # сколько монет из топа CoinGecko сканировать
+  exclude: [USDT, USDC, DAI, FDUSD, TUSD, USDE, USDS, PYUSD, BUSD, WBTC, WETH, STETH, WSTETH, WEETH, CBBTC, LBTC, BSC-USD, USD1, XAUT, PAXG]
+  always_include: [BTC, ETH, SOL]
+  min_volume_usd: 5000000    # фильтр ликвидности (24ч объём)
+
+screener:
+  per_basket: 5              # сколько кандидатов на корзину отдавать агентам
+
+risk:
+  deposit_risk_pct: 1.0      # риск на сделку, % депозита
+  max_leverage: 5            # потолок плеча для фьючерсов
+  min_rr: 2.0                # минимальное соотношение прибыль/риск к 1-й цели
+  min_confidence: 60         # минимальная уверенность судьи
+  max_stop_pct: {spot_long: 25, swing: 12, futures: 6, early_alts: 30}
+  min_votes: 2               # сколько агентов должно поддержать идею (уменьшается, если агентов меньше)
+
+# Агенты совета. Используются только доступные (есть ключ / установлен CLI).
+# provider: claude_cli — Claude Code CLI на подписке (claude -p), codex_cli — Codex CLI на подписке ChatGPT,
+#           github / gemini / groq / openrouter — бесплатные API. models — фолбэки по порядку.
+agents:
+  - name: Claude
+    provider: claude_cli
+    models: [sonnet]
+    web: true                 # Claude сам ищет в интернете новости/фундаментал по монетам
+  - name: ChatGPT
+    provider: codex_cli
+    models: [default]
+  - name: GPT-4.1
+    provider: github
+    models: [openai/gpt-4.1, openai/gpt-4.1-mini]
+    skip_if: ChatGPT          # не дублировать, если Codex работает
+  - name: Gemini
+    provider: gemini
+    models: [gemini-3.8-flash, gemini-3.5-flash, gemini-flash-latest, gemini-3.1-flash-lite]
+  - name: Nemotron
+    provider: openrouter
+    models: ["nvidia/nemotron-3-ultra-550b-a55b:free", "google/gemma-4-31b-it:free"]
+  - name: GPT-OSS
+    provider: groq
+    models: [openai/gpt-oss-120b, qwen/qwen3.8-27b]
+
+# Судья — первый доступный. Claude сводит всё в итоговый план.
+judge:
+  - {provider: claude_cli, models: [opus, sonnet]}
+  - {provider: gemini, models: [gemini-pro-latest, gemini-3.1-pro-preview, gemini-3.8-flash]}
+  - {provider: github, models: [openai/gpt-4.1]}
+
+critique_round: true         # раунд взаимной критики
+
+news_feeds:
+  - https://www.coindesk.com/arc/outboundfeeds/rss/
+  - https://cointelegraph.com/rss
+  - https://decrypt.co/feed
+  - https://www.theblock.co/rss.xml
+  - https://bitcoinmagazine.com/.rss/full/
+news_max: 35
+
+tracking:
+  horizon_days: {spot_long: 45, swing: 10, futures: 3, early_alts: 21}

@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Crypto Council</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='3' y='3' width='10' height='10' rx='2' transform='rotate(45 8 8)' fill='%232962ff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+:root{
+  --bg:#f3f5f8;--panel:#fff;--sunk:#eef1f5;--ink:#131722;--muted:#5d6675;--line:#e0e3eb;
+  --accent:#2962ff;--up:#089981;--up-soft:#e3f5f1;--down:#f23645;--down-soft:#fde8ea;--warn:#b7791f;--warn-soft:#fdf3e1;
+  --chart-bg:#ffffff;--chart-grid:#f0f3fa;--chart-text:#5d6675;
+  --f:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c0e15;--panel:#131722;--sunk:#1c2030;--ink:#d1d4dc;--muted:#8a92a3;--line:#2a2e39;
+  --accent:#5b8cff;--up:#22ab94;--up-soft:#0f2a26;--down:#f7525f;--down-soft:#33161a;--warn:#e9b44c;--warn-soft:#2f2614;
+  --chart-bg:#131722;--chart-grid:#1e222d;--chart-text:#8a92a3;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c0e15;--panel:#131722;--sunk:#1c2030;--ink:#d1d4dc;--muted:#8a92a3;--line:#2a2e39;
+  --accent:#5b8cff;--up:#22ab94;--up-soft:#0f2a26;--down:#f7525f;--down-soft:#33161a;--warn:#e9b44c;--warn-soft:#2f2614;
+  --chart-bg:#131722;--chart-grid:#1e222d;--chart-text:#8a92a3;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--f)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+h1,h2,h3{margin:0;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;height:52px}
+.brand{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand i{width:9px;height:9px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
+.tabs{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+.tabs button{background:none;border:0;padding:8px 12px;border-radius:6px;color:var(--muted);font-weight:500;white-space:nowrap}
+.tabs button:hover{background:var(--sunk);color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);background:var(--sunk)}
+select{font:inherit;font-size:13px;background:var(--sunk);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:160px}
+main{padding:20px 0 40px}
+.view[hidden]{display:none}
+.h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:28px 0 12px}
+.h h2{font-size:17px}
+.h .muted{font-size:13px}
+.verdict{border-radius:12px;padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:16px 28px;align-items:center;border:1px solid var(--line);background:var(--panel)}
+.verdict .state{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.verdict h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:4px 0 8px}
+.verdict p{margin:0;max-width:70ch}
+.v-go{border-color:transparent;background:var(--up-soft)} .v-go .state,.v-go h1{color:var(--up)}
+.v-no{border-color:transparent;background:var(--warn-soft)} .v-no .state,.v-no h1{color:var(--warn)}
+.kpis{display:grid;grid-template-columns:repeat(2,auto);gap:10px 24px}
+.kpi .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.kpi .v{font-family:var(--mono);font-weight:600;font-size:15px}
+.up{color:var(--up)} .down{color:var(--down)}
+.trade{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.trade-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+.trade-h .sym{font-size:20px;font-weight:700;margin-right:4px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:5px;white-space:nowrap}
+.p-long{background:var(--up-soft);color:var(--up)} .p-short{background:var(--down-soft);color:var(--down)}
+.p-type{background:var(--sunk);color:var(--ink)} .p-warn{background:var(--warn-soft);color:var(--warn)}
+.sp{flex:1}
+.tf{display:flex;gap:2px;background:var(--sunk);border-radius:6px;padding:2px}
+.tf button{border:0;background:none;padding:3px 9px;border-radius:4px;font-size:12px;color:var(--muted);font-family:var(--mono)}
+.tf button[aria-pressed="true"]{background:var(--panel);color:var(--ink)}
+.trade-b{display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.chart{height:380px;position:relative;background:var(--chart-bg)}
+.chart .src{position:absolute;left:10px;top:8px;z-index:3;font-size:11px;color:var(--chart-text);pointer-events:none}
+.chart .nod{height:100%;display:grid;place-items:center;color:var(--muted)}
+.side{border-left:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+.lv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin:0}
+.lv dt{color:var(--muted)} .lv dd{margin:0;text-align:right;font-family:var(--mono)}
+.conf{height:6px;border-radius:3px;background:var(--sunk);position:relative;overflow:hidden}
+.conf i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:3px}
+.conf::after{content:"";position:absolute;left:60%;top:0;bottom:0;width:2px;background:var(--ink);opacity:.45}
+.votes{display:flex;gap:4px;flex-wrap:wrap}
+.vote{font-size:11px;padding:2px 6px;border-radius:4px;background:var(--sunk);color:var(--muted)}
+.vote.on{background:var(--accent);color:#fff}
+.how{font-size:13px;margin:0}
+.reason{font-size:13px;background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:8px 10px;margin:0}
+.sm{font-size:12px}
+details.more{border-top:1px solid var(--line)}
+details.more summary{padding:10px 16px;cursor:pointer;color:var(--muted);font-size:13px}
+details.more .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;padding:0 16px 16px;font-size:13px}
+details.more b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
+.rows{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:64px 64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 16px;border:0;border-top:1px solid var(--line);background:none;width:100%;text-align:left}
+.rows>.row:first-child{border-top:0}
+.row:hover,.row.open{background:var(--sunk)}
+.row .s{font-weight:700}
+.row .t{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot{padding:12px;background:var(--sunk)}
+.slot .trade{margin:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mini{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 0}
+.mini h3{font-size:13px;padding:10px 16px 6px;color:var(--muted);font-weight:600}
+.mini .it{padding:8px 16px;border-top:1px solid var(--line);font-size:13px}
+.mini .it b{margin-right:6px}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.clamp.x{display:block}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.box p{margin:0 0 8px} .box p:last-child{margin:0}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;background:var(--panel);position:sticky;top:0;z-index:1}
+.tbl{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:70vh}
+td.c,th.c{text-align:center}
+.agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.agent{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13px}
+.agent h3{font-size:15px;display:flex;gap:8px;align-items:center}
+.agent .m{font-size:11px;color:var(--muted);margin:2px 0 8px;font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile .v{font:600 22px var(--mono)}
+.tile .k{font-size:12px;color:var(--muted)}
+th[data-k]{cursor:pointer} th[data-k]:hover{color:var(--ink)}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
+.filters input{font:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px;color:var(--ink);min-width:0;flex:1 1 140px;max-width:220px}
+.chipf{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 10px;font-size:12px}
+.chipf[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.disc{font-size:12px;color:var(--muted);margin-top:36px;text-align:center}
+@media (max-width:860px){
+  .trade-b{grid-template-columns:1fr} .side{border-left:0;border-top:1px solid var(--line)}
+  .chart{height:300px} .verdict{grid-template-columns:1fr} .cols{grid-template-columns:1fr}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))} details.more .g{grid-template-columns:1fr}
+  .row{grid-template-columns:52px 60px minmax(0,1fr);row-gap:2px} .row>:last-child{grid-column:1/-1}
+  .brand span{display:none} header .wrap{gap:4px 8px;height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:6px}
+  .tabs{order:3;flex-basis:100%} select{margin-left:auto}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><i></i><span>Crypto Council</span></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-v="today" aria-selected="true">Сегодня</button>
+    <button role="tab" data-v="journal">Журнал</button>
+    <button role="tab" data-v="council">Совет ИИ</button>
+    <button role="tab" data-v="screener">Скринер</button>
+  </nav>
+  <select id="rep" aria-label="Отчёт"></select>
+</div></header>
+<main class="wrap">
+  <div class="view" id="v-today"></div>
+  <div class="view" id="v-journal" hidden></div>
+  <div class="view" id="v-council" hidden></div>
+  <div class="view" id="v-screener" hidden></div>
+  <p class="disc">Аналитика ИИ, не финансовый совет. Бот не торгует. Всегда ставь стоп.</p>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TT={scalp:"Скальпинг · минуты–часы",intraday:"Интрадей · в течение дня",swing:"Свинг · 2–10 дней",position:"Позиционная · недели",spot:"Спот · недели–месяцы"};
+const ttype=p=>TT[p.trade_type]?p.trade_type:({spot_long:"spot",swing:"swing",early_alts:"swing",futures:"intraday"}[p.basket]||"swing");
+const mkt=p=>p.market||(p.action==="short"||(p.leverage||1)>1?"futures":"spot");
+const REG={risk_on:["Risk-on","up"],neutral:["Нейтрально",""],risk_off:["Risk-off","down"]};
+const fmt=x=>{if(x==null||x===""||isNaN(x))return"—";x=+x;const a=Math.abs(x);return a>=1000?x.toLocaleString("ru-RU",{maximumFractionDigits:0}):a>=1?String(+x.toPrecision(5)):String(+x.toPrecision(4))};
+const pct=x=>x==null?"—":`<span class="${x>=0?"up":"down"}">${x>0?"+":""}${(+x).toFixed(1)}%</span>`;
+const dt=ms=>new Date(ms).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const lo=a=>Math.min(...a), hi=a=>Math.max(...a);
+let R=null,SIG=[],charts=[];
+
+/* ---------- Графики: TradingView Lightweight Charts ---------- */
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const TZO=-new Date().getTimezoneOffset()*60, TFMS={"1h":36e5,"4h":144e5,"1d":864e5}, cache={};
+async function candles(sym,tf){
+  const k=sym+tf; if(cache[k])return cache[k];
+  const live=async()=>{const r=await fetch(`https://data-api.binance.vision/api/v3/klines?symbol=${sym}USDT&interval=${tf}&limit=500`,{signal:AbortSignal.timeout(6000)});
+    if(!r.ok)throw 0;const j=await r.json();if(!j.length)throw 0;return {src:"Binance · live",rows:j.map(x=>[x[0],+x[1],+x[2],+x[3],+x[4]])}};
+  const hl=async()=>{const r=await fetch("https://api.hyperliquid.xyz/info",{method:"POST",headers:{"content-type":"application/json"},signal:AbortSignal.timeout(6000),
+      body:JSON.stringify({type:"candleSnapshot",req:{coin:sym,interval:tf,startTime:Date.now()-500*TFMS[tf]}})});
+    const j=await r.json();if(!Array.isArray(j)||!j.length)throw 0;return {src:"Hyperliquid · live",rows:j.map(x=>[x.t,+x.o,+x.h,+x.l,+x.c])}};
+  const snap=async()=>{const r=await fetch(`data/candles/${sym}.json`);if(!r.ok)throw 0;return {src:"снимок · 4h",rows:await r.json()}};
+  for(const f of [live,hl,snap]){try{return cache[k]=await f()}catch(e){}}
+  return null;
+}
+const prec=p=>p>=1000?1:p>=100?2:p>=1?3:p>=0.01?5:7;
+async function drawChart(el,o){ // o: {sym,tf,entry,stop,targets,markers:[{t,text,kind}],from,to}
+  if(el._ch){try{el._ch.remove()}catch(e){};charts=charts.filter(c=>c!==el._ch);el._ch=null}
+  el.innerHTML='<div class="src">загрузка…</div>';
+  const d=await candles(o.sym,o.tf);
+  if(!d||!window.LightweightCharts){el.innerHTML=`<div class="nod">Нет свечей для ${esc(o.sym)}</div>`;return}
+  el.innerHTML=`<div class="src">${esc(o.sym)}/USDT · ${o.tf.toUpperCase()} · ${d.src}</div>`;
+  const ch=LightweightCharts.createChart(el,{autoSize:true,
+    layout:{background:{color:css("--chart-bg")},textColor:css("--chart-text"),fontFamily:"Inter"},
+    grid:{vertLines:{color:css("--chart-grid")},horzLines:{color:css("--chart-grid")}},
+    rightPriceScale:{borderColor:css("--line")},timeScale:{borderColor:css("--line"),timeVisible:true}});
+  el._ch=ch;charts.push(ch);
+  const up=css("--up"),dn=css("--down"),ac=css("--accent");
+  const s=ch.addCandlestickSeries({upColor:up,downColor:dn,borderVisible:false,wickUpColor:up,wickDownColor:dn});
+  const rows=d.rows.map(r=>({time:Math.floor(r[0]/1000)+TZO,open:r[1],high:r[2],low:r[3],close:r[4]}));
+  s.setData(rows);
+  const p=prec(rows.at(-1).close);s.applyOptions({priceFormat:{type:"price",precision:p,minMove:+(10**-p).toFixed(p)}});
+  const L=(price,color,title,style=0,w=1)=>price!=null&&s.createPriceLine({price:+price,color,lineWidth:w,lineStyle:style,axisLabelVisible:true,title});
+  if(o.entry){L(hi(o.entry),ac,"вход",2);L(lo(o.entry),ac,"вход",2)}
+  L(o.stop,dn,"стоп",0,2);
+  (o.targets||[]).forEach((t,i)=>L(t,up,"цель "+(i+1),i?2:0,i?1:2));
+  const tsec=ms=>Math.floor(ms/1000)+TZO;
+  if(o.markers?.length){
+    const snapT=t=>{let b=null;for(const r of rows){if(r.time<=t)b=r.time;else break}return b};
+    const K={signal:["belowBar",ac,"arrowUp"],sigS:["aboveBar",ac,"arrowDown"],in:["belowBar",ac,"circle"],tp:["aboveBar",up,"circle"],stop:["belowBar",dn,"circle"]};
+    s.setMarkers(o.markers.map(m=>{const k=K[m.kind]||K.signal,t=snapT(tsec(m.t));return t&&{time:t,position:k[0],color:k[1],shape:k[2],text:m.text}}).filter(Boolean).sort((a,b)=>a.time-b.time));
+  }
+  if(o.from&&tsec(o.from)>rows[0].time)ch.timeScale().setVisibleRange({from:tsec(o.from),to:o.to?Math.min(tsec(o.to),rows.at(-1).time):rows.at(-1).time});
+  else ch.timeScale().setVisibleLogicalRange({from:rows.length-130,to:rows.length+5});
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);drawChart(e.target,e.target._o)}}),{rootMargin:"200px"});
+const lazyChart=(el,o)=>{el._o=o;io.observe(el)};
+function clearCharts(){charts.forEach(c=>{try{c.remove()}catch(e){}});charts=[]}
+function tfSwitch(box,el,o){$$("button",box).forEach(b=>b.onclick=()=>{$$("button",box).forEach(x=>x.setAttribute("aria-pressed",x===b));o.tf=b.dataset.tf;drawChart(el,o)})}
+const tfButtons=tf=>["1h","4h","1d"].map(t=>`<button aria-pressed="${t===tf}" data-tf="${t}">${t.toUpperCase()}</button>`).join("");
+
+/* ---------- Карточка сделки ---------- */
+let uid=0;
+function tradeCard(p,{rejected=false,agents=[],ts}={}){
+  const id="c"+(++uid),long=p.action!=="short",votes=p.votes_checked||p.votes||[],ty=ttype(p);
+  const tf=ty==="spot"||ty==="position"?"1d":ty==="scalp"||ty==="intraday"?"1h":"4h";
+  const html=`<article class="trade">
+   <div class="trade-h">
+     <span class="sym">${esc(p.symbol)}</span>
+     <span class="pill ${long?"p-long":"p-short"}">${long?"▲ LONG":"▼ SHORT"}</span>
+     <span class="pill p-type">${TT[ty]}</span>
+     <span class="pill p-type">${mkt(p)==="futures"?"фьючерсы":"спот"}${p.leverage>1?" · x"+p.leverage:""}</span>
+     <span class="sp"></span><div class="tf" data-for="${id}">${tfButtons(tf)}</div>
+   </div>
+   <div class="trade-b">
+     <div class="chart" id="${id}"></div>
+     <div class="side">
+       <dl class="lv">
+         <dt>Вход</dt><dd>${fmt(lo(p.entry))} – ${fmt(hi(p.entry))}</dd>
+         <dt>Стоп</dt><dd class="down">${fmt(p.stop)} <span class="muted">−${p.stop_pct??"?"}%</span></dd>
+         ${(p.targets||[]).map((t,i)=>`<dt>Цель ${i+1}</dt><dd class="up">${fmt(t)}</dd>`).join("")}
+         <dt>Риск : прибыль</dt><dd>1 : ${p.rr??"—"}</dd>
+         <dt>Срок</dt><dd style="font-family:var(--f)">${esc(p.horizon||TT[ty].split(" · ")[1])}</dd>
+         ${!rejected&&p.position_pct_of_deposit!=null?`<dt>Размер</dt><dd>${p.position_pct_of_deposit}% депо</dd>`:""}
+       </dl>
+       <div><div class="sm" style="display:flex;justify-content:space-between;margin-bottom:4px"><span class="muted">Уверенность · порог 60</span><b class="mono">${p.confidence??"—"}%</b></div>
+         <div class="conf"><i style="width:${Math.min(100,p.confidence||0)}%"></i></div></div>
+       <div><div class="muted sm" style="margin-bottom:4px">За сделку ${votes.length} из ${agents.length} ИИ</div>
+         <div class="votes">${agents.map(a=>`<span class="vote ${votes.includes(a)?"on":""}">${esc(a)}</span>`).join("")}</div></div>
+       ${rejected?`<p class="reason"><b>Почему не входим:</b> ${esc(p.reject)}</p>`:`<p class="how"><b>Как входить:</b> ${esc(p.how_to_enter)}</p>`}
+     </div>
+   </div>
+   <details class="more"><summary>Подробнее: почему, проект, риски</summary><div class="g">
+     <div><b>Почему</b>${esc(p.why)}</div><div><b>Что за проектом</b>${esc(p.fundamentals)}</div>
+     ${rejected?`<div><b>Как входить</b>${esc(p.how_to_enter)}</div>`:""}
+     <div><b>Риски</b>${esc(p.risks)}</div><div><b>Отмена идеи</b>${esc(p.invalidation)}</div></div></details>
+  </article>`;
+  return {html,mount:root=>{
+    const el=$("#"+id,root),o={sym:p.symbol,tf,entry:p.entry,stop:p.stop,targets:p.targets,
+      markers:ts?[{t:ts,text:"сигнал",kind:long?"signal":"sigS"}]:[]};
+    lazyChart(el,o);tfSwitch($(`.tf[data-for="${id}"]`,root),el,o);
+  }};
+}
+function expander(list,mk){ // строки-аккордеоны с графиком внутри
+  return v=>$$(".row[data-i]",list(v)).forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,slot=b.nextElementSibling,open=slot.hidden;
+    slot.hidden=!open;b.classList.toggle("open",open);b.setAttribute("aria-expanded",open);
+    if(open&&!slot.innerHTML)mk(i,slot);
+  });
+}
+
+/* ---------- Сегодня ---------- */
+function renderToday(){
+  const r=R,j=r.judge,c=r.context,agents=Object.keys(r.agents),n=r.plan.length;
+  const near=r.rejected.filter(x=>(x.votes_checked||[]).length>=r.min_votes).sort((a,b)=>(b.confidence||0)-(a.confidence||0));
+  const reg=REG[j.market_regime]||["—",""],fg=c.fear_greed||{};
+  const word=n===1?"сделку":n<5?"сделки":"сделок";
+  let h=`<section class="verdict ${n?"v-go":"v-no"}">
+    <div><div class="state">Решение совета ИИ · ${esc(r.id)}</div>
+      <h1>${n?`Входим: ${n} ${word}`:"Сегодня не входим"}</h1><p>${esc(j.headline)}</p></div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Рынок</div><div class="v ${reg[1]}">${reg[0]}</div></div>
+      <div class="kpi"><div class="k">BTC</div><div class="v">$${fmt(c.btc?.price)} ${pct(c.btc?.ch24)}</div></div>
+      <div class="kpi"><div class="k">Страх / жадность</div><div class="v">${fg.now??"—"} <span class="muted sm">${esc(fg.label||"")}</span></div></div>
+      <div class="kpi"><div class="k">Голосовали</div><div class="v">${agents.length} ИИ</div></div>
+    </div></section>`;
+  const mounts=[];
+  if(n){h+=`<div class="h"><h2>Сделки дня</h2><span class="muted">прошли голосование и риск-фильтр</span></div>`;
+    r.plan.forEach(p=>{const t=tradeCard(p,{agents,ts:r.ts});h+=t.html;mounts.push(t.mount)})}
+  if(near.length){
+    h+=`<div class="h"><h2>${n?"Почти готовы":"Лучшие кандидаты — пока не входим"}</h2><span class="muted">ИИ согласны, но не хватило уверенности или R:R · нажми — откроется график</span></div><div class="rows" id="near">`;
+    near.forEach((p,i)=>{const l=p.action!=="short";h+=`<button class="row" data-i="${i}" aria-expanded="false"><span class="s">${esc(p.symbol)}</span>
+      <span class="pill ${l?"p-long":"p-short"}">${l?"LONG":"SHORT"}</span>
+      <span class="t">${TT[ttype(p)].split(" · ")[0]} · ${esc(p.reject)}</span><span class="mono muted sm">${p.confidence}% · ${(p.votes_checked||[]).length}/${agents.length} ИИ</span></button><div class="slot" hidden></div>`});
+    h+=`</div>`}
+  const wl=j.watchlist||[],av=j.avoid||[];
+  h+=`<div class="h"><h2>Остальное</h2></div><div class="cols">
+    <div class="mini"><h3>⏳ Ждём сигнала</h3>${wl.map(w=>`<div class="it clamp"><b>${esc(w.symbol)}</b>${esc(w.trigger)}</div>`).join("")||'<div class="it muted">—</div>'}</div>
+    <div class="mini"><h3>⛔ Не трогать</h3>${av.map(w=>`<div class="it clamp"><b>${esc(w.symbol)}</b>${esc(w.reason)}</div>`).join("")||'<div class="it muted">—</div>'}</div></div>
+  <div class="h"><h2>Рынок коротко</h2></div>
+  <div class="box"><p><b>BTC:</b> ${esc(j.btc_outlook)}</p><p><b>Риск:</b> ${esc(j.risk_note)}</p>
+    <details><summary class="muted sm" style="cursor:pointer">Полная сводка рынка</summary><p style="margin-top:8px">${esc(j.market_summary)}</p></details></div>`;
+  const v=$("#v-today");v.innerHTML=h;mounts.forEach(m=>m(v));
+  $$(".clamp",v).forEach(e=>e.onclick=()=>e.classList.toggle("x"));
+  expander(v=>$("#near",v)||v,(i,slot)=>{const t=tradeCard(near[i],{rejected:true,agents,ts:r.ts});slot.innerHTML=t.html;t.mount(slot)})(v);
+  if(!n&&near.length)$("#near .row",v).click();
+}
+
+/* ---------- Журнал ---------- */
+const ST={pending:["Ждёт входа","p-type"],active:["Открыта","p-long"],tp:["Цель 1 ✓","p-long"],stopped:["Стоп ✗","p-short"],expired:["Не вошли","p-type"],timeout:["По времени","p-warn"],untracked:["Нет данных","p-type"]};
+function renderJournal(){
+  const v=$("#v-journal"),done=SIG.filter(s=>s.r!=null),wins=done.filter(s=>s.r>0).length;
+  const avg=done.length?(done.reduce((a,s)=>a+s.r,0)/done.length):null;
+  let h=`<div class="tiles">
+    <div class="tile"><div class="v">${SIG.length}</div><div class="k">сигналов всего</div></div>
+    <div class="tile"><div class="v">${SIG.filter(s=>["pending","active"].includes(s.status)).length}</div><div class="k">в работе</div></div>
+    <div class="tile"><div class="v">${done.length?Math.round(wins/done.length*100)+"%":"—"}</div><div class="k">прибыльных из закрытых</div></div>
+    <div class="tile"><div class="v ${avg>0?"up":avg<0?"down":""}">${avg==null?"—":(avg>0?"+":"")+avg.toFixed(2)+"R"}</div><div class="k">средний результат</div></div></div>`;
+  if(!SIG.length){v.innerHTML=h+`<div class="empty" style="margin-top:14px">Пока пусто: сделок в плане ещё не было.<br>Каждая сделка из плана попадёт сюда с графиком: точка сигнала, вход, выход по цели или стопу и итог.<br><span class="sm">R — результат в размерах риска: +2R = заработали два стопа, −1R = сработал стоп.</span></div>`;return}
+  const list=[...SIG].sort((a,b)=>b.created_ms-a.created_ms);
+  h+=`<div class="h"><h2>Сделки</h2><span class="muted">нажми — график входа и выхода</span></div><div class="rows" id="jr">`;
+  list.forEach((s,i)=>{const st=ST[s.status]||[s.status,"p-type"],l=s.action!=="short";
+    h+=`<button class="row" data-i="${i}" aria-expanded="false"><span class="s">${esc(s.symbol)}</span><span class="pill ${l?"p-long":"p-short"}">${l?"LONG":"SHORT"}</span>
+    <span class="t">${dt(s.created_ms)} · вход ${fmt(lo(s.entry))}–${fmt(hi(s.entry))} · стоп ${fmt(s.stop)} · цель ${fmt(s.targets[0])}</span>
+    <span><span class="pill ${st[1]}">${st[0]}</span> <b class="mono ${s.r>0?"up":s.r<0?"down":""}">${s.r!=null?(s.r>0?"+":"")+s.r+"R":""}</b></span></button><div class="slot" hidden></div>`});
+  v.innerHTML=h+"</div>";
+  const K={"вход":"in","стоп":"stop","цель 1":"tp"};
+  expander(v=>$("#jr",v),(i,slot)=>{const s=list[i];
+    slot.innerHTML=`<div class="trade"><div class="trade-h"><b>${esc(s.symbol)}</b><span class="muted sm">синяя стрелка — сигнал, кружки — вход и выход</span><span class="sp"></span><div class="tf">${tfButtons("4h")}</div></div><div class="chart"></div></div>`;
+    const el=$(".chart",slot),o={sym:s.symbol,tf:"4h",entry:s.entry,stop:s.stop,targets:s.targets,
+      markers:[{t:s.created_ms,text:"сигнал",kind:s.action!=="short"?"signal":"sigS"},...(s.events||[]).map(e=>({t:e[0],text:e[1],kind:K[e[1]]||"in"}))],
+      from:s.created_ms-30*TFMS["4h"],to:s.closed_ms?s.closed_ms+20*TFMS["4h"]:null};
+    drawChart(el,o);tfSwitch($(".tf",slot),el,o);
+  })(v);
+}
+
+/* ---------- Совет ИИ ---------- */
+function renderCouncil(){
+  const r=R,ag=Object.keys(r.agents),v=$("#v-council"),syms={};
+  ag.forEach(a=>(r.agents[a].ideas||[]).forEach(i=>{(syms[i.symbol]??={})[a]=i}));
+  const fin={};r.plan.forEach(p=>fin[p.symbol]=["✅ в плане","up"]);r.rejected.forEach(p=>fin[p.symbol]??=["отсеяно","muted"]);
+  const order=Object.keys(syms).sort((a,b)=>Object.keys(syms[b]).length-Object.keys(syms[a]).length);
+  let h=`<div class="h" style="margin-top:4px"><h2>Кто за что голосовал</h2><span class="muted">▲ лонг · ▼ шорт · число — уверенность · судья ${esc(String(r.judge_model).replace("claude_cli:","Claude "))}</span></div>
+  <div class="tbl"><table><thead><tr><th>Монета</th>${ag.map(a=>`<th class="c">${esc(a)}</th>`).join("")}<th>Итог</th></tr></thead><tbody>
+  ${order.map(s=>`<tr><td><b>${esc(s)}</b></td>${ag.map(a=>{const i=syms[s][a];return `<td class="c">${i?`<span class="${i.action==="short"?"down":"up"}">${i.action==="short"?"▼":"▲"}</span> <span class="mono muted">${i.confidence??""}</span>`:'<span class="muted">·</span>'}</td>`}).join("")}<td class="${fin[s]?.[1]||"muted"}">${fin[s]?.[0]||"—"}</td></tr>`).join("")}
+  </tbody></table></div>
+  <div class="h"><h2>Мнение каждого ИИ</h2><span class="muted">нажми на текст, чтобы раскрыть</span></div><div class="agents">
+  ${ag.map(a=>{const x=r.agents[a],rg=REG[x.regime]||["—",""];return `<div class="agent"><h3>${esc(a)} <span class="pill p-type ${rg[1]}">${rg[0]}</span></h3>
+    <div class="m" title="${esc(x.model)}">${esc(x.model)} · BTC: ${esc(x.btc_bias||"—")}</div>
+    <div class="clamp" style="-webkit-line-clamp:4">${esc(x.view)}</div>
+    ${x.changed_mind?`<details style="margin-top:8px"><summary class="muted" style="cursor:pointer">Что поменял после спора</summary><p style="margin:6px 0 0">${esc(x.changed_mind)}</p></details>`:""}</div>`}).join("")}
+  </div>`;
+  if((r.judge.disagreements||[]).length)h+=`<div class="h"><h2>Где ИИ не согласны</h2></div><div class="mini">${r.judge.disagreements.map(d=>`<div class="it">${esc(d)}</div>`).join("")}</div>`;
+  v.innerHTML=h;$$(".clamp",v).forEach(e=>e.onclick=()=>e.classList.toggle("x"));
+}
+
+/* ---------- Скринер ---------- */
+let sortK="mcap_m",sortD=-1,flt="",bf="";
+const COLS=[["symbol","Монета"],["price","Цена"],["ch24","24ч"],["ch7d","7д"],["ch30d","30д"],["rsi1","RSI 1D"],["rsi4","RSI 4h"],["tr","Тренд 1D · 4h"],["fund","Funding 8h"],["mcap_m","Капа $M"]];
+const TRN={up:'<span class="up">▲</span>',down:'<span class="down">▼</span>',range:'<span class="muted">↔</span>'};
+function renderScreener(){
+  const r=R,v=$("#v-screener");
+  if(!r.table.length){v.innerHTML='<div class="empty">В этом отчёте нет таблицы скринера — выбери отчёт новее</div>';return}
+  const B=r.baskets||{},inB=s=>Object.keys(B).filter(b=>(B[b]||[]).includes(s));
+  v.innerHTML=`<div class="trade"><div class="trade-h"><span class="sym" id="scs">BTC</span><span class="muted sm">нажми на монету в таблице</span><span class="sp"></span><div class="tf" id="sctf">${tfButtons("4h")}</div></div><div class="chart" id="scc"></div></div>
+  <div class="filters"><input id="q" placeholder="Поиск монеты" value="${esc(flt)}">
+   ${[["","Все"],["spot_long","Спот"],["swing","Свинг"],["futures","Фьючерсы"],["early_alts","Ранние альты"]].map(([k,l])=>`<button class="chipf" data-b="${k}" aria-pressed="${bf===k}">${l}</button>`).join("")}</div>
+  <div class="tbl"><table><thead><tr>${COLS.map(([k,l])=>`<th data-k="${k}">${l}${sortK===k?(sortD>0?" ↑":" ↓"):""}</th>`).join("")}</tr></thead><tbody id="tb"></tbody></table></div>`;
+  const el=$("#scc"),o={sym:"BTC",tf:"4h"};drawChart(el,o);tfSwitch($("#sctf"),el,o);
+  const val=(s,k)=>({rsi1:s.d1?.rsi,rsi4:s.h4?.rsi,fund:s.perp?.["funding8h%"],tr:s.d1?.trend}[k]??s[k]);
+  const body=()=>{
+    const rows=r.table.filter(s=>(!flt||s.symbol.toLowerCase().includes(flt.toLowerCase()))&&(!bf||inB(s.symbol).includes(bf)));
+    rows.sort((a,b)=>{const x=val(a,sortK),y=val(b,sortK);return ((x==null)-(y==null))||(x>y?1:x<y?-1:0)*sortD});
+    $("#tb").innerHTML=rows.map(s=>`<tr class="click" data-s="${esc(s.symbol)}"><td><b>${esc(s.symbol)}</b>${inB(s.symbol).length?' <span class="up" title="кандидат скринера">●</span>':""}</td><td class="mono">${fmt(s.price)}</td>
+      <td class="mono">${pct(s.ch24)}</td><td class="mono">${pct(s.ch7d)}</td><td class="mono">${pct(s.ch30d)}</td>
+      <td class="mono ${s.d1?.rsi<30?"up":s.d1?.rsi>70?"down":""}">${s.d1?.rsi??"—"}</td><td class="mono">${s.h4?.rsi??"—"}</td>
+      <td>${TRN[s.d1?.trend]||"—"} ${TRN[s.h4?.trend]||""}</td><td class="mono">${s.perp?(+s.perp["funding8h%"]).toFixed(4)+"%":"—"}</td><td class="mono">${fmt(s.mcap_m)}</td></tr>`).join("")
+      ||`<tr><td colspan="${COLS.length}" class="muted">Ничего не найдено</td></tr>`;
+    $$("#tb tr[data-s]").forEach(t=>t.onclick=()=>{o.sym=t.dataset.s;$("#scs").textContent=o.sym;drawChart(el,o);el.scrollIntoView({behavior:"smooth",block:"center"})});
+  };
+  body();
+  $("#q").oninput=e=>{flt=e.target.value;body()};
+  $$(".chipf",v).forEach(b=>b.onclick=()=>{bf=b.dataset.b;$$(".chipf",v).forEach(x=>x.setAttribute("aria-pressed",x===b));body()});
+  $$("th[data-k]",v).forEach(t=>t.onclick=()=>{const k=t.dataset.k;sortD=sortK===k?-sortD:-1;sortK=k;renderScreener()});
+}
+
+/* ---------- Навигация ---------- */
+let view="today";
+const RENDER={today:renderToday,journal:renderJournal,council:renderCouncil,screener:renderScreener};
+function show(v){if(!RENDER[v])v="today";view=v;clearCharts();
+  $$(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+  $$(".view").forEach(e=>{e.hidden=e.id!=="v-"+v;if(e.hidden)e.innerHTML=""});
+  RENDER[v]()}
+$$(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+async function load(file){R=await (await fetch("data/"+file)).json();show(view)}
+(async()=>{
+  try{
+    const idx=await (await fetch("data/index.json")).json();
+    try{SIG=await (await fetch("data/signals.json")).json()}catch(e){SIG=[]}
+    $("#rep").innerHTML=idx.map(i=>`<option value="${i.file}">${esc(i.id)} · ${i.trades?i.trades+" сд.":"без сделок"}</option>`).join("");
+    $("#rep").onchange=e=>load(e.target.value);
+    await load(idx[0].file);
+  }catch(e){$("#v-today").innerHTML='<div class="empty">Нет данных. Запусти бота, чтобы появился первый отчёт.</div>'}
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>show(view));
+})();
+</script>
+</body>
+</html>
