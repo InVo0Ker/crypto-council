@@ -45,11 +45,16 @@ def _tg(s) -> str:
 def render(b: dict, rerun: bool, reasons: list[str]) -> str:
     """b: now / change / closed / skip / plan — списки готовых строк."""
     out = [f"<b>⏰ СТОРОЖ · {datetime.now(TZ):%d.%m %H:%M}</b>"]
-    sec = [("now", "🟢 ЗАХОДИМ СЕЙЧАС"), ("change", "✏️ МЕНЯЕМ В СДЕЛКАХ"), ("closed", "🏁 ЗАКРЫТО"),
+    # Сработал триггер: если совет перепроверяет — пока не входим, иначе входим по плану. Одно чёткое действие.
+    now_title = "⏳ ТРИГГЕР СРАБОТАЛ — ПОКА НЕ ВХОДИ" if rerun else "🟢 ЗАХОДИМ СЕЙЧАС"
+    now_note = ("   ⏳ <b>Жди отчёт совета (~10 мин).</b> В «Плане действий» будет либо «ВХОДИТЬ СЕЙЧАС», либо «ОТМЕНЕНА»."
+                if rerun else "   ✅ <b>Входи по этим уровням</b> — условие совета выполнено. Стоп ставь сразу.")
+    sec = [("now", now_title), ("change", "✏️ МЕНЯЕМ В СДЕЛКАХ"), ("closed", "🏁 ЗАКРЫТО"),
            ("skip", "⛔ НЕ ЗАХОДИМ"), ("plan", "📋 ВСЕ СДЕЛКИ СЕЙЧАС")]
     for k, title in sec:
         if b.get(k):
-            out += ["", f"<b>{title}</b>"] + [f"{i}. {x}" for i, x in enumerate(b[k], 1)]
+            items = [x + ("\n" + now_note if k == "now" else "") for x in b[k]]
+            out += ["", f"<b>{title}</b>"] + [f"{i}. {x}" for i, x in enumerate(items, 1)]
     if rerun:
         out += ["", f"⚡ <b>Совет пересобирает план</b> ({e('; '.join(reasons))}). Новый отчёт придёт через ~10 минут."]
     return "\n".join(out)
@@ -115,8 +120,7 @@ def main():
             reasons.append(f"триггер {sym}")
             b["now"].append(f"<b>{e(sym)}</b> {SIDE.get(w.get('action'), '')} — <b>сработал триггер</b>: часовая свеча закрылась "
                             f"{'выше' if d == 'above' else 'ниже'} {fp(lvl)} (цена {fp(hit[4])}).\n"
-                            f"   👉 {e(cut(w.get('then') or w.get('trigger'), 260))}\n"
-                            f"   <i>Совет сейчас перепроверит — дождись нового отчёта, если сомневаешься.</i>")
+                            f"   👉 {e(cut(w.get('then') or w.get('trigger'), 260))}")
 
     # 3) сводка: что запланировано и что открыто (только если есть что сообщить)
     for s in sig:
