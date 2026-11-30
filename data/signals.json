@@ -1,1 +1,115 @@
-[]
+[
+ {
+  "id": "2026-11-30 20:45-ETH-short",
+  "created_ms": 1796065618368,
+  "checked_ms": 1796065618368,
+  "symbol": "ETH",
+  "pair": "ETHUSDT",
+  "basket": "futures",
+  "action": "short",
+  "entry": [
+   1650.0,
+   1680.0
+  ],
+  "stop": 1735.0,
+  "targets": [
+   1525.0,
+   1460.0,
+   1400.0
+  ],
+  "rr": 2.0,
+  "confidence": 70,
+  "votes": [
+   "Gemini",
+   "Nemotron",
+   "GPT-OSS"
+  ],
+  "expires_ms": 1796324818368,
+  "status": "pending",
+  "events": []
+ },
+ {
+  "id": "2026-11-30 20:45-BTC-long",
+  "created_ms": 1796065618368,
+  "checked_ms": 1796065618368,
+  "symbol": "BTC",
+  "pair": "BTCUSDT",
+  "basket": "swing",
+  "action": "long",
+  "entry": [
+   56500.0,
+   57500.0
+  ],
+  "stop": 54500.0,
+  "targets": [
+   62500.0,
+   67000.0,
+   71000.0
+  ],
+  "rr": 2.2,
+  "confidence": 70,
+  "votes": [
+   "Gemini",
+   "Nemotron"
+  ],
+  "expires_ms": 1796929618368,
+  "status": "pending",
+  "events": []
+ },
+ {
+  "id": "2026-11-30 20:45-JUP-long",
+  "created_ms": 1796065618368,
+  "checked_ms": 1796065618368,
+  "symbol": "JUP",
+  "pair": "JUPUSDT",
+  "basket": "spot_long",
+  "action": "long",
+  "entry": [
+   0.228,
+   0.24
+  ],
+  "stop": 0.205,
+  "targets": [
+   0.292,
+   0.315,
+   0.34
+  ],
+  "rr": 2.0,
+  "confidence": 65,
+  "votes": [
+   "Gemini",
+   "Nemotron"
+  ],
+  "expires_ms": 1799953618368,
+  "status": "pending",
+  "events": []
+ },
+ {
+  "id": "2026-11-30 20:45-CRV-long",
+  "created_ms": 1796065618368,
+  "checked_ms": 1796065618368,
+  "symbol": "CRV",
+  "pair": "CRVUSDT",
+  "basket": "swing",
+  "action": "long",
+  "entry": [
+   0.164,
+   0.168
+  ],
+  "stop": 0.155,
+  "targets": [
+   0.188,
+   0.205,
+   0.225
+  ],
+  "rr": 2.0,
+  "confidence": 60,
+  "votes": [
+   "Gemini",
+   "Nemotron"
+  ],
+  "expires_ms": 1796929618368,
+  "status": "pending",
+  "events": []
+ }
+]
