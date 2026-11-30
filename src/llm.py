@@ -85,7 +85,10 @@ def _api(provider: str, system: str, user: str, model: str) -> str:
             continue
         if r.status_code >= 400:
             raise LLMError(f"{provider}/{model}: {r.status_code} {r.text[:300]}")
-        return r.json()["choices"][0]["message"]["content"]
+        try:
+            return r.json()["choices"][0]["message"]["content"]
+        except (ValueError, KeyError, IndexError):
+            raise LLMError(f"{provider}/{model}: неожиданный ответ {r.text[:200]}")
     raise LLMError(f"{provider}/{model}: rate limited")
 
 

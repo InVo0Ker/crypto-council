@@ -28,10 +28,7 @@ agents:
   - name: ChatGPT
     provider: codex_cli
     models: [default]
-  - name: GPT-4.1
-    provider: github
-    models: [openai/gpt-4.1, openai/gpt-4.1-mini]
-    skip_if: ChatGPT          # не дублировать, если Codex работает
+  # GPT-4.1 через GitHub Models отключён: эндпоинт отвечает "OK" вместо ответа модели (ноябрь 2026)
   - name: Gemini
     provider: gemini
     models: [gemini-3.8-flash, gemini-3.5-flash, gemini-flash-latest, gemini-3.1-flash-lite]
@@ -45,8 +42,9 @@ agents:
 # Судья — первый доступный. Claude сводит всё в итоговый план.
 judge:
   - {provider: claude_cli, models: [opus, sonnet]}
-  - {provider: gemini, models: [gemini-pro-latest, gemini-3.1-pro-preview, gemini-3.8-flash]}
-  - {provider: github, models: [openai/gpt-4.1]}
+  - {provider: gemini, models: [gemini-3.5-flash, gemini-3.8-flash, gemini-flash-latest]}   # pro на бесплатном тарифе = 429
+  - {provider: groq, models: [openai/gpt-oss-120b]}
+  - {provider: openrouter, models: ["nvidia/nemotron-3-ultra-550b-a55b:free"]}
 
 critique_round: true         # раунд взаимной критики
 
