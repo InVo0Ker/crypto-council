@@ -1,0 +1,619 @@
+[
+ {
+  "id": "2026-11-30 20:45-ETH-short",
+  "created_ms": 1796065618368,
+  "checked_ms": 1796122800000,
+  "symbol": "ETH",
+  "pair": "ETHUSDT",
+  "basket": "futures",
+  "action": "short",
+  "entry": [
+   1650.0,
+   1680.0
+  ],
+  "stop": 1735.0,
+  "targets": [
+   1525.0,
+   1460.0,
+   1400.0
+  ],
+  "rr": 2.0,
+  "confidence": 70,
+  "votes": [
+   "Gemini",
+   "Nemotron",
+   "GPT-OSS"
+  ],
+  "expires_ms": 1796324818368,
+  "status": "active",
+  "events": [
+   [
+    1796076000000,
+    "вход"
+   ]
+  ],
+  "last_px": 1709.8,
+  "entry_px": 1665.0,
+  "entry_ms": 1796076000000,
+  "exit_by_ms": 1796940000000
+ },
+ {
+  "id": "2026-11-30 20:45-BTC-long",
+  "created_ms": 1796065618368,
+  "checked_ms": 1796122800000,
+  "symbol": "BTC",
+  "pair": "BTCUSDT",
+  "basket": "swing",
+  "action": "long",
+  "entry": [
+   56500.0,
+   57500.0
+  ],
+  "stop": 54500.0,
+  "targets": [
+   62500.0,
+   67000.0,
+   71000.0
+  ],
+  "rr": 2.2,
+  "confidence": 70,
+  "votes": [
+   "Gemini",
+   "Nemotron"
+  ],
+  "expires_ms": 1796929618368,
+  "status": "pending",
+  "events": [],
+  "last_px": 61141.86
+ },
+ {
+  "id": "2026-11-30 20:45-JUP-long",
+  "created_ms": 1796065618368,
+  "checked_ms": 1796122800000,
+  "symbol": "JUP",
+  "pair": "JUPUSDT",
+  "basket": "spot_long",
+  "action": "long",
+  "entry": [
+   0.228,
+   0.24
+  ],
+  "stop": 0.205,
+  "targets": [
+   0.292,
+   0.315,
+   0.34
+  ],
+  "rr": 2.0,
+  "confidence": 65,
+  "votes": [
+   "Gemini",
+   "Nemotron"
+  ],
+  "expires_ms": 1799953618368,
+  "status": "pending",
+  "events": [],
+  "last_px": 0.2487
+ },
+ {
+  "id": "2026-11-30 20:45-CRV-long",
+  "created_ms": 1796065618368,
+  "checked_ms": 1796122800000,
+  "symbol": "CRV",
+  "pair": "CRVUSDT",
+  "basket": "swing",
+  "action": "long",
+  "entry": [
+   0.164,
+   0.168
+  ],
+  "stop": 0.155,
+  "targets": [
+   0.188,
+   0.205,
+   0.225
+  ],
+  "rr": 2.0,
+  "confidence": 60,
+  "votes": [
+   "Gemini",
+   "Nemotron"
+  ],
+  "expires_ms": 1796929618368,
+  "status": "active",
+  "events": [
+   [
+    1796068800000,
+    "вход"
+   ]
+  ],
+  "entry_px": 0.166,
+  "entry_ms": 1796068800000,
+  "exit_by_ms": 1796932800000,
+  "last_px": 0.1748
+ },
+ {
+  "id": "2026-11-30 21:25-JUP-long",
+  "created_ms": 1796067353381,
+  "checked_ms": 1796122800000,
+  "symbol": "JUP",
+  "pair": "JUPUSDT",
+  "basket": "spot_long",
+  "action": "long",
+  "entry": [
+   0.233,
+   0.241
+  ],
+  "stop": 0.218,
+  "targets": [
+   0.276,
+   0.31,
+   0.335
+  ],
+  "rr": 2.05,
+  "confidence": 66,
+  "votes": [
+   "Claude",
+   "Gemini",
+   "Nemotron",
+   "GPT-OSS"
+  ],
+  "expires_ms": 1799955353381,
+  "status": "active",
+  "events": [
+   [
+    1796104800000,
+    "вход"
+   ]
+  ],
+  "last_px": 0.2487,
+  "entry_px": 0.237,
+  "entry_ms": 1796104800000,
+  "exit_by_ms": 1796968800000
+ },
+ {
+  "id": "2026-11-30 21:25-ETH-short",
+  "created_ms": 1796067353381,
+  "checked_ms": 1796122800000,
+  "symbol": "ETH",
+  "pair": "ETHUSDT",
+  "basket": "futures",
+  "action": "short",
+  "entry": [
+   1658.0,
+   1672.0
+  ],
+  "stop": 1732.0,
+  "targets": [
+   1530.0,
+   1470.0,
+   1400.0
+  ],
+  "rr": 2.01,
+  "confidence": 64,
+  "votes": [
+   "Claude",
+   "Gemini",
+   "Nemotron",
+   "GPT-OSS"
+  ],
+  "expires_ms": 1796326553381,
+  "status": "active",
+  "events": [
+   [
+    1796076000000,
+    "вход"
+   ]
+  ],
+  "last_px": 1709.8,
+  "entry_px": 1665.0,
+  "entry_ms": 1796076000000,
+  "exit_by_ms": 1796940000000
+ },
+ {
+  "id": "2026-11-30 21:49-JUP-long",
+  "created_ms": 1796068765009,
+  "checked_ms": 1796122800000,
+  "symbol": "JUP",
+  "pair": "JUPUSDT",
+  "basket": "spot_long",
+  "action": "long",
+  "entry": [
+   0.221,
+   0.232
+  ],
+  "stop": 0.204,
+  "targets": [
+   0.272,
+   0.305,
+   0.335
+  ],
+  "rr": 2.02,
+  "confidence": 66,
+  "votes": [
+   "Claude",
+   "Gemini",
+   "Nemotron",
+   "GPT-OSS"
+  ],
+  "expires_ms": 1799956765009,
+  "valid_until_ms": 1796497200000,
+  "when": "Сейчас выставить лимитные покупки в зоне 0.221-0.232 (ловим свип ликвидности ниже 0.23), держать ордера до 5 дек; если цена уйдёт вверх без захода — не догонять",
+  "entry_mode": "limit",
+  "trade_type": "spot",
+  "status": "pending",
+  "events": [],
+  "last_px": 0.2487
+ },
+ {
+  "id": "2026-11-30 21:49-ETH-short",
+  "created_ms": 1796068765009,
+  "checked_ms": 1796122800000,
+  "symbol": "ETH",
+  "pair": "ETHUSDT",
+  "basket": "futures",
+  "action": "short",
+  "entry": [
+   1650.0,
+   1678.0
+  ],
+  "stop": 1730.0,
+  "targets": [
+   1525.0,
+   1470.0,
+   1400.0
+  ],
+  "rr": 2.11,
+  "confidence": 64,
+  "votes": [
+   "Claude",
+   "Gemini",
+   "Nemotron",
+   "GPT-OSS"
+  ],
+  "expires_ms": 1796327965009,
+  "valid_until_ms": 1796205600000,
+  "when": "Выставить лимитные шорты 1650-1678 и ждать отскока в кластер h4 EMA20/50; сейчас цена 1623 ниже зоны — по рынку НЕ шортить, иначе берём дно",
+  "entry_mode": "limit",
+  "trade_type": "intraday",
+  "status": "active",
+  "events": [
+   [
+    1796076000000,
+    "вход"
+   ]
+  ],
+  "last_px": 1709.8,
+  "entry_px": 1664.0,
+  "entry_ms": 1796076000000,
+  "exit_by_ms": 1796940000000
+ },
+ {
+  "id": "2026-12-01 10:53-HYPE-long",
+  "created_ms": 1796115853901,
+  "checked_ms": 1796122800000,
+  "symbol": "HYPE",
+  "pair": "HYPEUSDT",
+  "basket": "early_alts",
+  "action": "long",
+  "entry": [
+   64.0,
+   66.0
+  ],
+  "stop": 60.8,
+  "targets": [
+   74.0,
+   80.0,
+   85.0
+  ],
+  "rr": 2.14,
+  "confidence": 60,
+  "votes": [
+   "Claude",
+   "Gemini",
+   "Nemotron",
+   "GPT-OSS"
+  ],
+  "expires_ms": 1797930253901,
+  "valid_until_ms": 1796374800000,
+  "when": "Выставить лимитные покупки 64–66 на откате к H4 EMA20/50; цена 69.23 — ждать дисконт, по рынку не брать (иначе плохой R:R). Держать до 4 дек 11:00",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": [],
+  "last_px": 69.84
+ },
+ {
+  "id": "2026-12-01 10:53-JUP-long",
+  "created_ms": 1796115853901,
+  "checked_ms": 1796122800000,
+  "symbol": "JUP",
+  "pair": "JUPUSDT",
+  "basket": "spot_long",
+  "action": "long",
+  "entry": [
+   0.233,
+   0.243
+  ],
+  "stop": 0.221,
+  "targets": [
+   0.272,
+   0.305,
+   0.335
+  ],
+  "rr": 2.0,
+  "confidence": 66,
+  "votes": [
+   "Claude",
+   "Gemini",
+   "Nemotron"
+  ],
+  "expires_ms": 1800003853901,
+  "valid_until_ms": 1796461200000,
+  "when": "Сейчас выставить лимитные покупки 0.233–0.243 (откат к H4 EMA20/50 0.2435/0.2406), держать до 5 дек; цена 0.2471 — по рынку не догонять",
+  "entry_mode": "limit",
+  "trade_type": "spot",
+  "hold_h": 1440,
+  "hold_text": "60 дн",
+  "status": "pending",
+  "events": [],
+  "last_px": 0.2487
+ },
+ {
+  "id": "2026-12-01 10:53-SOL-long",
+  "created_ms": 1796115853901,
+  "checked_ms": 1796122800000,
+  "symbol": "SOL",
+  "pair": "SOLUSDT",
+  "basket": "futures",
+  "action": "long",
+  "entry": [
+   71.5,
+   72.5
+  ],
+  "stop": 68.5,
+  "targets": [
+   79.0,
+   84.0,
+   89.0
+  ],
+  "rr": 2.0,
+  "confidence": 63,
+  "votes": [
+   "Claude",
+   "Gemini",
+   "Nemotron"
+  ],
+  "expires_ms": 1796375053901,
+  "valid_until_ms": 1796328000000,
+  "when": "Выставить лимитные покупки 71.5–72.5 на ретесте H4 EMA20/50; цена 73.31 — ждать отката, по рынку не брать. Держать до 3 дек 22:00",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": [],
+  "last_px": 73.53
+ },
+ {
+  "id": "2026-12-01 10:53-TRX-short",
+  "created_ms": 1796115853901,
+  "checked_ms": 1796122800000,
+  "symbol": "TRX",
+  "pair": "TRXUSDT",
+  "basket": "futures",
+  "action": "short",
+  "entry": [
+   0.296,
+   0.301
+  ],
+  "stop": 0.307,
+  "targets": [
+   0.28,
+   0.265,
+   0.25
+  ],
+  "rr": 2.18,
+  "confidence": 62,
+  "votes": [
+   "Claude",
+   "Nemotron",
+   "GPT-OSS"
+  ],
+  "expires_ms": 1796375053901,
+  "valid_until_ms": 1796159040000,
+  "when": "Выставить лимитные шорты 0.296–0.301 на отбое к H4 EMA20/50; цена 0.2904 — по рынку НЕ шортить снизу. Держать до 2 дек 22:00",
+  "entry_mode": "limit",
+  "trade_type": "intraday",
+  "hold_h": 24,
+  "hold_text": "24 ч",
+  "status": "pending",
+  "events": [],
+  "last_px": 0.2901
+ },
+ {
+  "id": "2026-12-01 10:53-NEAR-long",
+  "created_ms": 1796115853901,
+  "checked_ms": 1796122800000,
+  "symbol": "NEAR",
+  "pair": "NEARUSDT",
+  "basket": "spot_long",
+  "action": "long",
+  "entry": [
+   2.95,
+   3.06
+  ],
+  "stop": 2.82,
+  "targets": [
+   3.45,
+   3.64,
+   3.9
+  ],
+  "rr": 2.41,
+  "confidence": 60,
+  "votes": [
+   "Claude",
+   "Nemotron",
+   "GPT-OSS"
+  ],
+  "expires_ms": 1800003853901,
+  "valid_until_ms": 1796461200000,
+  "when": "Выставить лимитные покупки 2.95–3.06 на откате к H4 EMA-кластеру; цена 3.248 после +8%/24ч — не догонять, ждать отката. Держать до 5 дек 11:00",
+  "entry_mode": "limit",
+  "trade_type": "spot",
+  "hold_h": 1440,
+  "hold_text": "60 дн",
+  "status": "pending",
+  "events": [],
+  "last_px": 3.306
+ },
+ {
+  "id": "2026-12-01 10:53-CRV-long",
+  "created_ms": 1796115853901,
+  "checked_ms": 1796122800000,
+  "symbol": "CRV",
+  "pair": "CRVUSDT",
+  "basket": "swing",
+  "action": "long",
+  "entry": [
+   0.169,
+   0.176
+  ],
+  "stop": 0.16,
+  "targets": [
+   0.198,
+   0.215,
+   0.23
+  ],
+  "rr": 2.04,
+  "confidence": 60,
+  "votes": [
+   "Claude",
+   "Nemotron"
+  ],
+  "expires_ms": 1796979853901,
+  "valid_until_ms": 1796374800000,
+  "when": "Можно заходить частями сейчас в зоне 0.169–0.176 (цена 0.1738 в зоне), добор на сливе к H4 EMA20 0.172. Держать до 4 дек 11:00",
+  "entry_mode": "now",
+  "trade_type": "swing",
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "active",
+  "events": [
+   [
+    1796119200000,
+    "вход"
+   ]
+  ],
+  "entry_px": 0.1725,
+  "entry_ms": 1796119200000,
+  "exit_by_ms": 1796983200000,
+  "last_px": 0.1748
+ },
+ {
+  "id": "2026-12-01 12:17-JUP-long",
+  "created_ms": 1796121220316,
+  "checked_ms": 1796121220316,
+  "symbol": "JUP",
+  "pair": "JUPUSDT",
+  "basket": "spot_long",
+  "action": "long",
+  "entry": [
+   0.233,
+   0.243
+  ],
+  "stop": 0.221,
+  "targets": [
+   0.272,
+   0.305,
+   0.335
+  ],
+  "rr": 2.0,
+  "confidence": 70,
+  "votes": [
+   "Claude",
+   "Gemini",
+   "Nemotron"
+  ],
+  "expires_ms": 1800009220316,
+  "valid_until_ms": 1796464800000,
+  "when": "Сейчас выставить лимитные покупки 0.233–0.243 (откат к H4 EMA20/50 0.2437/0.2407); цена 0.2487 — по рынку не догонять. Держать до 5 дек 12:00",
+  "entry_mode": "limit",
+  "trade_type": "spot",
+  "hold_h": 1440,
+  "hold_text": "60 дн",
+  "status": "pending",
+  "events": []
+ },
+ {
+  "id": "2026-12-01 12:17-SOL-long",
+  "created_ms": 1796121220316,
+  "checked_ms": 1796121220316,
+  "symbol": "SOL",
+  "pair": "SOLUSDT",
+  "basket": "swing",
+  "action": "long",
+  "entry": [
+   71.5,
+   72.5
+  ],
+  "stop": 68.5,
+  "targets": [
+   79.0,
+   84.0,
+   89.0
+  ],
+  "rr": 2.0,
+  "confidence": 62,
+  "votes": [
+   "Claude",
+   "Gemini",
+   "Nemotron"
+  ],
+  "expires_ms": 1796985220316,
+  "valid_until_ms": 1796378400000,
+  "when": "Выставить лимитные покупки 71.5–72.5 на ретесте H4 EMA20/50 (71.88/71.69); цена 73.51 — ждать отката, по рынку не брать. Держать до 4 дек 12:00",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": []
+ },
+ {
+  "id": "2026-12-01 12:17-HYPE-long",
+  "created_ms": 1796121220316,
+  "checked_ms": 1796121220316,
+  "symbol": "HYPE",
+  "pair": "HYPEUSDT",
+  "basket": "early_alts",
+  "action": "long",
+  "entry": [
+   64.0,
+   66.0
+  ],
+  "stop": 60.8,
+  "targets": [
+   76.0,
+   82.0,
+   90.0
+  ],
+  "rr": 2.62,
+  "confidence": 60,
+  "votes": [
+   "Claude",
+   "Nemotron"
+  ],
+  "expires_ms": 1797935620316,
+  "valid_until_ms": 1796378400000,
+  "when": "Выставить лимитные покупки 64–66 на откате к H4 EMA20/50 (65.9/64.64); цена 69.85 — по рынку не брать, ждать дисконт. Держать до 4 дек 12:00",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": []
+ }
+]

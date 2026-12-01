@@ -83,6 +83,9 @@ def _api(provider: str, system: str, user: str, model: str) -> str:
         if r.status_code in (429, 500, 502, 503) and i < 2:
             time.sleep(10 * (i + 1))
             continue
+        if r.status_code == 400 and "response_format" in body and "json" in r.text.lower():
+            body.pop("response_format")  # модель не уложилась в строгий JSON-режим — пробуем без него, парсер разберёт
+            continue
         if r.status_code >= 400:
             raise LLMError(f"{provider}/{model}: {r.status_code} {r.text[:300]}")
         try:
