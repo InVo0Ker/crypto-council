@@ -116,15 +116,15 @@ def render(rep: dict) -> list[str]:
         mode = {"now": "сейчас", "limit": "лимитка", "trigger": "по триггеру"}.get(p.get("entry_mode"), "лимитка")
         m.append(f"• <b>{e(p['symbol'])}</b> {_ico(p['action'])} {e(_short(p))}{lev} · {mode} {fmt_px(min(p['entry']))}–{fmt_px(max(p['entry']))}\n"
                  f"   стоп {fmt_px(p['stop'])} · цели {' / '.join(fmt_px(t) for t in p['targets'][:2])} · R:R {p['rr']}\n"
-                 f"   заявка до {_dt(p.get('valid_until'))} · держим ≤ {e(p.get('hold_text'))} · {p.get('confidence')}% · {len(p['votes_checked'])}/{n_ag} ИИ")
+                 f"   заявка до {_dt(p.get('valid_until'))} · держим ≤ {e(p.get('hold_text'))} · {p.get('confidence')}% · {len(p['votes_checked'])}/{n_ag} ИИ · ⭐ качество {p.get('quality', '—')}")
 
     canc = [x for x in (j.get("previous_review") or []) if x.get("was") != "trade" and x.get("status") == "отменена"]
     if canc:
         m += ["", "<b>✖️ ОТМЕНИЛИ ИДЕИ</b>"] + [f"• {e(x.get('symbol'))} — {e(_cut(x.get('reason'), 110))}" for x in canc[:4]]
 
     if near:
-        m += ["", "<b>⏳ ПОЧТИ ГОТОВЫ</b> (не входим, нужно ≥60%)",
-              "• " + " · ".join(f"{e(r['symbol'])} {r.get('confidence')}%" for r in near[:5])]
+        m += ["", "<b>⏳ НЕ ВЗЯЛИ</b> (слабее или нет места в портфеле)"]
+        m += [f"• {e(r['symbol'])} {_ico(r['action'])} качество {r.get('quality', '—')} — {e(_cut(r.get('reject'), 70))}" for r in near[:4]]
 
     wl = [w for w in (j.get("watchlist") or []) if w.get("level")]
     if wl:
@@ -135,6 +135,9 @@ def render(rep: dict) -> list[str]:
     if j.get("avoid"):
         m += ["", "<b>⛔ НЕ ТРОГАЕМ:</b> " + ", ".join(e(a.get("symbol")) for a in j["avoid"][:8])]
 
+    pf = rep.get("portfolio") or {}
+    if pf:
+        m += ["", f"📦 <b>Портфель:</b> {pf['active']} в позиции + {pf['pending']} заявок из {pf['max_open']} · лонгов {pf['longs']}, шортов {pf['shorts']}"]
     dep = rep.get("deposit") or {}
     if dep:
         m += ["", f"💰 <b>Депозит:</b> ${dep['balance']:,.2f} ({dep['pnl']:+,.2f}$) · закрыто {dep['closed']} · риск на сделку ${dep['risk_usd']:,.2f}"]

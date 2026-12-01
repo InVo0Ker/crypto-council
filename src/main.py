@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
-from . import collect, council, deliver, quant, risk, track
+from . import collect, council, deliver, portfolio, quant, risk, track
 
 ROOT = Path(__file__).resolve().parent.parent
 TZ = ZoneInfo("Europe/Kyiv")
@@ -110,19 +110,28 @@ def main():
     held = {(s["symbol"], s["action"]) for s in sig if s["status"] in ("pending", "active")}
     plan, rejected = risk.apply(c["judge"].get("plan"), c, scr["coins"], cfg, held)
     risk.timing(plan + rejected, cfg)
+    regime, n_ag = c["judge"].get("market_regime"), len(c["round1"])
+    plan, rej_more, cancels = portfolio.select(plan, sig, scr["coins"], n_ag, regime, cfg)
+    for x in rejected:
+        x["quality"] = portfolio.quality(x, scr["coins"].get(x["symbol"]), n_ag, regime)
+    rejected = rej_more + rejected
+    log(f"Отбор по качеству: в плане {len(plan)}, снимаем заявок {len(cancels)}, отсеяно {len(rej_more)}")
+    review = [{**x, "was": "trade", "status": "отменена"} for x in cancels] + (c["judge"].get("previous_review") or [])
     prices = {k: v.get("price") for k, v in scr["coins"].items()}
-    journal = track.reconcile(sig, plan, c["judge"].get("previous_review") or [], prices)
+    journal = track.reconcile(sig, plan, review, prices)
     new_plan = [p for p in plan if (p["symbol"], p["action"]) not in held]
     log(f"План: {len(plan)} сделок, отсеяно: {len(rejected)}")
 
     rep = {"id": rid, "context": ctx, "baskets": scr["baskets"], "table": scr["table"], "news": data["news"], "council": c, "plan": plan,
            "rejected": rejected, "changes": changes, "stats": st, "risk_pct": cfg["risk"]["deposit_risk_pct"],
            "reason": os.getenv("RERUN_REASON") or None, "prev_id": prev and prev["id"], "journal": journal,
+           "portfolio": None,
            "deposit": track.balance(sig, cfg["risk"].get("deposit_usd", 1000), cfg["risk"]["deposit_risk_pct"])}
-    msgs = deliver.render(rep)
 
     if not args.dry_run:
         track.add(sig, new_plan, data["pairs"], cfg["tracking"]["horizon_days"], rid)
+    rep["portfolio"] = portfolio.summary(sig, cfg)
+    msgs = deliver.render(rep)
     track.save(sig)
     out = ROOT / "data" / "reports" / f"{rid.replace(' ', '_').replace(':', '')}.json"
     out.parent.mkdir(parents=True, exist_ok=True)

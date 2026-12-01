@@ -43,7 +43,8 @@
   "last_px": 0.2496,
   "entry_px": 0.243,
   "entry_ms": 1796130000000,
-  "exit_by_ms": 1796994000000
+  "exit_by_ms": 1796994000000,
+  "quality": 78
  },
  {
   "id": "2026-12-01 13:17-NEAR-long",
@@ -80,7 +81,8 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 3.308
+  "last_px": 3.308,
+  "quality": 69
  },
  {
   "id": "2026-12-01 13:17-HYPE-long",
@@ -114,9 +116,17 @@
   "trade_type": "swing",
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "pending",
-  "events": [],
-  "last_px": 69.13
+  "status": "cancelled",
+  "events": [
+   [
+    1796155625322,
+    "отменена советом"
+   ]
+  ],
+  "last_px": 69.13,
+  "quality": 66,
+  "closed_ms": 1796155625322,
+  "cancel_reason": "Снимаем ради качества портфеля: портфель полный (5 сделок, у каждой качество ≥ 69); качество заявки 66."
  },
  {
   "id": "2026-12-01 20:03-JST-long",
@@ -153,7 +163,8 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.156
+  "last_px": 0.156,
+  "quality": 70
  },
  {
   "id": "2026-12-01 20:03-STX-long",
@@ -187,9 +198,17 @@
   "trade_type": "swing",
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "pending",
-  "events": [],
-  "last_px": 0.2715
+  "status": "cancelled",
+  "events": [
+   [
+    1796155625322,
+    "отменена советом"
+   ]
+  ],
+  "last_px": 0.2715,
+  "quality": 62,
+  "closed_ms": 1796155625322,
+  "cancel_reason": "Снимаем ради качества портфеля: портфель полный (5 сделок, у каждой качество ≥ 69); качество заявки 62."
  },
  {
   "id": "2026-12-01 20:03-HBAR-short",
@@ -225,7 +244,8 @@
   "hold_text": "24 ч",
   "status": "pending",
   "events": [],
-  "last_px": 0.05133
+  "last_px": 0.05133,
+  "quality": 70
  },
  {
   "id": "2026-12-01 21:07-XMR-short",
@@ -263,7 +283,8 @@
   "hold_h": 240,
   "hold_text": "10 дн",
   "status": "pending",
-  "events": []
+  "events": [],
+  "quality": 79
  },
  {
   "id": "2026-12-01 21:07-INJ-long",
@@ -298,7 +319,15 @@
   "trade_type": "swing",
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "pending",
-  "events": []
+  "status": "cancelled",
+  "events": [
+   [
+    1796155625322,
+    "отменена советом"
+   ]
+  ],
+  "quality": 65,
+  "closed_ms": 1796155625322,
+  "cancel_reason": "Снимаем ради качества портфеля: портфель полный (5 сделок, у каждой качество ≥ 69); качество заявки 65."
  }
 ]

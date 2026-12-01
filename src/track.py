@@ -42,7 +42,7 @@ def add(sig: list[dict], plan: list[dict], pairs: dict, horizons: dict, report_i
             "confidence": p.get("confidence"), "votes": p["votes_checked"],
             "expires_ms": now + horizons.get(p["basket"], 10) * 24 * H,
             "valid_until_ms": kyiv_ms(p.get("valid_until")), "when": p.get("when"), "entry_mode": p.get("entry_mode"),
-            "trade_type": p.get("trade_type"), "hold_h": p.get("hold_h"), "hold_text": p.get("hold_text"),
+            "trade_type": p.get("trade_type"), "quality": p.get("quality"), "hold_h": p.get("hold_h"), "hold_text": p.get("hold_text"),
             "status": "pending" if pairs.get(p["symbol"]) else "untracked", "events": []})
 
 

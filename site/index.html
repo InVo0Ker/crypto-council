@@ -309,8 +309,8 @@ function renderToday(){
       <h1>${usd(bal)}</h1>
       <p><b class="${pnl>0?"up":pnl<0?"down":""}">${pnl>=0?"+":""}${usd(pnl)} (${pnl>=0?"+":""}${(pnl/D*100).toFixed(2)}%)</b> · закрыто ${closed.length} · в плюс ${wins} из ${closed.length}</p></div>
     <div class="kpis">
-      <div class="kpi"><div class="k">Открыто</div><div class="v">${open.length}</div></div>
-      <div class="kpi"><div class="k">Ждём вход</div><div class="v">${wait.length}</div></div>
+      <div class="kpi"><div class="k">Портфель</div><div class="v">${open.length+wait.length} / ${META.max_open||5}</div></div>
+      <div class="kpi"><div class="k">В позиции · заявки</div><div class="v">${open.length} · ${wait.length}</div></div>
       <div class="kpi"><div class="k">Средний результат</div><div class="v">${closed.length?Rtxt(closed.reduce((a,s)=>a+s.r,0)/closed.length):"—"}</div></div>
       <div class="kpi"><div class="k">Рынок</div><div class="v ${reg[1]}">${reg[0]}</div></div>
     </div></section>`;
@@ -324,7 +324,7 @@ function renderToday(){
       mid=`${fmt(s.entry_px)} → ${fmt(exitPx(s))} (${why}) · ${dt(s.entry_ms||s.created_ms)} → ${dt(s.closed_ms)}`;
       right=`<b class="mono ${s.r>0?"up":"down"}">${Rtxt(s.r)} · ${s._usd>=0?"+":""}${usd(s._usd||0)}</b>`}
     return `<button class="row trow" data-id="${esc(s.id)}" aria-expanded="false"><span class="s">${esc(s.symbol)}</span><span class="pill ${l?"p-long":"p-short"}">${l?"LONG":"SHORT"}</span>
-      <span class="t2"><span class="atag ${tag[1]}">${tag[0]}</span> <span class="muted sm">${lbl(s)}</span><br>${mid}</span><span>${right}</span></button><div class="slot" hidden></div>`};
+      <span class="t2"><span class="atag ${tag[1]}">${tag[0]}</span> <span class="muted sm">${lbl(s)}${s.quality?` · ⭐ качество ${s.quality}`:""}</span><br>${mid}</span><span>${right}</span></button><div class="slot" hidden></div>`};
   const grp=(title,list,empty)=>`<div class="h"><h2>${title}</h2><span class="muted">${list.length}</span></div>`+(list.length?`<div class="rows">${list.map(row).join("")}</div>`:`<div class="empty sm">${empty}</div>`);
   h+=grp("🟢 Открытые сделки",open,"Нет открытых сделок");
   h+=grp("⏳ Ждём входа",wait,"Нет заявок — совет пока не нашёл хороших входов");

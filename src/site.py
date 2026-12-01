@@ -71,9 +71,11 @@ def build(limit: int = 60):
             syms |= {p["symbol"] for p in s["plan"] + s["rejected"]}
     (OUT / "index.json").write_text(json.dumps(index[::-1], **J))
 
-    cfg = yaml.safe_load((ROOT / "config.yaml").read_text())["risk"]
+    full = yaml.safe_load((ROOT / "config.yaml").read_text())
+    cfg = full["risk"]
     (OUT / "meta.json").write_text(json.dumps({"deposit": cfg.get("deposit_usd", 1000), "risk_pct": cfg["deposit_risk_pct"],
-                                               "start": cfg.get("start_date", "")}, **J))
+                                               "start": cfg.get("start_date", ""),
+                                               "max_open": (full.get("portfolio") or {}).get("max_open", 5)}, **J))
     sig_f = ROOT / "data" / "signals.json"
     sig = json.loads(sig_f.read_text()) if sig_f.exists() else []
     (OUT / "signals.json").write_text(json.dumps(sig, **J))
