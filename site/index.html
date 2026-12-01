@@ -174,6 +174,7 @@ const REG={risk_on:["Risk-on","up"],neutral:["Нейтрально",""],risk_off
 const fmt=x=>{if(x==null||x===""||isNaN(x))return"—";x=+x;const a=Math.abs(x);return a>=1000?x.toLocaleString("ru-RU",{maximumFractionDigits:0}):a>=1?String(+x.toPrecision(5)):String(+x.toPrecision(4))};
 const pct=x=>x==null?"—":`<span class="${x>=0?"up":"down"}">${x>0?"+":""}${(+x).toFixed(1)}%</span>`;
 const dt=ms=>new Date(ms).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const dd=s=>s&&s.length>=16?`${s.slice(8,10)}.${s.slice(5,7)} ${s.slice(11,16)}`:(s||"—");
 const lo=a=>Math.min(...a), hi=a=>Math.max(...a);
 let R=null,SIG=[],charts=[];
 
@@ -243,7 +244,7 @@ function tradeCard(p,{rejected=false,agents=[],ts}={}){
    <div class="trade-b">
      <div class="chart" id="${id}"></div>
      <div class="side">
-       ${!rejected&&(p.when||p.valid_until)?`<div class="when"><b>⏰ ${esc(p.when||MODE[p.entry_mode]||"")}</b>${p.valid_until?`<span>Действует до <b class="mono">${esc(p.valid_until)}</b></span>`:""}</div>`:""}
+       ${!rejected&&(p.when||p.valid_until)?`<div class="when"><b>⏰ ${esc(p.when||MODE[p.entry_mode]||"")}</b>${p.valid_until?`<span>Заявку держим до <b class="mono">${esc(dd(p.valid_until))}</b> — не исполнилась, снимаем</span>`:""}${p.hold_text?`<span>После входа держим максимум <b>${esc(p.hold_text)}</b> — потом закрываем</span>`:""}</div>`:""}
        <dl class="lv">
          <dt>Вход</dt><dd>${fmt(lo(p.entry))} – ${fmt(hi(p.entry))}</dd>
          <dt>Стоп</dt><dd class="down">${fmt(p.stop)} <span class="muted">−${p.stop_pct??"?"}%</span></dd>
@@ -299,12 +300,12 @@ function renderToday(){
   const acts=r.plan.map(p=>{const s=SIG.find(x=>x.id===sid(p));let st=s?.status;
     const tag=st==="active"?["В ПОЗИЦИИ","a-in"]:st==="tp"?["ЦЕЛЬ 1 ✓","a-in"]:st==="stopped"?["СТОП","a-out"]:st==="expired"?["ОТМЕНЕНА","a-out"]:
       p.entry_mode==="now"?["ВХОДИТЬ СЕЙЧАС","a-now"]:p.entry_mode==="trigger"?["ЖДАТЬ ТРИГГЕР","a-wait"]:["ЛИМИТКА","a-lim"];
-    return {p,tag,text:p.when||MODE[p.entry_mode]||"",until:p.valid_until}});
+    return {p,tag,text:`${TT[ttype(p)]} · ${p.when||MODE[p.entry_mode]||""}`,until:st==="active"?null:p.valid_until}});
   SIG.filter(s=>s.status==="active"&&!r.plan.some(p=>sid(p)===s.id)).forEach(s=>acts.unshift({p:s,tag:["В ПОЗИЦИИ","a-in"],
     text:`Открыта по сигналу ${dt(s.created_ms)}: стоп ${fmt(s.stop)}, цель ${fmt(s.targets[0])}`,until:null}));
   if(acts.length)h+=`<div class="h"><h2>План действий</h2><span class="muted">что делать прямо сейчас</span></div><div class="rows">
     ${acts.map(a=>{const l=a.p.action!=="short";return `<div class="row act"><span class="s">${esc(a.p.symbol)}</span><span class="pill ${l?"p-long":"p-short"}">${l?"LONG":"SHORT"}</span>
-      <span class="t2"><span class="atag ${a.tag[1]}">${a.tag[0]}</span> ${esc(a.text)}</span><span class="mono muted sm">${a.until?"до "+esc(a.until.slice(5).replace("-",".")):""}</span></div>`}).join("")}</div>`;
+      <span class="t2"><span class="atag ${a.tag[1]}">${a.tag[0]}</span> ${esc(a.text)}</span><span class="mono muted sm">${a.until?"заявка до "+esc(dd(a.until)):""}${a.p.hold_text?"<br>держим ≤ "+esc(a.p.hold_text):""}</span></div>`}).join("")}</div>`;
   const pr=(j.previous_review||[]).slice().sort((a,b)=>(a.status==="в силе")-(b.status==="в силе"));
   if(pr.length)h+=`<div class="h"><h2>Что изменилось</h2><span class="muted">с отчёта ${esc(r.prev_id||"")} · нажми, чтобы раскрыть</span></div>
     <div class="mini">${pr.map(x=>{const v=RV[x.status]||["•",""];return `<div class="it one"><b class="${v[1]}">${v[0]} ${esc(x.symbol)} · ${esc(x.status)}</b> ${esc(x.reason)}</div>`}).join("")}</div>`;

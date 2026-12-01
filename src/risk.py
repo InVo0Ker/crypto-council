@@ -9,6 +9,38 @@ def _num(x):
         return None
 
 
+import time
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+TZ = ZoneInfo("Europe/Kyiv")
+
+
+def _hold_text(h: int) -> str:
+    return f"{h} ч" if h < 48 else f"{round(h / 24)} дн"
+
+
+def timing(items: list[dict], cfg: dict) -> None:
+    """Срок заявки и максимальное время в сделке по типу сделки. Пишет valid_until, hold_h, hold_text, entry_window_text."""
+    from .deliver import trade_type
+    t = cfg.get("timing") or {}
+    now = time.time()
+    for p in items:
+        tt = trade_type(p)
+        p["trade_type"] = tt
+        win = t.get("entry_window_h", {}).get(tt, 72)
+        hold = t.get("max_hold_h", {}).get(tt, 240)
+        cap = now + win * 3600
+        ai = None
+        try:
+            ai = datetime.strptime(str(p.get("valid_until") or "")[:16], "%Y-%m-%d %H:%M").replace(tzinfo=TZ).timestamp()
+        except ValueError:
+            pass
+        dl = min(ai, cap) if ai and ai > now else cap
+        p["valid_until"] = datetime.fromtimestamp(dl, TZ).strftime("%Y-%m-%d %H:%M")
+        p["hold_h"], p["hold_text"] = hold, _hold_text(hold)
+
+
 def count_votes(final_ideas: dict, symbol: str, action: str) -> list[str]:
     return [n for n, ideas in final_ideas.items()
             if any(str(i.get("symbol", "")).upper() == symbol and i.get("action") == action for i in ideas)]

@@ -42,7 +42,7 @@ def add(sig: list[dict], plan: list[dict], pairs: dict, horizons: dict, report_i
             "confidence": p.get("confidence"), "votes": p["votes_checked"],
             "expires_ms": now + horizons.get(p["basket"], 10) * 24 * H,
             "valid_until_ms": kyiv_ms(p.get("valid_until")), "when": p.get("when"), "entry_mode": p.get("entry_mode"),
-            "trade_type": p.get("trade_type"),
+            "trade_type": p.get("trade_type"), "hold_h": p.get("hold_h"), "hold_text": p.get("hold_text"),
             "status": "pending" if pairs.get(p["symbol"]) else "untracked", "events": []})
 
 
@@ -59,13 +59,19 @@ def update(sig: list[dict]) -> list[dict]:
         lo_e, hi_e = min(s["entry"]), max(s["entry"])
         sign = 1 if s["action"] == "long" else -1
         for t, _o, hi, lo, close, _v in ks:
-            if t > s["expires_ms"]:
+            if s["status"] == "pending" and not s.get("valid_until_ms") and t > s["expires_ms"]:
                 break
             if s["status"] == "pending" and s.get("valid_until_ms") and t > s["valid_until_ms"]:
                 s["status"] = "expired"; s["events"].append([t, "время вышло"]); break
             if s["status"] == "pending" and lo <= hi_e and hi >= lo_e:
                 s["status"], s["entry_px"] = "active", (lo_e + hi_e) / 2
+                s["entry_ms"] = t
+                s["exit_by_ms"] = t + (s.get("hold_h") or 240) * H
                 s["events"].append([t, "вход"])
+            if s["status"] == "active" and t > s.get("exit_by_ms", s["expires_ms"]):
+                risk = abs(s["entry_px"] - s["stop"])
+                s.update(status="timeout", r=round(sign * (s.get("last_px", s["entry_px"]) - s["entry_px"]) / risk, 2), closed_ms=t)
+                s["events"].append([t, "время сделки вышло"]); break
             if s["status"] == "active":
                 risk = abs(s["entry_px"] - s["stop"])
                 if (sign == 1 and lo <= s["stop"]) or (sign == -1 and hi >= s["stop"]):
@@ -76,12 +82,12 @@ def update(sig: list[dict]) -> list[dict]:
             s["last_px"] = close
         if ks:
             s["checked_ms"] = ks[-1][0] + H
-        if s["status"] in ("pending", "active") and now > s["expires_ms"]:
-            if s["status"] == "pending":
-                s["status"] = "expired"
-            else:
-                risk = abs(s["entry_px"] - s["stop"])
-                s.update(status="timeout", r=round(sign * (s.get("last_px", s["entry_px"]) - s["entry_px"]) / risk, 2))
+        if s["status"] == "pending" and now > (s.get("valid_until_ms") or s["expires_ms"]):
+            s["status"] = "expired"; s["events"].append([now, "время вышло"])
+        if s["status"] == "active" and now > s.get("exit_by_ms", s["expires_ms"]):
+            risk = abs(s["entry_px"] - s["stop"])
+            s.update(status="timeout", r=round(sign * (s.get("last_px", s["entry_px"]) - s["entry_px"]) / risk, 2), closed_ms=now)
+            s["events"].append([now, "время сделки вышло"])
         if s["events"] and s["events"][-1][0] >= now - 13 * H or s["status"] in ("expired", "timeout"):
             changes.append(s)
     return changes

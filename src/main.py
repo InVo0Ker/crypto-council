@@ -91,6 +91,7 @@ def main():
     log(f"Пакет данных для ИИ: {len(package)} символов")
     c = council.run_council(cfg, package, log)
     plan, rejected = risk.apply(c["judge"].get("plan"), c, scr["coins"], cfg)
+    risk.timing(plan + rejected, cfg)
     log(f"План: {len(plan)} сделок, отсеяно: {len(rejected)}")
 
     rep = {"id": rid, "context": ctx, "baskets": scr["baskets"], "table": scr["table"], "news": data["news"], "council": c, "plan": plan,

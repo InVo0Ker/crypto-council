@@ -56,5 +56,9 @@ news_feeds:
   - https://bitcoinmagazine.com/.rss/full/
 news_max: 35
 
+timing:   # жёсткие сроки по типу сделки (код обрезает, даже если ИИ дал больше)
+  entry_window_h: {scalp: 4, intraday: 12, swing: 72, position: 120, spot: 168}   # сколько максимум ждать исполнения заявки
+  max_hold_h: {scalp: 12, intraday: 24, swing: 240, position: 1008, spot: 1440}     # сколько максимум держать после входа
+
 tracking:
   horizon_days: {spot_long: 45, swing: 10, futures: 3, early_alts: 21}

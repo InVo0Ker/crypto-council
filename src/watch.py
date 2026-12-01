@@ -31,7 +31,8 @@ def _t(ms) -> str:
 
 
 def _name(s) -> str:
-    return f"<b>{e(s['symbol'])}</b> {SIDE.get(s.get('action'), '')}"
+    """Монета, направление и тип сделки — всегда видно, что это за сделка."""
+    return f"<b>{e(s['symbol'])}</b> {SIDE.get(s.get('action'), '')} · {e(deliver.trade_label(s))}"
 
 
 def _zone(s) -> str:
@@ -85,7 +86,8 @@ def main():
         for t, ev in s["events"][before.get(s["id"], 0):]:
             if ev == "вход":
                 b["change"].append(f"{_name(s)} — <b>вход исполнен</b> ~{fp(s['entry_px'])}.\n"
-                                   f"   Сразу поставь стоп <b>{fp(s['stop'])}</b>. Цели: {_tg(s)}.")
+                                   f"   Сразу поставь стоп <b>{fp(s['stop'])}</b>. Цели: {_tg(s)}.\n"
+                                   f"   ⏳ Держим максимум до <b>{_t(s.get('exit_by_ms'))}</b> ({e(s.get('hold_text') or '')}) — не дошло до цели, закрываем по рынку.")
             elif ev == "цель 1":
                 b["change"].append(f"{_name(s)} — <b>цель 1 ({fp(s['targets'][0])}) достигнута</b>.\n"
                                    f"   Закрой 30–50% позиции, стоп перенеси в безубыток <b>{fp(s['entry_px'])}</b>."
@@ -93,7 +95,19 @@ def main():
             elif ev == "стоп":
                 b["closed"].append(f"{_name(s)} — <b>закрыта по стопу</b> {fp(s['stop'])} (−1R). Новых действий не нужно.")
             elif ev == "время вышло":
-                b["closed"].append(f"{_name(s)} — <b>вход не случился</b> до {_t(s.get('valid_until_ms'))}. Сними лимитные ордера.")
+                b["closed"].append(f"{_name(s)} — <b>вход не случился</b> до {_t(s.get('valid_until_ms'))}. <b>Сними лимитные ордера.</b>")
+            elif ev == "время сделки вышло":
+                b["closed"].append(f"{_name(s)} — <b>время сделки вышло</b> ({e(s.get('hold_text') or '')}), цель не достигнута. "
+                                   f"<b>Закрой позицию по рынку</b> (~{fp(s.get('last_px'))}, {s.get('r', 0):+}R).")
+
+    # 1б) напоминания: заявка/сделка истекает в ближайшие 3 часа
+    for s in sig:
+        for st_key, ms, txt in (("pending", s.get("valid_until_ms"), "заявка истекает"), ("active", s.get("exit_by_ms"), "время сделки истекает")):
+            key = f"remind|{s['id']}|{st_key}"
+            if s["status"] == st_key and ms and 0 < ms - now <= 3 * H and key not in st["alerted"]:
+                st["alerted"].append(key)
+                b["change"].append(f"{_name(s)} — ⏳ <b>{txt} в {_t(ms)}</b>. "
+                                   + ("Не исполнится до этого — сними ордер." if st_key == "pending" else "Не дойдёт до цели — закрой по рынку."))
 
     # 2) «ждём сигнала»: триггеры по закрытию часовой свечи
     for w in rep["council"]["judge"].get("watchlist") or []:
@@ -125,9 +139,9 @@ def main():
     # 3) сводка: что запланировано и что открыто (только если есть что сообщить)
     for s in sig:
         if s["status"] == "active":
-            b["plan"].append(f"{_name(s)} — <b>в позиции</b> от ~{fp(s['entry_px'])}, стоп {fp(s['stop'])}, цели {_tg(s)}.")
+            b["plan"].append(f"{_name(s)}\n   <b>в позиции</b> от ~{fp(s['entry_px'])} · стоп {fp(s['stop'])} · цели {_tg(s)} · держим до {_t(s.get('exit_by_ms'))}")
         elif s["status"] == "pending":
-            b["plan"].append(f"{_name(s)} — лимитка {_zone(s)}, стоп {fp(s['stop'])}, до {_t(s.get('valid_until_ms') or s['expires_ms'])}.")
+            b["plan"].append(f"{_name(s)}\n   <b>лимитка</b> {_zone(s)} · стоп {fp(s['stop'])} · ордер снять в {_t(s.get('valid_until_ms') or s['expires_ms'])}")
 
     # 4) резкое движение BTC
     try:

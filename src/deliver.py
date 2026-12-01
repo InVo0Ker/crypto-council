@@ -22,6 +22,12 @@ def fmt_px(x) -> str:
     return f"{x:,.0f}" if x >= 1000 else f"{x:.4g}"
 
 
+def _dt(s) -> str:
+    """'2026-12-02 20:00' → '02.12 20:00'."""
+    s = str(s or "")
+    return e(f"{s[8:10]}.{s[5:7]} {s[11:16]}") if len(s) >= 16 else e(s or "—")
+
+
 def _cut(t, n: int = 260) -> str:
     t = str(t or "").strip()
     if len(t) <= n:
@@ -86,7 +92,8 @@ def render(rep: dict) -> list[str]:
         m1.append("<b>✅ Входим:</b>")
         m1 += [f"• <b>{e(p['symbol'])}</b> {_arrow(p['action'])} · {e(trade_label(p))} · "
                f"{e(p.get('confidence'))}% · {len(p['votes_checked'])}/{len(c['agents'])} ИИ"
-               + (f"\n  ⏰ {e(_cut(p.get('when'), 200))}" if p.get("when") else "") for p in plan]
+               + (f"\n  ⏰ {e(_cut(p.get('when'), 200))}" if p.get("when") else "")
+               + f"\n  🕑 ордер ждём до <b>{_dt(p.get('valid_until'))}</b> · после входа держим максимум <b>{e(p.get('hold_text'))}</b>" for p in plan]
     else:
         m1.append("<b>✅ Входим:</b> сегодня нет — ни одна идея не прошла консенсус и риск-фильтр. Ждём.")
     if near:
@@ -106,9 +113,11 @@ def render(rep: dict) -> list[str]:
     for p in plan:
         lev = f" · плечо x{p['leverage']}" if p["leverage"] > 1 else ""
         m1 += ["", SEP(f"🎯 {p['symbol']} {_arrow(p['action']).upper()}"),
-               f"<b>{e(trade_label(p))}</b> · срок {e(p.get('horizon'))}",
+               f"🏷 <b>Тип: {e(trade_label(p))}</b>",
                f"⏰ <b>Когда:</b> {e(_cut(p.get('when'), 250)) or MODE.get(p.get('entry_mode'), '—')}"
-               + (f" · <b>действует до {e(p.get('valid_until'))}</b>" if p.get("valid_until") else ""),
+               ,
+               f"🕑 <b>Сроки:</b> заявку держим до <b>{_dt(p.get('valid_until'))}</b> — не исполнилась, снимаем. "
+               f"После входа держим максимум <b>{e(p.get('hold_text'))}</b> — не дошло до цели, закрываем по рынку.",
                f"📍 {_lvl(p)}",
                f"📐 R:R {p['rr']} · стоп −{p['stop_pct']}%{lev} · размер ~{p['position_pct_of_deposit']}% депо (риск {rep['risk_pct']}%)",
                f"🗳 {p.get('confidence')}% · за: {e(', '.join(p['votes_checked']))}",
