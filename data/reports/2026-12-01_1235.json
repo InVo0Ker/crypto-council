@@ -1,0 +1,5589 @@
+{
+ "id": "2026-12-01 12:35",
+ "context": {
+  "time_utc": "2026-12-01T10:35+00:00",
+  "global": {
+   "total_mcap_usd": 2088006184313.3765,
+   "mcap_change_24h_pct": -0.10584964983987095,
+   "btc_dominance": 58.73003946190981,
+   "eth_dominance": 9.973820891787707
+  },
+  "fear_greed": {
+   "now": 12,
+   "label": "Extreme Fear",
+   "week_ago": 13
+  },
+  "btc": {
+   "price": 61172.2,
+   "ch24": 2.5,
+   "ch7d": 1.3,
+   "ch30d": -22.1,
+   "d1": {
+    "rsi": 35.5,
+    "trend": "down",
+    "atr%": 4.59,
+    "vol_x": 0.45,
+    "ema50": 69477.2,
+    "ema200": 73436.9,
+    "macd": "+",
+    "hi20": 74217.5,
+    "lo20": 55130.0
+   },
+   "h4": {
+    "rsi": 59.1,
+    "trend": "range",
+    "atr%": 1.73,
+    "vol_x": 0.92,
+    "ema20": 59942.7,
+    "ema50": 60405.5,
+    "macd": "+",
+    "hi20": 61294.6,
+    "lo20": 57873.0
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 2394.1,
+    "perp_vol_m": 5131.0
+   }
+  },
+  "top_chains_tvl": [
+   {
+    "chain": "Ethereum",
+    "token": "ETH",
+    "tvl_bn": 36.95
+   },
+   {
+    "chain": "Solana",
+    "token": "SOL",
+    "tvl_bn": 4.7
+   },
+   {
+    "chain": "Base",
+    "token": null,
+    "tvl_bn": 4.7
+   },
+   {
+    "chain": "Tron",
+    "token": "TRX",
+    "tvl_bn": 4.24
+   },
+   {
+    "chain": "BSC",
+    "token": "BNB",
+    "tvl_bn": 4.23
+   },
+   {
+    "chain": "Hyperliquid L1",
+    "token": "HYPE",
+    "tvl_bn": 2.43
+   },
+   {
+    "chain": "Bitcoin",
+    "token": "BTC",
+    "tvl_bn": 1.44
+   },
+   {
+    "chain": "Arbitrum",
+    "token": "ARB",
+    "tvl_bn": 1.21
+   }
+  ],
+  "coins_scanned": 97,
+  "now_kyiv": "2026-12-01 12:35"
+ },
+ "baskets": {
+  "spot_long": [
+   "JUP",
+   "STX",
+   "NEAR",
+   "QNT"
+  ],
+  "swing": [
+   "WLFI",
+   "SUN",
+   "TRX",
+   "VIRTUAL",
+   "CRV"
+  ],
+  "futures": [],
+  "early_alts": [
+   "LIT",
+   "DRV",
+   "PENGU",
+   "HYPE",
+   "SUI"
+  ]
+ },
+ "table": [
+  {
+   "symbol": "BTC",
+   "name": "Bitcoin",
+   "rank": 1,
+   "price": 61172.2,
+   "mcap_m": 1228991,
+   "vol24_m": 35661,
+   "ch24": 2.5,
+   "ch7d": 1.3,
+   "ch30d": -22.1,
+   "ath_dd": -51.6,
+   "d1": {
+    "rsi": 35.5,
+    "trend": "down",
+    "atr%": 4.59,
+    "vol_x": 0.45,
+    "ema50": 69477.2,
+    "ema200": 73436.9,
+    "macd": "+",
+    "hi20": 74217.5,
+    "lo20": 55130.0
+   },
+   "h4": {
+    "rsi": 59.1,
+    "trend": "range",
+    "atr%": 1.73,
+    "vol_x": 0.92,
+    "ema20": 59942.7,
+    "ema50": 60405.5,
+    "macd": "+",
+    "hi20": 61294.6,
+    "lo20": 57873.0
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 2394.1,
+    "perp_vol_m": 5131.0
+   }
+  },
+  {
+   "symbol": "ETH",
+   "name": "Ethereum",
+   "rank": 2,
+   "price": 1708.5,
+   "mcap_m": 208629,
+   "vol24_m": 13398,
+   "ch24": 2.7,
+   "ch7d": 0.7,
+   "ch30d": -25.1,
+   "ath_dd": -65.5,
+   "d1": {
+    "rsi": 35.6,
+    "trend": "down",
+    "atr%": 5.6,
+    "vol_x": 0.58,
+    "ema50": 2005.6,
+    "ema200": 2174.5,
+    "macd": "+",
+    "hi20": 2066.4,
+    "lo20": 1538.0
+   },
+   "h4": {
+    "rsi": 59.6,
+    "trend": "range",
+    "atr%": 1.97,
+    "vol_x": 1.09,
+    "ema20": 1671.2,
+    "ema50": 1686.9,
+    "macd": "+",
+    "hi20": 1716.4,
+    "lo20": 1603.2
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 1075.3,
+    "perp_vol_m": 812.7
+   }
+  },
+  {
+   "symbol": "BNB",
+   "name": "BNB",
+   "rank": 4,
+   "price": 565.5,
+   "mcap_m": 74284,
+   "vol24_m": 776,
+   "ch24": 2.1,
+   "ch7d": 2.6,
+   "ch30d": -21.0,
+   "ath_dd": -58.8,
+   "d1": {
+    "rsi": 35.9,
+    "trend": "down",
+    "atr%": 4.31,
+    "vol_x": 0.43,
+    "ema50": 635.8,
+    "ema200": 659.5,
+    "macd": "+",
+    "hi20": 682.8,
+    "lo20": 503.8
+   },
+   "h4": {
+    "rsi": 59.7,
+    "trend": "range",
+    "atr%": 1.51,
+    "vol_x": 1.05,
+    "ema20": 556.0,
+    "ema50": 557.7,
+    "macd": "+",
+    "hi20": 568.8,
+    "lo20": 540.5
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 21.6,
+    "perp_vol_m": 4.6
+   }
+  },
+  {
+   "symbol": "XRP",
+   "name": "XRP",
+   "rank": 6,
+   "price": 0.9597,
+   "mcap_m": 60832,
+   "vol24_m": 1366,
+   "ch24": 1.9,
+   "ch7d": 2.1,
+   "ch30d": -23.5,
+   "ath_dd": -73.7,
+   "d1": {
+    "rsi": 38.9,
+    "trend": "down",
+    "atr%": 5.41,
+    "vol_x": 0.31,
+    "ema50": 1.1,
+    "ema200": 1.238,
+    "macd": "+",
+    "hi20": 1.061,
+    "lo20": 0.86
+   },
+   "h4": {
+    "rsi": 58.3,
+    "trend": "range",
+    "atr%": 1.76,
+    "vol_x": 0.7,
+    "ema20": 0.9442,
+    "ema50": 0.9454,
+    "macd": "+",
+    "hi20": 0.9629,
+    "lo20": 0.9148
+   },
+   "perp": {
+    "funding8h%": 0.0044,
+    "oi_m": 58.4,
+    "perp_vol_m": 30.9
+   }
+  },
+  {
+   "symbol": "SOL",
+   "name": "Solana",
+   "rank": 7,
+   "price": 73.45,
+   "mcap_m": 43462,
+   "vol24_m": 2536,
+   "ch24": 2.6,
+   "ch7d": 3.2,
+   "ch30d": -23.4,
+   "ath_dd": -75.0,
+   "d1": {
+    "rsi": 40.6,
+    "trend": "down",
+    "atr%": 5.65,
+    "vol_x": 0.35,
+    "ema50": 84.23,
+    "ema200": 89.62,
+    "macd": "+",
+    "hi20": 83.92,
+    "lo20": 64.87
+   },
+   "h4": {
+    "rsi": 60.3,
+    "trend": "range",
+    "atr%": 1.99,
+    "vol_x": 0.66,
+    "ema20": 71.87,
+    "ema50": 71.69,
+    "macd": "+",
+    "hi20": 74.09,
+    "lo20": 69.12
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 290.0,
+    "perp_vol_m": 131.2
+   }
+  },
+  {
+   "symbol": "FIGR_HELOC",
+   "name": "Figure Heloc",
+   "rank": 8,
+   "price": 1.045,
+   "mcap_m": 28691,
+   "vol24_m": 179,
+   "ch24": 0,
+   "ch7d": 0.3,
+   "ch30d": -1.8,
+   "ath_dd": -2.9
+  },
+  {
+   "symbol": "TRX",
+   "name": "TRON",
+   "rank": 9,
+   "price": 0.2904,
+   "mcap_m": 27575,
+   "vol24_m": 477,
+   "ch24": -2.5,
+   "ch7d": -6.1,
+   "ch30d": -6.7,
+   "ath_dd": -32.7,
+   "d1": {
+    "rsi": 27.2,
+    "trend": "down",
+    "atr%": 1.97,
+    "vol_x": 0.92,
+    "ema50": 0.3143,
+    "ema200": 0.3258,
+    "macd": "-",
+    "hi20": 0.3177,
+    "lo20": 0.285
+   },
+   "h4": {
+    "rsi": 26.5,
+    "trend": "down",
+    "atr%": 0.85,
+    "vol_x": 1.15,
+    "ema20": 0.2964,
+    "ema50": 0.3006,
+    "macd": "-",
+    "hi20": 0.3011,
+    "lo20": 0.285
+   },
+   "perp": {
+    "funding8h%": -0.0344,
+    "oi_m": 9.5,
+    "perp_vol_m": 2.7
+   }
+  },
+  {
+   "symbol": "HYPE",
+   "name": "Hyperliquid",
+   "rank": 10,
+   "price": 69.81,
+   "mcap_m": 16587,
+   "vol24_m": 1239,
+   "ch24": 5.5,
+   "ch7d": 9.0,
+   "ch30d": -21.3,
+   "ath_dd": -28.8,
+   "d1": {
+    "rsi": 52.2,
+    "trend": "range",
+    "atr%": 7.25,
+    "vol_x": 0.45,
+    "ema50": 73.26,
+    "ema200": null,
+    "macd": "+",
+    "hi20": 75.35,
+    "lo20": 55.8
+   },
+   "h4": {
+    "rsi": 67.9,
+    "trend": "up",
+    "atr%": 2.91,
+    "vol_x": 1.28,
+    "ema20": 65.9,
+    "ema50": 64.64,
+    "macd": "+",
+    "hi20": 70.12,
+    "lo20": 60.93
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 1345.7,
+    "perp_vol_m": 512.4
+   }
+  },
+  {
+   "symbol": "ZEC",
+   "name": "Zcash",
+   "rank": 11,
+   "price": 843.7,
+   "mcap_m": 14365,
+   "vol24_m": 1014,
+   "ch24": 10.5,
+   "ch7d": 11.1,
+   "ch30d": -33.1,
+   "ath_dd": -73.7,
+   "d1": {
+    "rsi": 45.5,
+    "trend": "down",
+    "atr%": 11.62,
+    "vol_x": 0.41,
+    "ema50": 988.0,
+    "ema200": 871.3,
+    "macd": "+",
+    "hi20": 1007.2,
+    "lo20": 662.6
+   },
+   "h4": {
+    "rsi": 69.7,
+    "trend": "range",
+    "atr%": 3.95,
+    "vol_x": 0.78,
+    "ema20": 779.9,
+    "ema50": 775.2,
+    "macd": "+",
+    "hi20": 867.7,
+    "lo20": 690.1
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 362.1,
+    "perp_vol_m": 480.9
+   }
+  },
+  {
+   "symbol": "DOGE",
+   "name": "Dogecoin",
+   "rank": 12,
+   "price": 0.05918,
+   "mcap_m": 9276,
+   "vol24_m": 512,
+   "ch24": 1.5,
+   "ch7d": 5.6,
+   "ch30d": -22.2,
+   "ath_dd": -91.9,
+   "d1": {
+    "rsi": 42.2,
+    "trend": "down",
+    "atr%": 5.65,
+    "vol_x": 0.39,
+    "ema50": 0.06738,
+    "ema200": 0.07991,
+    "macd": "+",
+    "hi20": 0.06795,
+    "lo20": 0.05077
+   },
+   "h4": {
+    "rsi": 59.6,
+    "trend": "range",
+    "atr%": 2.11,
+    "vol_x": 0.54,
+    "ema20": 0.05802,
+    "ema50": 0.05749,
+    "macd": "+",
+    "hi20": 0.06083,
+    "lo20": 0.05533
+   },
+   "perp": {
+    "funding8h%": 0.0045,
+    "oi_m": 24.0,
+    "perp_vol_m": 5.6
+   }
+  },
+  {
+   "symbol": "WBT",
+   "name": "WhiteBIT Coin",
+   "rank": 14,
+   "price": 61.67,
+   "mcap_m": 7320,
+   "vol24_m": 92,
+   "ch24": 2.5,
+   "ch7d": 7.9,
+   "ch30d": -18.0,
+   "ath_dd": -29.9
+  },
+  {
+   "symbol": "XMR",
+   "name": "Monero",
+   "rank": 15,
+   "price": 118.7,
+   "mcap_m": 7290,
+   "vol24_m": 58,
+   "ch24": 0.0,
+   "ch7d": -22.1,
+   "ch30d": -35.7,
+   "ath_dd": -51.5,
+   "d1": {
+    "rsi": 38.3,
+    "trend": "down",
+    "atr%": 8.64,
+    "vol_x": 0.04,
+    "ema50": 143.7,
+    "ema200": 155.8,
+    "macd": "-",
+    "hi20": 171.3,
+    "lo20": 100.4
+   },
+   "h4": {
+    "rsi": 46.2,
+    "trend": "down",
+    "atr%": 3.33,
+    "vol_x": 0.63,
+    "ema20": 119.8,
+    "ema50": 123.3,
+    "macd": "-",
+    "hi20": 123.4,
+    "lo20": 108.5
+   },
+   "perp": {
+    "funding8h%": -0.0168,
+    "oi_m": 58.5,
+    "perp_vol_m": 36.7
+   }
+  },
+  {
+   "symbol": "LINK",
+   "name": "Chainlink",
+   "rank": 16,
+   "price": 9.331,
+   "mcap_m": 7150,
+   "vol24_m": 276,
+   "ch24": 2.7,
+   "ch7d": 3.0,
+   "ch30d": -20.9,
+   "ath_dd": -82.3,
+   "d1": {
+    "rsi": 44.9,
+    "trend": "down",
+    "atr%": 5.93,
+    "vol_x": 0.4,
+    "ema50": 10.26,
+    "ema200": 10.4,
+    "macd": "+",
+    "hi20": 10.26,
+    "lo20": 7.972
+   },
+   "h4": {
+    "rsi": 56.7,
+    "trend": "range",
+    "atr%": 2.08,
+    "vol_x": 0.8,
+    "ema20": 9.202,
+    "ema50": 9.153,
+    "macd": "+",
+    "hi20": 9.462,
+    "lo20": 8.963
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 33.0,
+    "perp_vol_m": 5.7
+   }
+  },
+  {
+   "symbol": "ADA",
+   "name": "Cardano",
+   "rank": 18,
+   "price": 0.1516,
+   "mcap_m": 5691,
+   "vol24_m": 248,
+   "ch24": 4.7,
+   "ch7d": 2.6,
+   "ch30d": -21.9,
+   "ath_dd": -95.1,
+   "d1": {
+    "rsi": 41.0,
+    "trend": "down",
+    "atr%": 6.25,
+    "vol_x": 0.44,
+    "ema50": 0.1753,
+    "ema200": 0.2017,
+    "macd": "+",
+    "hi20": 0.1757,
+    "lo20": 0.1333
+   },
+   "h4": {
+    "rsi": 62.5,
+    "trend": "range",
+    "atr%": 2.13,
+    "vol_x": 0.66,
+    "ema20": 0.1468,
+    "ema50": 0.1472,
+    "macd": "+",
+    "hi20": 0.1525,
+    "lo20": 0.14
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 22.0,
+    "perp_vol_m": 5.3
+   }
+  },
+  {
+   "symbol": "XLM",
+   "name": "Stellar",
+   "rank": 20,
+   "price": 0.1255,
+   "mcap_m": 4450,
+   "vol24_m": 85,
+   "ch24": 1.8,
+   "ch7d": -2.9,
+   "ch30d": -26.2,
+   "ath_dd": -85.7,
+   "d1": {
+    "rsi": 35.2,
+    "trend": "down",
+    "atr%": 6.01,
+    "vol_x": 0.28,
+    "ema50": 0.1501,
+    "ema200": 0.1718,
+    "macd": "+",
+    "hi20": 0.1506,
+    "lo20": 0.1197
+   },
+   "h4": {
+    "rsi": 53.7,
+    "trend": "range",
+    "atr%": 1.87,
+    "vol_x": 0.41,
+    "ema20": 0.1241,
+    "ema50": 0.126,
+    "macd": "+",
+    "hi20": 0.1272,
+    "lo20": 0.1198
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 5.0,
+    "perp_vol_m": 1.4
+   }
+  },
+  {
+   "symbol": "BCH",
+   "name": "Bitcoin Cash",
+   "rank": 21,
+   "price": 216.8,
+   "mcap_m": 4358,
+   "vol24_m": 111,
+   "ch24": 2.5,
+   "ch7d": 8.2,
+   "ch30d": -24.3,
+   "ath_dd": -94.3,
+   "d1": {
+    "rsi": 46.3,
+    "trend": "range",
+    "atr%": 5.89,
+    "vol_x": 0.3,
+    "ema50": 236.4,
+    "ema200": 276.9,
+    "macd": "+",
+    "hi20": 230.7,
+    "lo20": 179.9
+   },
+   "h4": {
+    "rsi": 61.2,
+    "trend": "range",
+    "atr%": 2.16,
+    "vol_x": 0.54,
+    "ema20": 211.0,
+    "ema50": 208.4,
+    "macd": "+",
+    "hi20": 217.6,
+    "lo20": 203.2
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 3.7,
+    "perp_vol_m": 1.1
+   }
+  },
+  {
+   "symbol": "NEAR",
+   "name": "NEAR Protocol",
+   "rank": 22,
+   "price": 3.305,
+   "mcap_m": 4333,
+   "vol24_m": 598,
+   "ch24": 9.9,
+   "ch7d": 10.2,
+   "ch30d": -25.3,
+   "ath_dd": -83.9,
+   "d1": {
+    "rsi": 49.3,
+    "trend": "range",
+    "atr%": 9.03,
+    "vol_x": 0.43,
+    "ema50": 3.556,
+    "ema200": 2.999,
+    "macd": "+",
+    "hi20": 3.639,
+    "lo20": 2.55
+   },
+   "h4": {
+    "rsi": 68.7,
+    "trend": "range",
+    "atr%": 3.15,
+    "vol_x": 0.87,
+    "ema20": 3.07,
+    "ema50": 3.041,
+    "macd": "+",
+    "hi20": 3.346,
+    "lo20": 2.854
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 123.0,
+    "perp_vol_m": 45.9
+   }
+  },
+  {
+   "symbol": "LTC",
+   "name": "Litecoin",
+   "rank": 24,
+   "price": 43.61,
+   "mcap_m": 3393,
+   "vol24_m": 200,
+   "ch24": -0.0,
+   "ch7d": 4.8,
+   "ch30d": -22.7,
+   "ath_dd": -89.4,
+   "d1": {
+    "rsi": 40.9,
+    "trend": "down",
+    "atr%": 5.6,
+    "vol_x": 0.29,
+    "ema50": 49.49,
+    "ema200": 52.47,
+    "macd": "+",
+    "hi20": 50.52,
+    "lo20": 37.42
+   },
+   "h4": {
+    "rsi": 51.3,
+    "trend": "range",
+    "atr%": 2.01,
+    "vol_x": 0.48,
+    "ema20": 43.56,
+    "ema50": 43.29,
+    "macd": "-",
+    "hi20": 44.8,
+    "lo20": 42.45
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 12.5,
+    "perp_vol_m": 2.8
+   }
+  },
+  {
+   "symbol": "CC",
+   "name": "Canton",
+   "rank": 25,
+   "price": 0.07811,
+   "mcap_m": 3136,
+   "vol24_m": 6,
+   "ch24": 4.9,
+   "ch7d": 0.8,
+   "ch30d": -20.5,
+   "ath_dd": -59.8,
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 4.7,
+    "perp_vol_m": 0.5
+   }
+  },
+  {
+   "symbol": "UNI",
+   "name": "Uniswap",
+   "rank": 26,
+   "price": 4.957,
+   "mcap_m": 3003,
+   "vol24_m": 308,
+   "ch24": 6.0,
+   "ch7d": 2.5,
+   "ch30d": -32.6,
+   "ath_dd": -89.0,
+   "d1": {
+    "rsi": 41.8,
+    "trend": "down",
+    "atr%": 8.64,
+    "vol_x": 0.42,
+    "ema50": 5.905,
+    "ema200": 5.438,
+    "macd": "+",
+    "hi20": 6.272,
+    "lo20": 4.188
+   },
+   "h4": {
+    "rsi": 63.5,
+    "trend": "range",
+    "atr%": 2.79,
+    "vol_x": 0.47,
+    "ema20": 4.764,
+    "ema50": 4.783,
+    "macd": "+",
+    "hi20": 5.023,
+    "lo20": 4.51
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 23.4,
+    "perp_vol_m": 6.0
+   }
+  },
+  {
+   "symbol": "AVAX",
+   "name": "Avalanche",
+   "rank": 27,
+   "price": 6.655,
+   "mcap_m": 2968,
+   "vol24_m": 166,
+   "ch24": 3.4,
+   "ch7d": -1.4,
+   "ch30d": -24.9,
+   "ath_dd": -95.4,
+   "d1": {
+    "rsi": 37.4,
+    "trend": "down",
+    "atr%": 6.67,
+    "vol_x": 0.32,
+    "ema50": 7.807,
+    "ema200": 8.257,
+    "macd": "+",
+    "hi20": 8.71,
+    "lo20": 6.015
+   },
+   "h4": {
+    "rsi": 57.2,
+    "trend": "range",
+    "atr%": 2.05,
+    "vol_x": 0.61,
+    "ema20": 6.526,
+    "ema50": 6.607,
+    "macd": "+",
+    "hi20": 6.715,
+    "lo20": 6.25
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 11.8,
+    "perp_vol_m": 2.1
+   }
+  },
+  {
+   "symbol": "GRAM",
+   "name": "Gram (prev. Toncoin)",
+   "rank": 29,
+   "price": 1.002,
+   "mcap_m": 2906,
+   "vol24_m": 61,
+   "ch24": 3.5,
+   "ch7d": 1.6,
+   "ch30d": -18.5,
+   "ath_dd": -87.9,
+   "d1": {
+    "rsi": 44.2,
+    "trend": "down",
+    "atr%": 6.42,
+    "vol_x": 0.51,
+    "ema50": 1.123,
+    "ema200": null,
+    "macd": "+",
+    "hi20": 1.29,
+    "lo20": 0.878
+   },
+   "h4": {
+    "rsi": 59.8,
+    "trend": "range",
+    "atr%": 2.37,
+    "vol_x": 1.85,
+    "ema20": 0.972,
+    "ema50": 0.975,
+    "macd": "+",
+    "hi20": 1.008,
+    "lo20": 0.932
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 10.4,
+    "perp_vol_m": 2.0
+   }
+  },
+  {
+   "symbol": "SUI",
+   "name": "Sui",
+   "rank": 30,
+   "price": 0.6838,
+   "mcap_m": 2829,
+   "vol24_m": 268,
+   "ch24": 4.1,
+   "ch7d": 2.5,
+   "ch30d": -24.9,
+   "ath_dd": -87.2,
+   "d1": {
+    "rsi": 40.1,
+    "trend": "down",
+    "atr%": 7.16,
+    "vol_x": 0.32,
+    "ema50": 0.7948,
+    "ema200": 0.8527,
+    "macd": "+",
+    "hi20": 0.829,
+    "lo20": 0.5882
+   },
+   "h4": {
+    "rsi": 60.7,
+    "trend": "range",
+    "atr%": 2.22,
+    "vol_x": 0.56,
+    "ema20": 0.6647,
+    "ema50": 0.6682,
+    "macd": "+",
+    "hi20": 0.6879,
+    "lo20": 0.6358
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 16.4,
+    "perp_vol_m": 5.4
+   }
+  },
+  {
+   "symbol": "HBAR",
+   "name": "Hedera",
+   "rank": 35,
+   "price": 0.05284,
+   "mcap_m": 2337,
+   "vol24_m": 53,
+   "ch24": 1.9,
+   "ch7d": 1.1,
+   "ch30d": -27.1,
+   "ath_dd": -90.7,
+   "d1": {
+    "rsi": 35.2,
+    "trend": "down",
+    "atr%": 6.42,
+    "vol_x": 0.33,
+    "ema50": 0.06471,
+    "ema200": 0.07634,
+    "macd": "+",
+    "hi20": 0.0663,
+    "lo20": 0.04803
+   },
+   "h4": {
+    "rsi": 53.1,
+    "trend": "range",
+    "atr%": 2.26,
+    "vol_x": 0.42,
+    "ema20": 0.05227,
+    "ema50": 0.05275,
+    "macd": "+",
+    "hi20": 0.05375,
+    "lo20": 0.0502
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 5.6,
+    "perp_vol_m": 0.7
+   }
+  },
+  {
+   "symbol": "SHIB",
+   "name": "Shiba Inu",
+   "rank": 37,
+   "price": 3.75e-06,
+   "mcap_m": 2206,
+   "vol24_m": 52,
+   "ch24": 2.2,
+   "ch7d": 3.0,
+   "ch30d": -20.4,
+   "ath_dd": -95.7,
+   "d1": {
+    "rsi": 40.9,
+    "trend": "down",
+    "atr%": 5.42,
+    "vol_x": 0.29,
+    "ema50": 4.274e-06,
+    "ema200": 4.946e-06,
+    "macd": "+",
+    "hi20": 4.39e-06,
+    "lo20": 3.37e-06
+   },
+   "h4": {
+    "rsi": 60.8,
+    "trend": "range",
+    "atr%": 2.04,
+    "vol_x": 0.24,
+    "ema20": 3.658e-06,
+    "ema50": 3.657e-06,
+    "macd": "+",
+    "hi20": 3.79e-06,
+    "lo20": 3.47e-06
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 2.5,
+    "perp_vol_m": 0.4
+   }
+  },
+  {
+   "symbol": "TAO",
+   "name": "Bittensor",
+   "rank": 38,
+   "price": 187.2,
+   "mcap_m": 2191,
+   "vol24_m": 93,
+   "ch24": 1.6,
+   "ch7d": -0.8,
+   "ch30d": -21.9,
+   "ath_dd": -75.4,
+   "d1": {
+    "rsi": 40.8,
+    "trend": "down",
+    "atr%": 7.24,
+    "vol_x": 0.35,
+    "ema50": 215.6,
+    "ema200": 235.1,
+    "macd": "+",
+    "hi20": 219.4,
+    "lo20": 165.4
+   },
+   "h4": {
+    "rsi": 56.0,
+    "trend": "range",
+    "atr%": 2.37,
+    "vol_x": 0.83,
+    "ema20": 183.9,
+    "ema50": 185.0,
+    "macd": "+",
+    "hi20": 188.7,
+    "lo20": 175.7
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 18.6,
+    "perp_vol_m": 2.8
+   }
+  },
+  {
+   "symbol": "QNT",
+   "name": "Quant",
+   "rank": 41,
+   "price": 146.7,
+   "mcap_m": 2129,
+   "vol24_m": 52,
+   "ch24": 7.6,
+   "ch7d": -3.0,
+   "ch30d": -27.4,
+   "ath_dd": -65.8,
+   "d1": {
+    "rsi": 43.2,
+    "trend": "range",
+    "atr%": 9.08,
+    "vol_x": 0.35,
+    "ema50": 162.9,
+    "ema200": 125.8,
+    "macd": "+",
+    "hi20": 173.1,
+    "lo20": 126.9
+   },
+   "h4": {
+    "rsi": 60.7,
+    "trend": "range",
+    "atr%": 2.59,
+    "vol_x": 0.59,
+    "ema20": 141.2,
+    "ema50": 143.7,
+    "macd": "+",
+    "hi20": 146.9,
+    "lo20": 133.0
+   }
+  },
+  {
+   "symbol": "BTW",
+   "name": "Bitway",
+   "rank": 42,
+   "price": 2.03,
+   "mcap_m": 2019,
+   "vol24_m": 50,
+   "ch24": 33.0,
+   "ch7d": 183.4,
+   "ch30d": 75.9,
+   "ath_dd": -26.6
+  },
+  {
+   "symbol": "CRO",
+   "name": "Cronos",
+   "rank": 43,
+   "price": 0.03882,
+   "mcap_m": 2018,
+   "vol24_m": 5,
+   "ch24": -0.8,
+   "ch7d": -3.2,
+   "ch30d": -24.4,
+   "ath_dd": -95.6
+  },
+  {
+   "symbol": "OKB",
+   "name": "OKB",
+   "rank": 44,
+   "price": 87.39,
+   "mcap_m": 1835,
+   "vol24_m": 16,
+   "ch24": 2.9,
+   "ch7d": 5.3,
+   "ch30d": -21.6,
+   "ath_dd": -61.8
+  },
+  {
+   "symbol": "RAIN",
+   "name": "Rain",
+   "rank": 48,
+   "price": 0.002272,
+   "mcap_m": 1624,
+   "vol24_m": 8,
+   "ch24": -11.3,
+   "ch7d": -21.9,
+   "ch30d": -61.2,
+   "ath_dd": -88.3
+  },
+  {
+   "symbol": "PEPE",
+   "name": "Pepe",
+   "rank": 51,
+   "price": 3.68e-06,
+   "mcap_m": 1543,
+   "vol24_m": 410,
+   "ch24": 3.9,
+   "ch7d": 4.1,
+   "ch30d": -27.0,
+   "ath_dd": -86.9,
+   "d1": {
+    "rsi": 44.3,
+    "trend": "down",
+    "atr%": 9.44,
+    "vol_x": 0.67,
+    "ema50": 4.009e-06,
+    "ema200": 3.799e-06,
+    "macd": "+",
+    "hi20": 4.69e-06,
+    "lo20": 3.17e-06
+   },
+   "h4": {
+    "rsi": 59.3,
+    "trend": "range",
+    "atr%": 3.49,
+    "vol_x": 0.9,
+    "ema20": 3.544e-06,
+    "ema50": 3.54e-06,
+    "macd": "+",
+    "hi20": 3.87e-06,
+    "lo20": 3.26e-06
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 16.6,
+    "perp_vol_m": 17.8
+   }
+  },
+  {
+   "symbol": "AAVE",
+   "name": "Aave",
+   "rank": 52,
+   "price": 97.74,
+   "mcap_m": 1508,
+   "vol24_m": 155,
+   "ch24": 5.5,
+   "ch7d": 1.8,
+   "ch30d": -29.2,
+   "ath_dd": -85.2,
+   "d1": {
+    "rsi": 38.7,
+    "trend": "down",
+    "atr%": 7.57,
+    "vol_x": 0.25,
+    "ema50": 117.0,
+    "ema200": 116.1,
+    "macd": "+",
+    "hi20": 120.9,
+    "lo20": 88.97
+   },
+   "h4": {
+    "rsi": 64.4,
+    "trend": "range",
+    "atr%": 2.26,
+    "vol_x": 0.61,
+    "ema20": 94.27,
+    "ema50": 95.54,
+    "macd": "+",
+    "hi20": 98.26,
+    "lo20": 88.97
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 36.6,
+    "perp_vol_m": 7.2
+   }
+  },
+  {
+   "symbol": "ENA",
+   "name": "Ethena",
+   "rank": 54,
+   "price": 0.1075,
+   "mcap_m": 1450,
+   "vol24_m": 211,
+   "ch24": 6.7,
+   "ch7d": 7.3,
+   "ch30d": -43.3,
+   "ath_dd": -92.9,
+   "d1": {
+    "rsi": 38.0,
+    "trend": "down",
+    "atr%": 10.32,
+    "vol_x": 0.39,
+    "ema50": 0.1416,
+    "ema200": 0.1416,
+    "macd": "+",
+    "hi20": 0.1475,
+    "lo20": 0.0897
+   },
+   "h4": {
+    "rsi": 61.6,
+    "trend": "range",
+    "atr%": 3.33,
+    "vol_x": 0.69,
+    "ema20": 0.1026,
+    "ema50": 0.103,
+    "macd": "+",
+    "hi20": 0.1098,
+    "lo20": 0.0962
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 32.8,
+    "perp_vol_m": 12.4
+   }
+  },
+  {
+   "symbol": "ONDO",
+   "name": "Ondo",
+   "rank": 55,
+   "price": 0.2872,
+   "mcap_m": 1397,
+   "vol24_m": 68,
+   "ch24": 4.3,
+   "ch7d": 0.1,
+   "ch30d": -31.0,
+   "ath_dd": -86.6,
+   "d1": {
+    "rsi": 36.8,
+    "trend": "down",
+    "atr%": 7.84,
+    "vol_x": 0.31,
+    "ema50": 0.3467,
+    "ema200": 0.364,
+    "macd": "+",
+    "hi20": 0.3621,
+    "lo20": 0.254
+   },
+   "h4": {
+    "rsi": 56.2,
+    "trend": "range",
+    "atr%": 2.57,
+    "vol_x": 0.33,
+    "ema20": 0.281,
+    "ema50": 0.2842,
+    "macd": "+",
+    "hi20": 0.2987,
+    "lo20": 0.2668
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 10.2,
+    "perp_vol_m": 3.3
+   }
+  },
+  {
+   "symbol": "MNT",
+   "name": "Mantle",
+   "rank": 57,
+   "price": 0.3952,
+   "mcap_m": 1309,
+   "vol24_m": 24,
+   "ch24": -2.0,
+   "ch7d": 0.5,
+   "ch30d": -16.9,
+   "ath_dd": -86.2,
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 1.3,
+    "perp_vol_m": 0.2
+   }
+  },
+  {
+   "symbol": "JST",
+   "name": "JUST",
+   "rank": 58,
+   "price": 0.1626,
+   "mcap_m": 1306,
+   "vol24_m": 51,
+   "ch24": 3.1,
+   "ch7d": 11.1,
+   "ch30d": 19.3,
+   "ath_dd": -15.7,
+   "d1": {
+    "rsi": 65.5,
+    "trend": "up",
+    "atr%": 3.98,
+    "vol_x": 1.05,
+    "ema50": 0.1429,
+    "ema200": 0.1186,
+    "macd": "+",
+    "hi20": 0.1763,
+    "lo20": 0.1385
+   },
+   "h4": {
+    "rsi": 62.2,
+    "trend": "up",
+    "atr%": 2.53,
+    "vol_x": 0.82,
+    "ema20": 0.157,
+    "ema50": 0.1518,
+    "macd": "+",
+    "hi20": 0.1763,
+    "lo20": 0.1463
+   }
+  },
+  {
+   "symbol": "VVV",
+   "name": "Venice Token",
+   "rank": 59,
+   "price": 26.07,
+   "mcap_m": 1285,
+   "vol24_m": 59,
+   "ch24": 3.7,
+   "ch7d": 3.4,
+   "ch30d": 10.7,
+   "ath_dd": -24.5,
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 60.2,
+    "perp_vol_m": 23.3
+   }
+  },
+  {
+   "symbol": "HTX",
+   "name": "HTX DAO",
+   "rank": 60,
+   "price": 1.41e-06,
+   "mcap_m": 1252,
+   "vol24_m": 93,
+   "ch24": -1.3,
+   "ch7d": -4.3,
+   "ch30d": -7.8,
+   "ath_dd": -62.4
+  },
+  {
+   "symbol": "ASTER",
+   "name": "Aster",
+   "rank": 61,
+   "price": 0.4854,
+   "mcap_m": 1246,
+   "vol24_m": 98,
+   "ch24": 0.8,
+   "ch7d": -2.6,
+   "ch30d": -31.1,
+   "ath_dd": -79.9,
+   "d1": {
+    "rsi": 35.3,
+    "trend": "down",
+    "atr%": 7.55,
+    "vol_x": 0.12,
+    "ema50": 0.5954,
+    "ema200": 0.6501,
+    "macd": "+",
+    "hi20": 0.7124,
+    "lo20": 0.4612
+   },
+   "h4": {
+    "rsi": 46.6,
+    "trend": "down",
+    "atr%": 2.13,
+    "vol_x": 0.66,
+    "ema20": 0.4882,
+    "ema50": 0.4976,
+    "macd": "-",
+    "hi20": 0.506,
+    "lo20": 0.4612
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 10.9,
+    "perp_vol_m": 1.7
+   }
+  },
+  {
+   "symbol": "SKY",
+   "name": "Sky",
+   "rank": 62,
+   "price": 0.05342,
+   "mcap_m": 1245,
+   "vol24_m": 33,
+   "ch24": 9.7,
+   "ch7d": 34.6,
+   "ch30d": -23.7,
+   "ath_dd": -47.0,
+   "d1": {
+    "rsi": 51.8,
+    "trend": "range",
+    "atr%": 9.96,
+    "vol_x": 0.31,
+    "ema50": 0.05741,
+    "ema200": 0.06599,
+    "macd": "+",
+    "hi20": 0.05901,
+    "lo20": 0.0362
+   },
+   "h4": {
+    "rsi": 72.8,
+    "trend": "up",
+    "atr%": 4.44,
+    "vol_x": 1.03,
+    "ema20": 0.04889,
+    "ema50": 0.04728,
+    "macd": "+",
+    "hi20": 0.05401,
+    "lo20": 0.04457
+   },
+   "perp": {
+    "funding8h%": 0.0036,
+    "oi_m": 4.2,
+    "perp_vol_m": 5.9
+   }
+  },
+  {
+   "symbol": "DOT",
+   "name": "Polkadot",
+   "rank": 63,
+   "price": 0.672,
+   "mcap_m": 1153,
+   "vol24_m": 77,
+   "ch24": 4.9,
+   "ch7d": -0.8,
+   "ch30d": -29.5,
+   "ath_dd": -98.8,
+   "d1": {
+    "rsi": 35.4,
+    "trend": "down",
+    "atr%": 7.08,
+    "vol_x": 0.38,
+    "ema50": 0.8328,
+    "ema200": 0.9776,
+    "macd": "+",
+    "hi20": 0.853,
+    "lo20": 0.614
+   },
+   "h4": {
+    "rsi": 59.5,
+    "trend": "range",
+    "atr%": 2.3,
+    "vol_x": 0.38,
+    "ema20": 0.6533,
+    "ema50": 0.662,
+    "macd": "+",
+    "hi20": 0.682,
+    "lo20": 0.614
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 5.1,
+    "perp_vol_m": 1.4
+   }
+  },
+  {
+   "symbol": "MORPHO",
+   "name": "Morpho",
+   "rank": 64,
+   "price": 1.606,
+   "mcap_m": 1133,
+   "vol24_m": 11,
+   "ch24": 3.4,
+   "ch7d": -1.8,
+   "ch30d": -31.9,
+   "ath_dd": -61.5,
+   "d1": {
+    "rsi": 38.6,
+    "trend": "down",
+    "atr%": 6.96,
+    "vol_x": 0.23,
+    "ema50": 1.922,
+    "ema200": 2.096,
+    "macd": "+",
+    "hi20": 2.055,
+    "lo20": 1.451
+   },
+   "h4": {
+    "rsi": 56.2,
+    "trend": "range",
+    "atr%": 2.34,
+    "vol_x": 1.16,
+    "ema20": 1.571,
+    "ema50": 1.594,
+    "macd": "+",
+    "hi20": 1.642,
+    "lo20": 1.491
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 3.1,
+    "perp_vol_m": 0.5
+   }
+  },
+  {
+   "symbol": "ICP",
+   "name": "Internet Computer",
+   "rank": 65,
+   "price": 1.991,
+   "mcap_m": 1110,
+   "vol24_m": 27,
+   "ch24": 2.3,
+   "ch7d": -4.7,
+   "ch30d": -21.5,
+   "ath_dd": -99.7,
+   "d1": {
+    "rsi": 40.1,
+    "trend": "down",
+    "atr%": 7.73,
+    "vol_x": 0.2,
+    "ema50": 2.362,
+    "ema200": 2.514,
+    "macd": "+",
+    "hi20": 2.657,
+    "lo20": 1.86
+   },
+   "h4": {
+    "rsi": 56.2,
+    "trend": "range",
+    "atr%": 2.24,
+    "vol_x": 0.22,
+    "ema20": 1.956,
+    "ema50": 1.991,
+    "macd": "+",
+    "hi20": 2.028,
+    "lo20": 1.86
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 2.3,
+    "perp_vol_m": 0.6
+   }
+  },
+  {
+   "symbol": "BGB",
+   "name": "Bitget Token",
+   "rank": 66,
+   "price": 1.51,
+   "mcap_m": 1057,
+   "vol24_m": 6,
+   "ch24": -0.2,
+   "ch7d": -3.0,
+   "ch30d": -15.6,
+   "ath_dd": -82.1
+  },
+  {
+   "symbol": "PUMP",
+   "name": "Pump.fun",
+   "rank": 67,
+   "price": 0.002953,
+   "mcap_m": 1036,
+   "vol24_m": 103,
+   "ch24": 10.9,
+   "ch7d": 18.0,
+   "ch30d": -31.1,
+   "ath_dd": -66.6,
+   "d1": {
+    "rsi": 47.9,
+    "trend": "range",
+    "atr%": 9.93,
+    "vol_x": 0.8,
+    "ema50": 0.003419,
+    "ema200": 0.003251,
+    "macd": "+",
+    "hi20": 0.003564,
+    "lo20": 0.002185
+   },
+   "h4": {
+    "rsi": 70.4,
+    "trend": "range",
+    "atr%": 3.38,
+    "vol_x": 0.85,
+    "ema20": 0.002716,
+    "ema50": 0.002652,
+    "macd": "+",
+    "hi20": 0.003008,
+    "lo20": 0.002472
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 50.8,
+    "perp_vol_m": 22.4
+   }
+  },
+  {
+   "symbol": "WLD",
+   "name": "Worldcoin",
+   "rank": 70,
+   "price": 0.2498,
+   "mcap_m": 950,
+   "vol24_m": 91,
+   "ch24": 2.3,
+   "ch7d": 3.9,
+   "ch30d": -37.8,
+   "ath_dd": -97.9,
+   "d1": {
+    "rsi": 36.3,
+    "trend": "down",
+    "atr%": 8.72,
+    "vol_x": 0.22,
+    "ema50": 0.328,
+    "ema200": 0.3708,
+    "macd": "+",
+    "hi20": 0.3106,
+    "lo20": 0.2093
+   },
+   "h4": {
+    "rsi": 59.5,
+    "trend": "range",
+    "atr%": 2.45,
+    "vol_x": 0.55,
+    "ema20": 0.244,
+    "ema50": 0.2439,
+    "macd": "+",
+    "hi20": 0.2532,
+    "lo20": 0.233
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 19.7,
+    "perp_vol_m": 2.3
+   }
+  },
+  {
+   "symbol": "ETC",
+   "name": "Ethereum Classic",
+   "rank": 71,
+   "price": 5.81,
+   "mcap_m": 925,
+   "vol24_m": 15,
+   "ch24": 1.2,
+   "ch7d": -0.3,
+   "ch30d": -19.0,
+   "ath_dd": -96.5,
+   "d1": {
+    "rsi": 39.9,
+    "trend": "down",
+    "atr%": 5.52,
+    "vol_x": 0.22,
+    "ema50": 6.619,
+    "ema200": 7.423,
+    "macd": "+",
+    "hi20": 6.68,
+    "lo20": 5.1
+   },
+   "h4": {
+    "rsi": 53.1,
+    "trend": "range",
+    "atr%": 1.8,
+    "vol_x": 0.72,
+    "ema20": 5.763,
+    "ema50": 5.791,
+    "macd": "+",
+    "hi20": 5.89,
+    "lo20": 5.57
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 1.5,
+    "perp_vol_m": 0.2
+   }
+  },
+  {
+   "symbol": "PIEVERSE",
+   "name": "Pieverse",
+   "rank": 72,
+   "price": 3.19,
+   "mcap_m": 876,
+   "vol24_m": 77,
+   "ch24": -14.8,
+   "ch7d": 1.3,
+   "ch30d": 206.8,
+   "ath_dd": -40.1
+  },
+  {
+   "symbol": "NIGHT",
+   "name": "Midnight",
+   "rank": 73,
+   "price": 0.05226,
+   "mcap_m": 868,
+   "vol24_m": 23,
+   "ch24": 3.2,
+   "ch7d": 7.8,
+   "ch30d": 25.3,
+   "ath_dd": -55.9,
+   "d1": {
+    "rsi": 61.9,
+    "trend": "up",
+    "atr%": 8.36,
+    "vol_x": 0.25,
+    "ema50": 0.04404,
+    "ema200": 0.03531,
+    "macd": "+",
+    "hi20": 0.05862,
+    "lo20": 0.03896
+   },
+   "h4": {
+    "rsi": 51.8,
+    "trend": "up",
+    "atr%": 3.93,
+    "vol_x": 0.33,
+    "ema20": 0.05211,
+    "ema50": 0.05051,
+    "macd": "-",
+    "hi20": 0.05862,
+    "lo20": 0.0495
+   }
+  },
+  {
+   "symbol": "KCS",
+   "name": "KuCoin",
+   "rank": 74,
+   "price": 6.07,
+   "mcap_m": 848,
+   "vol24_m": 8,
+   "ch24": 2.0,
+   "ch7d": 2.2,
+   "ch30d": -15.0,
+   "ath_dd": -78.9
+  },
+  {
+   "symbol": "JUP",
+   "name": "Jupiter",
+   "rank": 75,
+   "price": 0.2483,
+   "mcap_m": 823,
+   "vol24_m": 52,
+   "ch24": 2.1,
+   "ch7d": 3.6,
+   "ch30d": -5.6,
+   "ath_dd": -87.6,
+   "d1": {
+    "rsi": 49.9,
+    "trend": "range",
+    "atr%": 8.22,
+    "vol_x": 0.39,
+    "ema50": 0.2575,
+    "ema200": 0.2413,
+    "macd": "+",
+    "hi20": 0.2732,
+    "lo20": 0.2065
+   },
+   "h4": {
+    "rsi": 56.7,
+    "trend": "up",
+    "atr%": 2.86,
+    "vol_x": 1.3,
+    "ema20": 0.2436,
+    "ema50": 0.2407,
+    "macd": "-",
+    "hi20": 0.2524,
+    "lo20": 0.2313
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 6.9,
+    "perp_vol_m": 2.6
+   }
+  },
+  {
+   "symbol": "ARB",
+   "name": "Arbitrum",
+   "rank": 76,
+   "price": 0.117,
+   "mcap_m": 818,
+   "vol24_m": 85,
+   "ch24": 7.7,
+   "ch7d": 2.5,
+   "ch30d": -28.8,
+   "ath_dd": -95.1,
+   "d1": {
+    "rsi": 38.1,
+    "trend": "down",
+    "atr%": 8.58,
+    "vol_x": 0.53,
+    "ema50": 0.1421,
+    "ema200": 0.1371,
+    "macd": "+",
+    "hi20": 0.1528,
+    "lo20": 0.1042
+   },
+   "h4": {
+    "rsi": 60.6,
+    "trend": "range",
+    "atr%": 2.7,
+    "vol_x": 0.98,
+    "ema20": 0.1128,
+    "ema50": 0.1142,
+    "macd": "+",
+    "hi20": 0.1192,
+    "lo20": 0.1059
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 6.9,
+    "perp_vol_m": 2.2
+   }
+  },
+  {
+   "symbol": "POL",
+   "name": "POL (ex-MATIC)",
+   "rank": 77,
+   "price": 0.07605,
+   "mcap_m": 810,
+   "vol24_m": 37,
+   "ch24": 0.3,
+   "ch7d": -1.7,
+   "ch30d": -18.0,
+   "ath_dd": -94.1,
+   "d1": {
+    "rsi": 38.2,
+    "trend": "down",
+    "atr%": 5.38,
+    "vol_x": 0.34,
+    "ema50": 0.08545,
+    "ema200": 0.08973,
+    "macd": "+",
+    "hi20": 0.08971,
+    "lo20": 0.07168
+   },
+   "h4": {
+    "rsi": 50.6,
+    "trend": "range",
+    "atr%": 1.71,
+    "vol_x": 0.87,
+    "ema20": 0.07583,
+    "ema50": 0.07651,
+    "macd": "+",
+    "hi20": 0.07748,
+    "lo20": 0.07352
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 3.3,
+    "perp_vol_m": 0.3
+   }
+  },
+  {
+   "symbol": "GT",
+   "name": "Gate",
+   "rank": 78,
+   "price": 7.3,
+   "mcap_m": 764,
+   "vol24_m": 6,
+   "ch24": 5.6,
+   "ch7d": 7.5,
+   "ch30d": -23.8,
+   "ath_dd": -71.2
+  },
+  {
+   "symbol": "RENDER",
+   "name": "Render",
+   "rank": 80,
+   "price": 1.336,
+   "mcap_m": 742,
+   "vol24_m": 23,
+   "ch24": 3.2,
+   "ch7d": 2.3,
+   "ch30d": -16.1,
+   "ath_dd": -90.2,
+   "d1": {
+    "rsi": 43.3,
+    "trend": "down",
+    "atr%": 7.34,
+    "vol_x": 0.25,
+    "ema50": 1.5,
+    "ema200": 1.618,
+    "macd": "+",
+    "hi20": 1.562,
+    "lo20": 1.19
+   },
+   "h4": {
+    "rsi": 55.2,
+    "trend": "range",
+    "atr%": 2.39,
+    "vol_x": 0.74,
+    "ema20": 1.313,
+    "ema50": 1.323,
+    "macd": "cross_up",
+    "hi20": 1.391,
+    "lo20": 1.248
+   },
+   "perp": {
+    "funding8h%": -0.0252,
+    "oi_m": 1.8,
+    "perp_vol_m": 0.6
+   }
+  },
+  {
+   "symbol": "ALGO",
+   "name": "Algorand",
+   "rank": 81,
+   "price": 0.081,
+   "mcap_m": 735,
+   "vol24_m": 35,
+   "ch24": 3.7,
+   "ch7d": 1.0,
+   "ch30d": -15.2,
+   "ath_dd": -97.7,
+   "d1": {
+    "rsi": 45.3,
+    "trend": "down",
+    "atr%": 6.56,
+    "vol_x": 0.4,
+    "ema50": 0.08963,
+    "ema200": 0.09857,
+    "macd": "+",
+    "hi20": 0.0899,
+    "lo20": 0.0692
+   },
+   "h4": {
+    "rsi": 58.7,
+    "trend": "range",
+    "atr%": 2.26,
+    "vol_x": 0.58,
+    "ema20": 0.07906,
+    "ema50": 0.07903,
+    "macd": "+",
+    "hi20": 0.0825,
+    "lo20": 0.0757
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 2.0,
+    "perp_vol_m": 1.9
+   }
+  },
+  {
+   "symbol": "LIT",
+   "name": "Lighter",
+   "rank": 82,
+   "price": 0.743,
+   "mcap_m": 729,
+   "vol24_m": 55,
+   "ch24": 4.1,
+   "ch7d": 22.3,
+   "ch30d": -7.0,
+   "ath_dd": -62.9,
+   "d1": {
+    "rsi": 48.6,
+    "trend": "down",
+    "atr%": 25.16,
+    "vol_x": 0.05,
+    "ema50": 0.7952,
+    "ema200": 0.7722,
+    "macd": "+",
+    "hi20": 1.54,
+    "lo20": 0.521
+   },
+   "h4": {
+    "rsi": 47.0,
+    "trend": "down",
+    "atr%": 10.21,
+    "vol_x": 0.68,
+    "ema20": 0.7552,
+    "ema50": 0.7748,
+    "macd": "-",
+    "hi20": 0.87,
+    "lo20": 0.63
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 88.0,
+    "perp_vol_m": 39.5
+   }
+  },
+  {
+   "symbol": "PEARL",
+   "name": "Pearl",
+   "rank": 86,
+   "price": 1.64,
+   "mcap_m": 652,
+   "vol24_m": 21,
+   "ch24": 0.5,
+   "ch7d": -21.4,
+   "ch30d": 12.9,
+   "ath_dd": -33.8
+  },
+  {
+   "symbol": "ATOM",
+   "name": "Cosmos Hub",
+   "rank": 85,
+   "price": 1.195,
+   "mcap_m": 651,
+   "vol24_m": 30,
+   "ch24": 1.6,
+   "ch7d": -8.4,
+   "ch30d": -19.7,
+   "ath_dd": -97.3,
+   "d1": {
+    "rsi": 38.8,
+    "trend": "down",
+    "atr%": 6.44,
+    "vol_x": 0.43,
+    "ema50": 1.395,
+    "ema200": 1.604,
+    "macd": "+",
+    "hi20": 1.444,
+    "lo20": 1.127
+   },
+   "h4": {
+    "rsi": 51.0,
+    "trend": "range",
+    "atr%": 2.37,
+    "vol_x": 0.32,
+    "ema20": 1.188,
+    "ema50": 1.207,
+    "macd": "+",
+    "hi20": 1.224,
+    "lo20": 1.127
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 3.4,
+    "perp_vol_m": 0.7
+   }
+  },
+  {
+   "symbol": "INJ",
+   "name": "Injective",
+   "rank": 87,
+   "price": 6.229,
+   "mcap_m": 622,
+   "vol24_m": 78,
+   "ch24": 5.5,
+   "ch7d": -0.1,
+   "ch30d": -15.2,
+   "ath_dd": -88.2,
+   "d1": {
+    "rsi": 42.1,
+    "trend": "range",
+    "atr%": 9.5,
+    "vol_x": 0.25,
+    "ema50": 6.966,
+    "ema200": 6.138,
+    "macd": "cross_up",
+    "hi20": 8.376,
+    "lo20": 5.555
+   },
+   "h4": {
+    "rsi": 54.1,
+    "trend": "range",
+    "atr%": 3.13,
+    "vol_x": 0.55,
+    "ema20": 6.119,
+    "ema50": 6.215,
+    "macd": "+",
+    "hi20": 6.318,
+    "lo20": 5.673
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 4.2,
+    "perp_vol_m": 2.2
+   }
+  },
+  {
+   "symbol": "PI",
+   "name": "Pi Network",
+   "rank": 90,
+   "price": 0.04936,
+   "mcap_m": 563,
+   "vol24_m": 5,
+   "ch24": -1.2,
+   "ch7d": -12.1,
+   "ch30d": -36.4,
+   "ath_dd": -98.3
+  },
+  {
+   "symbol": "XDC",
+   "name": "XDC Network",
+   "rank": 92,
+   "price": 0.02585,
+   "mcap_m": 516,
+   "vol24_m": 7,
+   "ch24": 3.7,
+   "ch7d": -1.5,
+   "ch30d": -16.7,
+   "ath_dd": -86.6
+  },
+  {
+   "symbol": "STX",
+   "name": "Stacks",
+   "rank": 93,
+   "price": 0.2734,
+   "mcap_m": 515,
+   "vol24_m": 11,
+   "ch24": 5.9,
+   "ch7d": 4.1,
+   "ch30d": -16.4,
+   "ath_dd": -92.9,
+   "d1": {
+    "rsi": 47.0,
+    "trend": "range",
+    "atr%": 7.72,
+    "vol_x": 0.36,
+    "ema50": 0.2921,
+    "ema200": 0.2651,
+    "macd": "+",
+    "hi20": 0.3123,
+    "lo20": 0.2259
+   },
+   "h4": {
+    "rsi": 62.6,
+    "trend": "range",
+    "atr%": 2.46,
+    "vol_x": 1.04,
+    "ema20": 0.2631,
+    "ema50": 0.2626,
+    "macd": "+",
+    "hi20": 0.2738,
+    "lo20": 0.2494
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 1.1,
+    "perp_vol_m": 0.3
+   }
+  },
+  {
+   "symbol": "CAKE",
+   "name": "PancakeSwap",
+   "rank": 94,
+   "price": 1.577,
+   "mcap_m": 498,
+   "vol24_m": 35,
+   "ch24": 2.2,
+   "ch7d": 0.5,
+   "ch30d": -20.6,
+   "ath_dd": -96.4,
+   "d1": {
+    "rsi": 40.3,
+    "trend": "down",
+    "atr%": 5.62,
+    "vol_x": 0.29,
+    "ema50": 1.794,
+    "ema200": 1.802,
+    "macd": "+",
+    "hi20": 1.83,
+    "lo20": 1.376
+   },
+   "h4": {
+    "rsi": 56.5,
+    "trend": "range",
+    "atr%": 1.86,
+    "vol_x": 0.74,
+    "ema20": 1.553,
+    "ema50": 1.555,
+    "macd": "+",
+    "hi20": 1.589,
+    "lo20": 1.503
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 0.8,
+    "perp_vol_m": 0.2
+   }
+  },
+  {
+   "symbol": "EURC",
+   "name": "EURC",
+   "rank": 96,
+   "price": 1.092,
+   "mcap_m": 498,
+   "vol24_m": 25,
+   "ch24": 0.2,
+   "ch7d": 0.0,
+   "ch30d": -2.2,
+   "ath_dd": -19.2
+  },
+  {
+   "symbol": "BDX",
+   "name": "Beldex",
+   "rank": 95,
+   "price": 0.06316,
+   "mcap_m": 497,
+   "vol24_m": 9,
+   "ch24": 2.3,
+   "ch7d": -9.5,
+   "ch30d": -14.8,
+   "ath_dd": -86.0
+  },
+  {
+   "symbol": "DASH",
+   "name": "Dash",
+   "rank": 99,
+   "price": 36.57,
+   "mcap_m": 469,
+   "vol24_m": 36,
+   "ch24": 2.5,
+   "ch7d": 2.7,
+   "ch30d": -25.1,
+   "ath_dd": -97.6,
+   "d1": {
+    "rsi": 41.3,
+    "trend": "down",
+    "atr%": 7.59,
+    "vol_x": 0.44,
+    "ema50": 42.39,
+    "ema200": 43.37,
+    "macd": "+",
+    "hi20": 42.83,
+    "lo20": 30.72
+   },
+   "h4": {
+    "rsi": 57.9,
+    "trend": "range",
+    "atr%": 2.27,
+    "vol_x": 0.69,
+    "ema20": 35.92,
+    "ema50": 35.87,
+    "macd": "+",
+    "hi20": 37.09,
+    "lo20": 34.36
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 1.6,
+    "perp_vol_m": 0.5
+   }
+  },
+  {
+   "symbol": "ZRO",
+   "name": "LayerZero",
+   "rank": 100,
+   "price": 1.151,
+   "mcap_m": 459,
+   "vol24_m": 53,
+   "ch24": 3.2,
+   "ch7d": 5.6,
+   "ch30d": -37.6,
+   "ath_dd": -84.6,
+   "d1": {
+    "rsi": 39.5,
+    "trend": "down",
+    "atr%": 11.84,
+    "vol_x": 0.37,
+    "ema50": 1.416,
+    "ema200": 1.362,
+    "macd": "+",
+    "hi20": 1.64,
+    "lo20": 0.936
+   },
+   "h4": {
+    "rsi": 59.1,
+    "trend": "range",
+    "atr%": 3.5,
+    "vol_x": 0.54,
+    "ema20": 1.111,
+    "ema50": 1.126,
+    "macd": "+",
+    "hi20": 1.169,
+    "lo20": 1.02
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 41.4,
+    "perp_vol_m": 6.7
+   }
+  },
+  {
+   "symbol": "FIL",
+   "name": "Filecoin",
+   "rank": 102,
+   "price": 0.533,
+   "mcap_m": 455,
+   "vol24_m": 47,
+   "ch24": 2.4,
+   "ch7d": -5.1,
+   "ch30d": -39.6,
+   "ath_dd": -99.8,
+   "d1": {
+    "rsi": 31.4,
+    "trend": "down",
+    "atr%": 8.75,
+    "vol_x": 0.26,
+    "ema50": 0.7172,
+    "ema200": 0.8298,
+    "macd": "+",
+    "hi20": 0.7583,
+    "lo20": 0.4848
+   },
+   "h4": {
+    "rsi": 55.2,
+    "trend": "range",
+    "atr%": 2.62,
+    "vol_x": 0.42,
+    "ema20": 0.5223,
+    "ema50": 0.533,
+    "macd": "+",
+    "hi20": 0.5373,
+    "lo20": 0.4877
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 2.5,
+    "perp_vol_m": 0.3
+   }
+  },
+  {
+   "symbol": "ETHFI",
+   "name": "Ether.fi",
+   "rank": 103,
+   "price": 0.4514,
+   "mcap_m": 450,
+   "vol24_m": 32,
+   "ch24": 9.1,
+   "ch7d": -6.4,
+   "ch30d": -28.3,
+   "ath_dd": -94.7,
+   "d1": {
+    "rsi": 39.8,
+    "trend": "down",
+    "atr%": 9.61,
+    "vol_x": 0.69,
+    "ema50": 0.5437,
+    "ema200": 0.5335,
+    "macd": "cross_up",
+    "hi20": 0.6419,
+    "lo20": 0.4059
+   },
+   "h4": {
+    "rsi": 60.7,
+    "trend": "range",
+    "atr%": 3.21,
+    "vol_x": 1.7,
+    "ema20": 0.4318,
+    "ema50": 0.4441,
+    "macd": "+",
+    "hi20": 0.4614,
+    "lo20": 0.4059
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 9.7,
+    "perp_vol_m": 1.3
+   }
+  },
+  {
+   "symbol": "DRV",
+   "name": "Derive",
+   "rank": 105,
+   "price": 0.4058,
+   "mcap_m": 431,
+   "vol24_m": 13,
+   "ch24": 8.8,
+   "ch7d": 23.5,
+   "ch30d": 25.6,
+   "ath_dd": -28.7
+  },
+  {
+   "symbol": "WLFI",
+   "name": "World Liberty Financial",
+   "rank": 106,
+   "price": 0.0136,
+   "mcap_m": 431,
+   "vol24_m": 164,
+   "ch24": -1.9,
+   "ch7d": -67.5,
+   "ch30d": -73.4,
+   "ath_dd": -95.9,
+   "d1": {
+    "rsi": 10.5,
+    "trend": "down",
+    "atr%": 26.57,
+    "vol_x": 0.73,
+    "ema50": 0.04333,
+    "ema200": 0.05468,
+    "macd": "-",
+    "hi20": 0.0483,
+    "lo20": 0.0122
+   },
+   "h4": {
+    "rsi": 22.8,
+    "trend": "down",
+    "atr%": 13.45,
+    "vol_x": 0.09,
+    "ema20": 0.01797,
+    "ema50": 0.02713,
+    "macd": "+",
+    "hi20": 0.035,
+    "lo20": 0.0122
+   },
+   "perp": {
+    "funding8h%": -0.2343,
+    "oi_m": 6.7,
+    "perp_vol_m": 23.0
+   }
+  },
+  {
+   "symbol": "PYTH",
+   "name": "Pyth Network",
+   "rank": 111,
+   "price": 0.04853,
+   "mcap_m": 382,
+   "vol24_m": 16,
+   "ch24": 7.1,
+   "ch7d": -4.9,
+   "ch30d": -27.3,
+   "ath_dd": -96.0,
+   "d1": {
+    "rsi": 38.9,
+    "trend": "down",
+    "atr%": 9.72,
+    "vol_x": 0.36,
+    "ema50": 0.05865,
+    "ema200": 0.05624,
+    "macd": "cross_up",
+    "hi20": 0.06801,
+    "lo20": 0.04341
+   },
+   "h4": {
+    "rsi": 58.0,
+    "trend": "range",
+    "atr%": 3.04,
+    "vol_x": 0.73,
+    "ema20": 0.04669,
+    "ema50": 0.048,
+    "macd": "+",
+    "hi20": 0.04885,
+    "lo20": 0.04341
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 1.8,
+    "perp_vol_m": 0.5
+   }
+  },
+  {
+   "symbol": "RAY",
+   "name": "Raydium",
+   "rank": 112,
+   "price": 1.355,
+   "mcap_m": 365,
+   "vol24_m": 20,
+   "ch24": 2.1,
+   "ch7d": 2.7,
+   "ch30d": -17.4,
+   "ath_dd": -92.0,
+   "d1": {
+    "rsi": 43.9,
+    "trend": "range",
+    "atr%": 8.33,
+    "vol_x": 0.48,
+    "ema50": 1.518,
+    "ema200": 1.267,
+    "macd": "+",
+    "hi20": 1.631,
+    "lo20": 1.169
+   },
+   "h4": {
+    "rsi": 63.0,
+    "trend": "range",
+    "atr%": 2.62,
+    "vol_x": 1.25,
+    "ema20": 1.312,
+    "ema50": 1.315,
+    "macd": "+",
+    "hi20": 1.36,
+    "lo20": 1.236
+   }
+  },
+  {
+   "symbol": "APT",
+   "name": "Aptos",
+   "rank": 114,
+   "price": 0.39,
+   "mcap_m": 347,
+   "vol24_m": 17,
+   "ch24": 3.2,
+   "ch7d": 1.9,
+   "ch30d": -38.8,
+   "ath_dd": -98.0,
+   "d1": {
+    "rsi": 32.0,
+    "trend": "down",
+    "atr%": 8.81,
+    "vol_x": 0.23,
+    "ema50": 0.5311,
+    "ema200": 0.6739,
+    "macd": "+",
+    "hi20": 0.5666,
+    "lo20": 0.3355
+   },
+   "h4": {
+    "rsi": 57.5,
+    "trend": "range",
+    "atr%": 2.37,
+    "vol_x": 0.54,
+    "ema20": 0.3817,
+    "ema50": 0.386,
+    "macd": "+",
+    "hi20": 0.3943,
+    "lo20": 0.3618
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 2.1,
+    "perp_vol_m": 0.8
+   }
+  },
+  {
+   "symbol": "TIA",
+   "name": "Celestia",
+   "rank": 115,
+   "price": 0.341,
+   "mcap_m": 339,
+   "vol24_m": 27,
+   "ch24": 2.9,
+   "ch7d": 0.5,
+   "ch30d": -29.1,
+   "ath_dd": -98.4,
+   "d1": {
+    "rsi": 40.7,
+    "trend": "down",
+    "atr%": 9.57,
+    "vol_x": 0.27,
+    "ema50": 0.4032,
+    "ema200": 0.4061,
+    "macd": "+",
+    "hi20": 0.48,
+    "lo20": 0.3024
+   },
+   "h4": {
+    "rsi": 56.6,
+    "trend": "range",
+    "atr%": 2.85,
+    "vol_x": 0.9,
+    "ema20": 0.3328,
+    "ema50": 0.3351,
+    "macd": "+",
+    "hi20": 0.3459,
+    "lo20": 0.3168
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 3.4,
+    "perp_vol_m": 0.6
+   }
+  },
+  {
+   "symbol": "REUSD",
+   "name": "Re Protocol reUSD",
+   "rank": 116,
+   "price": 1.12,
+   "mcap_m": 330,
+   "vol24_m": 7,
+   "ch24": 0.0,
+   "ch7d": 0.1,
+   "ch30d": 0.7,
+   "ath_dd": -0.0
+  },
+  {
+   "symbol": "AERO",
+   "name": "Aero",
+   "rank": 117,
+   "price": 0.4075,
+   "mcap_m": 322,
+   "vol24_m": 23,
+   "ch24": 6.0,
+   "ch7d": -2.7,
+   "ch30d": -37.3,
+   "ath_dd": -48.2,
+   "d1": {
+    "rsi": 36.2,
+    "trend": "down",
+    "atr%": 8.65,
+    "vol_x": 0.82,
+    "ema50": 0.5319,
+    "ema200": null,
+    "macd": "+",
+    "hi20": 0.545,
+    "lo20": 0.3653
+   },
+   "h4": {
+    "rsi": 64.4,
+    "trend": "range",
+    "atr%": 2.45,
+    "vol_x": 1.76,
+    "ema20": 0.3885,
+    "ema50": 0.3959,
+    "macd": "+",
+    "hi20": 0.408,
+    "lo20": 0.3653
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 9.0,
+    "perp_vol_m": 2.4
+   }
+  },
+  {
+   "symbol": "APEPE",
+   "name": "Ape and Pepe",
+   "rank": 120,
+   "price": 1.51e-06,
+   "mcap_m": 316,
+   "vol24_m": 18,
+   "ch24": 1.0,
+   "ch7d": 5.4,
+   "ch30d": 25.6,
+   "ath_dd": -78.1
+  },
+  {
+   "symbol": "FF",
+   "name": "Falcon Finance",
+   "rank": 121,
+   "price": 0.08414,
+   "mcap_m": 298,
+   "vol24_m": 6,
+   "ch24": -2.6,
+   "ch7d": -21.5,
+   "ch30d": -7.3,
+   "ath_dd": -89.1,
+   "d1": {
+    "rsi": 32.6,
+    "trend": "down",
+    "atr%": 8.14,
+    "vol_x": 0.35,
+    "ema50": 0.0984,
+    "ema200": 0.09249,
+    "macd": "-",
+    "hi20": 0.1067,
+    "lo20": 0.08192
+   },
+   "h4": {
+    "rsi": 32.5,
+    "trend": "down",
+    "atr%": 4.27,
+    "vol_x": 1.48,
+    "ema20": 0.09145,
+    "ema50": 0.09561,
+    "macd": "-",
+    "hi20": 0.1004,
+    "lo20": 0.08192
+   }
+  },
+  {
+   "symbol": "BTT",
+   "name": "BitTorrent",
+   "rank": 122,
+   "price": 0.002777,
+   "mcap_m": 294,
+   "vol24_m": 13,
+   "ch24": 0.2,
+   "ch7d": 0.9,
+   "ch30d": -15.4,
+   "ath_dd": -91.1,
+   "d1": {
+    "rsi": 53.7,
+    "trend": "range",
+    "atr%": 7.48,
+    "vol_x": 0.27,
+    "ema50": 0.002845,
+    "ema200": 0.003252,
+    "macd": "+",
+    "hi20": 0.00319,
+    "lo20": 0.00229
+   },
+   "h4": {
+    "rsi": 73.9,
+    "trend": "up",
+    "atr%": 2.35,
+    "vol_x": 2.26,
+    "ema20": 0.002587,
+    "ema50": 0.002577,
+    "macd": "+",
+    "hi20": 0.002795,
+    "lo20": 0.002445
+   }
+  },
+  {
+   "symbol": "FET",
+   "name": "Artificial Superintelligence Alliance",
+   "rank": 124,
+   "price": 0.1245,
+   "mcap_m": 288,
+   "vol24_m": 71,
+   "ch24": 0.9,
+   "ch7d": 14.3,
+   "ch30d": -23.8,
+   "ath_dd": -96.4,
+   "d1": {
+    "rsi": 43.2,
+    "trend": "down",
+    "atr%": 8.35,
+    "vol_x": 0.4,
+    "ema50": 0.1466,
+    "ema200": 0.1733,
+    "macd": "+",
+    "hi20": 0.1513,
+    "lo20": 0.1005
+   },
+   "h4": {
+    "rsi": 55.6,
+    "trend": "range",
+    "atr%": 3.37,
+    "vol_x": 0.89,
+    "ema20": 0.1223,
+    "ema50": 0.1205,
+    "macd": "-",
+    "hi20": 0.1263,
+    "lo20": 0.1161
+   },
+   "perp": {
+    "funding8h%": 0.0122,
+    "oi_m": 3.3,
+    "perp_vol_m": 1.6
+   }
+  },
+  {
+   "symbol": "PENGU",
+   "name": "Pudgy Penguins",
+   "rank": 125,
+   "price": 0.004519,
+   "mcap_m": 283,
+   "vol24_m": 54,
+   "ch24": 3.5,
+   "ch7d": 2.1,
+   "ch30d": -38.4,
+   "ath_dd": -93.4,
+   "d1": {
+    "rsi": 34.8,
+    "trend": "down",
+    "atr%": 8.64,
+    "vol_x": 0.21,
+    "ema50": 0.005905,
+    "ema200": 0.007236,
+    "macd": "+",
+    "hi20": 0.006282,
+    "lo20": 0.003994
+   },
+   "h4": {
+    "rsi": 58.8,
+    "trend": "range",
+    "atr%": 2.45,
+    "vol_x": 0.42,
+    "ema20": 0.004404,
+    "ema50": 0.004427,
+    "macd": "+",
+    "hi20": 0.004596,
+    "lo20": 0.004124
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 2.7,
+    "perp_vol_m": 0.3
+   }
+  },
+  {
+   "symbol": "CRV",
+   "name": "Curve DAO",
+   "rank": 126,
+   "price": 0.1746,
+   "mcap_m": 277,
+   "vol24_m": 30,
+   "ch24": 1.8,
+   "ch7d": -2.4,
+   "ch30d": -38.7,
+   "ath_dd": -98.9,
+   "d1": {
+    "rsi": 28.2,
+    "trend": "down",
+    "atr%": 8.54,
+    "vol_x": 0.25,
+    "ema50": 0.2428,
+    "ema200": 0.2682,
+    "macd": "+",
+    "hi20": 0.2437,
+    "lo20": 0.1641
+   },
+   "h4": {
+    "rsi": 53.0,
+    "trend": "range",
+    "atr%": 2.67,
+    "vol_x": 0.32,
+    "ema20": 0.1723,
+    "ema50": 0.1762,
+    "macd": "+",
+    "hi20": 0.1782,
+    "lo20": 0.1646
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 5.2,
+    "perp_vol_m": 1.6
+   }
+  },
+  {
+   "symbol": "KITE",
+   "name": "Kite",
+   "rank": 129,
+   "price": 0.1146,
+   "mcap_m": 274,
+   "vol24_m": 16,
+   "ch24": -5.0,
+   "ch7d": -20.7,
+   "ch30d": -4.1,
+   "ath_dd": -64.2,
+   "d1": {
+    "rsi": 37.5,
+    "trend": "range",
+    "atr%": 8.48,
+    "vol_x": 0.65,
+    "ema50": 0.1277,
+    "ema200": 0.1313,
+    "macd": "-",
+    "hi20": 0.1475,
+    "lo20": 0.1133
+   },
+   "h4": {
+    "rsi": 22.0,
+    "trend": "down",
+    "atr%": 3.66,
+    "vol_x": 1.08,
+    "ema20": 0.1268,
+    "ema50": 0.1328,
+    "macd": "-",
+    "hi20": 0.1425,
+    "lo20": 0.1133
+   }
+  },
+  {
+   "symbol": "GRASS",
+   "name": "Grass",
+   "rank": 130,
+   "price": 0.3779,
+   "mcap_m": 273,
+   "vol24_m": 18,
+   "ch24": 7.3,
+   "ch7d": -0.5,
+   "ch30d": -38.6,
+   "ath_dd": -90.3,
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 11.4,
+    "perp_vol_m": 1.1
+   }
+  },
+  {
+   "symbol": "SUN",
+   "name": "Sun Token",
+   "rank": 131,
+   "price": 0.01411,
+   "mcap_m": 271,
+   "vol24_m": 21,
+   "ch24": -1.2,
+   "ch7d": -4.6,
+   "ch30d": -8.1,
+   "ath_dd": -100.0,
+   "d1": {
+    "rsi": 26.4,
+    "trend": "down",
+    "atr%": 1.79,
+    "vol_x": 2.04,
+    "ema50": 0.01535,
+    "ema200": 0.01678,
+    "macd": "-",
+    "hi20": 0.01531,
+    "lo20": 0.01386
+   },
+   "h4": {
+    "rsi": 28.1,
+    "trend": "down",
+    "atr%": 0.69,
+    "vol_x": 1.24,
+    "ema20": 0.01427,
+    "ema50": 0.01443,
+    "macd": "-",
+    "hi20": 0.01444,
+    "lo20": 0.01386
+   }
+  },
+  {
+   "symbol": "LUNC",
+   "name": "Terra Luna Classic",
+   "rank": 135,
+   "price": 4.73e-05,
+   "mcap_m": 262,
+   "vol24_m": 15,
+   "ch24": 5.3,
+   "ch7d": 5.4,
+   "ch30d": 10.4,
+   "ath_dd": -100.0,
+   "d1": {
+    "rsi": 61.7,
+    "trend": "range",
+    "atr%": 7.18,
+    "vol_x": 0.47,
+    "ema50": 4.402e-05,
+    "ema200": 5.23e-05,
+    "macd": "+",
+    "hi20": 4.978e-05,
+    "lo20": 3.252e-05
+   },
+   "h4": {
+    "rsi": 61.0,
+    "trend": "up",
+    "atr%": 3.08,
+    "vol_x": 0.51,
+    "ema20": 4.568e-05,
+    "ema50": 4.461e-05,
+    "macd": "+",
+    "hi20": 4.8e-05,
+    "lo20": 4.316e-05
+   },
+   "perp": {
+    "funding8h%": 0.0032,
+    "oi_m": 1.1,
+    "perp_vol_m": 0.5
+   }
+  },
+  {
+   "symbol": "SEI",
+   "name": "Sei",
+   "rank": 137,
+   "price": 0.03754,
+   "mcap_m": 253,
+   "vol24_m": 19,
+   "ch24": 3.0,
+   "ch7d": 10.0,
+   "ch30d": -21.8,
+   "ath_dd": -96.7,
+   "d1": {
+    "rsi": 42.6,
+    "trend": "down",
+    "atr%": 8.21,
+    "vol_x": 0.19,
+    "ema50": 0.04454,
+    "ema200": 0.05149,
+    "macd": "+",
+    "hi20": 0.04448,
+    "lo20": 0.03109
+   },
+   "h4": {
+    "rsi": 54.3,
+    "trend": "range",
+    "atr%": 3.02,
+    "vol_x": 0.34,
+    "ema20": 0.03702,
+    "ema50": 0.0368,
+    "macd": "-",
+    "hi20": 0.03932,
+    "lo20": 0.03567
+   },
+   "perp": {
+    "funding8h%": 0.0008,
+    "oi_m": 1.5,
+    "perp_vol_m": 0.6
+   }
+  },
+  {
+   "symbol": "XTZ",
+   "name": "Tezos",
+   "rank": 138,
+   "price": 0.2253,
+   "mcap_m": 248,
+   "vol24_m": 15,
+   "ch24": 1.2,
+   "ch7d": 5.0,
+   "ch30d": -11.9,
+   "ath_dd": -97.5,
+   "d1": {
+    "rsi": 47.1,
+    "trend": "range",
+    "atr%": 6.19,
+    "vol_x": 3.09,
+    "ema50": 0.2436,
+    "ema200": 0.2709,
+    "macd": "+",
+    "hi20": 0.2448,
+    "lo20": 0.1867
+   },
+   "h4": {
+    "rsi": 52.2,
+    "trend": "range",
+    "atr%": 2.52,
+    "vol_x": 0.29,
+    "ema20": 0.2245,
+    "ema50": 0.2205,
+    "macd": "+",
+    "hi20": 0.2381,
+    "lo20": 0.2156
+   }
+  },
+  {
+   "symbol": "VIRTUAL",
+   "name": "Virtuals Protocol",
+   "rank": 140,
+   "price": 0.3631,
+   "mcap_m": 239,
+   "vol24_m": 15,
+   "ch24": 3.2,
+   "ch7d": -0.5,
+   "ch30d": -39.4,
+   "ath_dd": -92.8,
+   "d1": {
+    "rsi": 28.1,
+    "trend": "down",
+    "atr%": 8.41,
+    "vol_x": 0.25,
+    "ema50": 0.5016,
+    "ema200": 0.6135,
+    "macd": "+",
+    "hi20": 0.5327,
+    "lo20": 0.3336
+   },
+   "h4": {
+    "rsi": 54.1,
+    "trend": "range",
+    "atr%": 2.6,
+    "vol_x": 0.54,
+    "ema20": 0.3576,
+    "ema50": 0.367,
+    "macd": "+",
+    "hi20": 0.3692,
+    "lo20": 0.3398
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 2.9,
+    "perp_vol_m": 0.3
+   }
+  },
+  {
+   "symbol": "XPL",
+   "name": "Plasma",
+   "rank": 142,
+   "price": 0.04685,
+   "mcap_m": 233,
+   "vol24_m": 21,
+   "ch24": 2.3,
+   "ch7d": 1.6,
+   "ch30d": -37.8,
+   "ath_dd": -97.2,
+   "d1": {
+    "rsi": 38.7,
+    "trend": "down",
+    "atr%": 8.14,
+    "vol_x": 0.25,
+    "ema50": 0.05894,
+    "ema200": 0.07849,
+    "macd": "+",
+    "hi20": 0.05227,
+    "lo20": 0.04034
+   },
+   "h4": {
+    "rsi": 56.3,
+    "trend": "range",
+    "atr%": 2.3,
+    "vol_x": 0.84,
+    "ema20": 0.04607,
+    "ema50": 0.04621,
+    "macd": "+",
+    "hi20": 0.04692,
+    "lo20": 0.04442
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 22.8,
+    "perp_vol_m": 2.2
+   }
+  },
+  {
+   "symbol": "MON",
+   "name": "Monad",
+   "rank": 143,
+   "price": 0.008934,
+   "mcap_m": 231,
+   "vol24_m": 25,
+   "ch24": -3.4,
+   "ch7d": -30.5,
+   "ch30d": -54.1,
+   "ath_dd": -81.7,
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 23.7,
+    "perp_vol_m": 2.0
+   }
+  },
+  {
+   "symbol": "TRUMP",
+   "name": "Official Trump",
+   "rank": 144,
+   "price": 0.791,
+   "mcap_m": 230,
+   "vol24_m": 174,
+   "ch24": 10.9,
+   "ch7d": -9.1,
+   "ch30d": -50.9,
+   "ath_dd": -98.9,
+   "d1": {
+    "rsi": 31.7,
+    "trend": "down",
+    "atr%": 11.83,
+    "vol_x": 1.03,
+    "ema50": 1.221,
+    "ema200": 1.735,
+    "macd": "+",
+    "hi20": 1.136,
+    "lo20": 0.685
+   },
+   "h4": {
+    "rsi": 53.7,
+    "trend": "range",
+    "atr%": 4.66,
+    "vol_x": 0.37,
+    "ema20": 0.7634,
+    "ema50": 0.8095,
+    "macd": "+",
+    "hi20": 0.87,
+    "lo20": 0.685
+   },
+   "perp": {
+    "funding8h%": -0.0024,
+    "oi_m": 11.1,
+    "perp_vol_m": 21.2
+   }
+  },
+  {
+   "symbol": "STRK",
+   "name": "Starknet",
+   "rank": 146,
+   "price": 0.02867,
+   "mcap_m": 227,
+   "vol24_m": 19,
+   "ch24": -1.8,
+   "ch7d": -7.0,
+   "ch30d": -34.8,
+   "ath_dd": -99.4,
+   "d1": {
+    "rsi": 33.9,
+    "trend": "down",
+    "atr%": 10.81,
+    "vol_x": 0.52,
+    "ema50": 0.0385,
+    "ema200": 0.03904,
+    "macd": "+",
+    "hi20": 0.038,
+    "lo20": 0.02783
+   },
+   "h4": {
+    "rsi": 38.9,
+    "trend": "down",
+    "atr%": 2.96,
+    "vol_x": 2.06,
+    "ema20": 0.02954,
+    "ema50": 0.03035,
+    "macd": "-",
+    "hi20": 0.03134,
+    "lo20": 0.02825
+   },
+   "perp": {
+    "funding8h%": -0.0318,
+    "oi_m": 15.0,
+    "perp_vol_m": 3.9
+   }
+  },
+  {
+   "symbol": "PENDLE",
+   "name": "Pendle",
+   "rank": 149,
+   "price": 1.226,
+   "mcap_m": 213,
+   "vol24_m": 43,
+   "ch24": 3.9,
+   "ch7d": -5.6,
+   "ch30d": -35.2,
+   "ath_dd": -83.7,
+   "d1": {
+    "rsi": 31.4,
+    "trend": "down",
+    "atr%": 7.97,
+    "vol_x": 0.61,
+    "ema50": 1.581,
+    "ema200": 1.696,
+    "macd": "+",
+    "hi20": 1.563,
+    "lo20": 1.109
+   },
+   "h4": {
+    "rsi": 57.4,
+    "trend": "range",
+    "atr%": 2.45,
+    "vol_x": 0.48,
+    "ema20": 1.192,
+    "ema50": 1.223,
+    "macd": "+",
+    "hi20": 1.238,
+    "lo20": 1.109
+   },
+   "perp": {
+    "funding8h%": 0.01,
+    "oi_m": 5.0,
+    "perp_vol_m": 0.5
+   }
+  }
+ ],
+ "news": [
+  {
+   "src": "decrypt.co",
+   "title": "Las Vegas Man Gets 12 Years for $24M Ponzi Built on Fake AI Crypto Mining",
+   "time": "12-01 10:28"
+  },
+  {
+   "src": "coindesk.com",
+   "title": "WisdomTree wins UK regulatory approval to operate as a registered crypto provider",
+   "time": "12-01 09:56"
+  },
+  {
+   "src": "cointelegraph.com",
+   "title": "French bank’s $133M hack tops November crypto-linked thefts: PeckShield",
+   "time": "12-01 09:49"
+  },
+  {
+   "src": "theblock.co",
+   "title": "Las Vegas businessman sentenced to 12 years over $24 million AI-crypto fraud",
+   "time": "12-01 09:04"
+  },
+  {
+   "src": "cointelegraph.com",
+   "title": "Bitcoin ETFs post worst month on record with $6.2B in outflows",
+   "time": "12-01 08:49"
+  },
+  {
+   "src": "cointelegraph.com",
+   "title": "Trump Media borrows $450M against Bitcoin to repay convertible debt",
+   "time": "12-01 08:25"
+  },
+  {
+   "src": "theblock.co",
+   "title": "South Korean gaming giant Netmarble teams up with Kakao to build stablecoin payment ecosystem for games",
+   "time": "12-01 06:53"
+  },
+  {
+   "src": "coindesk.com",
+   "title": "Bitcoin reclaims $60,000, Zcash jumps 10% as Anthropic's encryption scare proves theoretical",
+   "time": "12-01 06:35"
+  },
+  {
+   "src": "theblock.co",
+   "title": "House Democrats seek broader prediction market ban for top officials",
+   "time": "12-01 06:21"
+  },
+  {
+   "src": "cointelegraph.com",
+   "title": "Here’s what happened in crypto today",
+   "time": "12-01 06:00"
+  },
+  {
+   "src": "coindesk.com",
+   "title": "Zcash holders favor faster 20-second blocks as Foundry seeks mining fixes first",
+   "time": "12-01 05:41"
+  },
+  {
+   "src": "theblock.co",
+   "title": "Spot bitcoin ETFs report worst month on record with $6.2 billion in November outflows",
+   "time": "12-01 05:08"
+  },
+  {
+   "src": "cointelegraph.com",
+   "title": "Crypto exchanges hold $13.9B in Bitcoin outside of cold storage: CryptoQuant",
+   "time": "12-01 04:30"
+  },
+  {
+   "src": "theblock.co",
+   "title": "Bitcoin, Ethereum appear safe from Anthropic result, TD Cowen sees Democrats probing World Liberty, and more",
+   "time": "12-01 04:30"
+  },
+  {
+   "src": "coindesk.com",
+   "title": "Trump Media borrows $450 million against its bitcoin to pay off debt used to buy BTC",
+   "time": "12-01 04:24"
+  },
+  {
+   "src": "bitcoinmagazine.com",
+   "title": "Binance Swaps SAFU Fund’s Last 7,500 Bitcoin for $500 Million USDC",
+   "time": "12-01 02:50"
+  },
+  {
+   "src": "bitcoinmagazine.com",
+   "title": "Trump Media Pays Off $883.5 Million Debt With Bitcoin-Backed Loan",
+   "time": "12-01 02:30"
+  },
+  {
+   "src": "bitcoinmagazine.com",
+   "title": "Russia Bars ‘Unfriendly’ Foreigners From Buying Bitcoin and Crypto for Six Months",
+   "time": "12-01 02:06"
+  },
+  {
+   "src": "bitcoinmagazine.com",
+   "title": "Coinbase CEO Brian Armstrong Says Bitcoin Has Probably Bottomed",
+   "time": "12-01 02:01"
+  },
+  {
+   "src": "cointelegraph.com",
+   "title": "Anthropic tests 14-day ‘speed limit’ on AI models building successors",
+   "time": "12-01 00:37"
+  },
+  {
+   "src": "cointelegraph.com",
+   "title": "Cosmos Hub eyes restart after 12-hour emergency shutdown",
+   "time": "11-30 23:54"
+  },
+  {
+   "src": "theblock.co",
+   "title": "CFTC nominees clear Senate Committee as prediction markets, staffing take center stage",
+   "time": "11-30 23:50"
+  },
+  {
+   "src": "coindesk.com",
+   "title": "Anthropic's AI finds new way to attack encryption but poses no 'real-world' consequences",
+   "time": "11-30 23:29"
+  },
+  {
+   "src": "decrypt.co",
+   "title": "Bitcoin Researchers Propose Quantum-Resistant Signatures That Preserve Wallet Features",
+   "time": "11-30 23:26"
+  },
+  {
+   "src": "coindesk.com",
+   "title": "U.S. Senate committee advances CFTC nominees to final vote",
+   "time": "11-30 23:14"
+  },
+  {
+   "src": "decrypt.co",
+   "title": "This AI Chatbot Can Process Encrypted Prompts—But Don't Share Your Secrets With It Just Yet",
+   "time": "11-30 22:46"
+  },
+  {
+   "src": "cointelegraph.com",
+   "title": "USD1 recovered its peg, but can Gate’s customers get their tokens back on time?",
+   "time": "11-30 22:42"
+  },
+  {
+   "src": "cointelegraph.com",
+   "title": "Mercado Bitcoin restores more trading services after $49M hack",
+   "time": "11-30 22:37"
+  },
+  {
+   "src": "decrypt.co",
+   "title": "Jensen Huang Survived His Affair Scandal. Nvidia’s Board May Not Be So Lucky",
+   "time": "11-30 22:19"
+  },
+  {
+   "src": "cointelegraph.com",
+   "title": "Galaxy-led investors buy $103M in SKY tokens to ease liquidity crunch",
+   "time": "11-30 22:16"
+  },
+  {
+   "src": "theblock.co",
+   "title": "Trump Media clears $883.5 million debt with bitcoin-backed loan as WLFI and TRUMP tokens slide",
+   "time": "11-30 22:02"
+  },
+  {
+   "src": "bitcoinmagazine.com",
+   "title": "$472 Billion AUM Standard Chartered’s Kendrick: The Case for a Bitcoin Bottom",
+   "time": "11-30 21:30"
+  },
+  {
+   "src": "decrypt.co",
+   "title": "Anthropic Delays Its Next AI Model’s Training, Puts Speed Limit on Self-Improving AI",
+   "time": "11-30 21:26"
+  },
+  {
+   "src": "cointelegraph.com",
+   "title": "Anthropic plans announcement on post-quantum encryption security: Reuters",
+   "time": "11-30 21:08"
+  },
+  {
+   "src": "coindesk.com",
+   "title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
+   "time": "11-30 20:38"
+  }
+ ],
+ "council": {
+  "agents": [
+   "Claude",
+   "Gemini",
+   "Nemotron",
+   "GPT-OSS"
+  ],
+  "round1": {
+   "Claude": {
+    "market_view": "Индекс страха на экстремально низком уровне (12, без изменений за неделю), BTC отскочил к $61k после просадки -22% за 30 дней, но объём отскока слабый (vol_x 0.45 на дневке) и funding нейтральный (0.01%) — похоже на техническую коррекцию внутри нисходящего тренда, а не на смену режима. Ноябрь закрылся рекордным оттоком из спот-BTC-ETF ($6.2B), что давит на настроения, при этом часть крупных голосов (Coinbase CEO, Standard Chartered) говорит о формировании дна — рынок расколот. Альты (NEAR, HYPE, LIT, DRV) показали отскок +9-25% за неделю, но почти все торгуются ниже дневных EMA50/200, то есть это contr-trend ралли, пока BTC не вернёт $69.5k (d1 EMA50). Риски на ближайшие дни: продолжение оттоков из ETF, эскалация регуляторных историй (WLFI/Trump Media, Democrats probe), хаки бирж и общая низкая ликвидность (vol_x<1 почти везде), которая усиливает движения в обе стороны.",
+    "market_regime": "risk_off",
+    "btc_bias": "neutral",
+    "ideas": [
+     {
+      "symbol": "JUP",
+      "basket": "spot_long",
+      "action": "long",
+      "trade_type": "spot",
+      "market": "spot",
+      "entry": [
+       0.245,
+       0.252
+      ],
+      "stop": 0.236,
+      "targets": [
+       0.2735,
+       0.3,
+       0.33
+      ],
+      "horizon": "4-8 недель",
+      "entry_mode": "now",
+      "valid_until": "2026-12-20 12:00",
+      "leverage": 1,
+      "confidence": 55,
+      "thesis": "JUP относительно сильнее рынка: 30д -5.6% против BTC -22%, цена зажата между EMA50(0.2575) и EMA200(0.2413), h4 в аптренде. Стоп под h4 EMA50, цель 1 — ровно хай20 дневной (0.2732), логичная зона пробоя.",
+      "fundamentals": "Ведущий агрегатор свопов на Solana, реальная выручка от комиссий + байбэк JUP, сильные позиции в экосистеме Solana; риск — зависимость от объёмов Solana-DeFi и конкуренция агрегаторов.",
+      "risks": "Возврат BTC к падению ниже $57k потащит альты вниз независимо от относительной силы JUP.",
+      "invalidation": "Дневное закрытие ниже 0.225 (под лоу20) отменяет идею."
+     },
+     {
+      "symbol": "QNT",
+      "basket": "spot_long",
+      "action": "long",
+      "trade_type": "spot",
+      "market": "spot",
+      "entry": [
+       144,
+       149
+      ],
+      "stop": 140,
+      "targets": [
+       161,
+       173,
+       185
+      ],
+      "horizon": "3-6 недель",
+      "entry_mode": "now",
+      "valid_until": "2026-12-15 12:00",
+      "leverage": 1,
+      "confidence": 50,
+      "thesis": "Сильный однодневный импульс (+7.6%), RSI восстанавливается с 43, MACD дневной положительный, цена тестирует h4-хай (146.9). Стоп под h4 EMA50, цель1 — дневная EMA50 (162.9).",
+      "fundamentals": "Overledger — интероперабельность для банков/институционалов, нарративно сильный проект, но с ограниченным доказанным масштабом внедрения; высокая чувствительность к новостному фону вокруг институционального crypto-adoption.",
+      "risks": "Низкая ликвидность (vol24 только $52М) — высокая вероятность резких свечей против позиции.",
+      "invalidation": "Потеря уровня 140 с объёмом отменяет лонг."
+     },
+     {
+      "symbol": "CRV",
+      "basket": "swing",
+      "action": "long",
+      "trade_type": "swing",
+      "market": "spot",
+      "entry": [
+       0.172,
+       0.178
+      ],
+      "stop": 0.162,
+      "targets": [
+       0.201,
+       0.218,
+       0.2428
+      ],
+      "horizon": "5-10 дней",
+      "entry_mode": "now",
+      "valid_until": "2026-12-10 12:00",
+      "leverage": 1,
+      "confidence": 45,
+      "thesis": "Глубокая перепроданность (d1 RSI 28), h4 уже разворачивается (RSI 53, MACD+), цена у кластера EMA20/50 h4 — типичная зона для отскока в даунтренде. Цель1 рассчитана от риска (R:R=2), ниже дневной EMA50.",
+      "fundamentals": "Curve — крупный DEX для стейблкоинов/пегов с реальной выручкой от свопов, veCRV-токеномика; долгосрочный навес от истории с займами основателя под залог CRV создаёт риск принудительных продаж при новой просадке.",
+      "risks": "Общий risk-off в альтах и возобновление дампа токена при новостях о делевередже крупных держателей.",
+      "invalidation": "Пробой и закрепление ниже 0.162 отменяет сетап."
+     },
+     {
+      "symbol": "HYPE",
+      "basket": "futures",
+      "action": "long",
+      "trade_type": "swing",
+      "market": "futures",
+      "entry": [
+       64.5,
+       66.5
+      ],
+      "stop": 61.0,
+      "targets": [
+       74.5,
+       78,
+       82
+      ],
+      "horizon": "2-4 дня",
+      "entry_mode": "limit",
+      "valid_until": "2026-12-04 12:00",
+      "leverage": 3,
+      "confidence": 50,
+      "thesis": "Самый чистый момент в выборке: h4 явный аптренд (EMA20>EMA50, RSI 68, MACD+), большой OI ($1.35B) и объём подтверждают реальный интерес. Вход по лимиту на откате к зоне EMA50 h4 (64.6), стоп под лоу20 h4, цель1 даёт точный R:R=2.",
+      "fundamentals": "Hyperliquid — доминирующая perp-DEX по объёму, собственный L1 с TVL $2.43B (входит в топ-6 по данным), выручка идёт на байбэк HYPE через Assistance Fund — один из немногих токенов с реальным cash-flow.",
+      "risks": "Рост конкуренции (Lighter и др.), общая цикличность объёмов перпов, резкий откат BTC ниже $58k потащит funding и OI вниз.",
+      "invalidation": "Если цена не откатится к зоне входа и уйдёт выше 75.3 без нас в позиции — идея отменяется (погоня за ценой не оправдана)."
+     },
+     {
+      "symbol": "SUI",
+      "basket": "early_alts",
+      "action": "long",
+      "trade_type": "swing",
+      "market": "futures",
+      "entry": [
+       0.664,
+       0.668
+      ],
+      "stop": 0.638,
+      "targets": [
+       0.723,
+       0.75,
+       0.7948
+      ],
+      "horizon": "3-6 дней",
+      "entry_mode": "limit",
+      "valid_until": "2026-12-07 12:00",
+      "leverage": 2,
+      "confidence": 45,
+      "thesis": "h4 в рейндже с положительным MACD и RSI 60, дневной даунтренд теряет силу (RSI 40, растёт с низов). Вход на откате к EMA20 h4, стоп под лоу20 h4, цель1 — к дневной EMA50 с R:R≈2.",
+      "fundamentals": "Sui — Move-based L1 от команды бывших разработчиков Diem/Meta, сильный VC-бэкграунд, растущий DeFi-TVL; риск — продолжающиеся анлоки токенов ранних инвесторов создают навес предложения.",
+      "risks": "Анлоки токенов и конкуренция среди L1 могут ограничить силу отскока.",
+      "invalidation": "Закрытие дня ниже 0.638 отменяет лонг."
+     },
+     {
+      "symbol": "PENGU",
+      "basket": "early_alts",
+      "action": "long",
+      "trade_type": "swing",
+      "market": "spot",
+      "entry": [
+       0.0044,
+       0.00455
+      ],
+      "stop": 0.0041,
+      "targets": [
+       0.005225,
+       0.0056,
+       0.005905
+      ],
+      "horizon": "4-8 дней",
+      "entry_mode": "limit",
+      "valid_until": "2026-12-08 12:00",
+      "leverage": 1,
+      "confidence": 40,
+      "thesis": "h4 показывает разворотные признаки (RSI 59, MACD+) при перепроданном дневном RSI 35; откат к EMA20 h4 с жёстким стопом под лоу20 даёт точный R:R=2 к цели у дневной EMA50.",
+      "fundamentals": "Pudgy Penguins — NFT-бренд с реальными розничными лицензионными сделками (игрушки в офлайн-рознице), один из немногих memecoin-проектов с подтверждённой монетизацией вне крипторынка; но токен всё ещё в основном бета-игра на риск-аппетит.",
+      "risks": "Высокая волатильность мемкоинов, зависимость от общего сентимента в сегменте NFT/брендовых токенов.",
+      "invalidation": "Потеря 0.0041 с объёмом отменяет идею."
+     }
+    ],
+    "avoid": [
+     {
+      "symbol": "WLFI",
+      "reason": "Падающий нож: -67.5% за 7д, RSI(d1) 10.5, цена в разы ниже EMA50/200, вдобавок регуляторное давление (Democrats probe, новости о WLFI/Trump Media) — нет признаков разворота."
+     },
+     {
+      "symbol": "SUN",
+      "reason": "Низкая ликвидность ($21М объём), RSI перепродан, но нет катализатора и объём на капитуляции скорее продолжение, а не разворот."
+     },
+     {
+      "symbol": "LIT",
+      "reason": "Несмотря на попадание в early_alts, h4 всё ещё в даунтренде (цена ниже EMA20/50 h4, MACD отрицательный), дневной ATR 25% — слишком хаотично для входа без подтверждения."
+     },
+     {
+      "symbol": "TRX",
+      "reason": "Чёткий даунтренд на d1 и h4 (MACD отрицательный на обоих ТФ), но шорты уже перегружены (funding -0.034%) — риск сквиза в обе стороны, лучше не трогать."
+     }
+    ],
+    "watchlist": [
+     {
+      "symbol": "NEAR",
+      "trigger": "Уже вырос +9.9%/24ч, RSI(h4) 68.7 — ждать откат к зоне EMA20/50 h4 (3.04-3.07) для входа в лонг."
+     },
+     {
+      "symbol": "VIRTUAL",
+      "trigger": "Нужен возврат выше EMA50 h4 (0.367) с объёмом для подтверждения отскока от перепроданности."
+     },
+     {
+      "symbol": "STX",
+      "trigger": "Интересен на возврате выше дневной EMA50 (0.2921) как подтверждение силы."
+     },
+     {
+      "symbol": "BTC",
+      "trigger": "Пробой и закрепление выше дневной EMA50 ($69.5k) — сигнал смены тренда для агрессивных лонгов в альтах; пробой ниже h4 лоу20 ($57.9k) — сигнал возврата risk_off и отмены всех лонг-идей выше."
+     }
+    ],
+    "_model": "sonnet"
+   },
+   "Gemini": {
+    "market_view": "Рынок находится в состоянии 'Extreme Fear' (12), что исторически часто совпадает с локальными минимумами. BTC совершил отскок выше $60k, однако давление со стороны рекордных оттоков из ETF и негативный новостной фон (регуляторные риски, взломы) сдерживают рост. Доминирование BTC остается высоким, что делает альткоины уязвимыми, если BTC не закрепится выше $62k. Ожидаю консолидацию в диапазоне $58k-$63k до появления новых драйверов.",
+    "market_regime": "neutral",
+    "btc_bias": "neutral",
+    "ideas": [
+     {
+      "symbol": "NEAR",
+      "basket": "spot_long",
+      "action": "long",
+      "trade_type": "spot",
+      "market": "spot",
+      "entry": [
+       3.15,
+       3.3
+      ],
+      "stop": 2.75,
+      "targets": [
+       3.8,
+       4.2,
+       4.8
+      ],
+      "horizon": "2-4 недели",
+      "entry_mode": "limit",
+      "valid_until": "2026-12-05 12:00 (Киев)",
+      "leverage": 1,
+      "confidence": 70,
+      "thesis": "NEAR показывает относительную силу на фоне BTC, пробив EMA20 на H4. Высокий объем торгов подтверждает интерес покупателей. Технически выглядит как подготовка к ретесту EMA50 на дневном графике.",
+      "fundamentals": "Лидер в секторе шардинга и абстракции аккаунта. Сильная экосистема, активная разработка, высокая ликвидность.",
+      "risks": "Резкий пролив BTC ниже $58k потянет за собой весь рынок.",
+      "invalidation": "Закрытие дня ниже $2.70."
+     },
+     {
+      "symbol": "JUP",
+      "basket": "spot_long",
+      "action": "long",
+      "trade_type": "spot",
+      "market": "spot",
+      "entry": [
+       0.235,
+       0.248
+      ],
+      "stop": 0.205,
+      "targets": [
+       0.28,
+       0.32,
+       0.35
+      ],
+      "horizon": "2-3 недели",
+      "entry_mode": "now",
+      "valid_until": "2026-12-05 12:00 (Киев)",
+      "leverage": 1,
+      "confidence": 65,
+      "thesis": "Цена консолидируется около EMA200 на D1, что является сильной зоной поддержки. H4 тренд развернулся вверх, RSI в нейтральной зоне, что дает пространство для роста.",
+      "fundamentals": "Ключевой агрегатор ликвидности в сети Solana. Токеномика ориентирована на управление и стейкинг, что создает спрос.",
+      "risks": "Низкая волатильность в последние дни может привести к затяжному боковику.",
+      "invalidation": "Пробой уровня $0.20."
+     },
+     {
+      "symbol": "SUI",
+      "basket": "early_alts",
+      "action": "long",
+      "trade_type": "swing",
+      "market": "futures",
+      "entry": [
+       0.65,
+       0.68
+      ],
+      "stop": 0.58,
+      "targets": [
+       0.78,
+       0.85,
+       0.95
+      ],
+      "horizon": "5-7 дней",
+      "entry_mode": "limit",
+      "leverage": 2,
+      "confidence": 60,
+      "thesis": "SUI отскакивает от локальных минимумов. На H4 сформирована база, RSI показывает восходящую динамику. Относительно высокая волатильность позволяет быстро достичь целей при восстановлении рынка.",
+      "fundamentals": "Высокопроизводительный L1 блокчейн, ориентированный на DeFi и игры. Активное развитие экосистемы.",
+      "risks": "Высокая чувствительность к настроениям на рынке Solana/ETH.",
+      "invalidation": "Закрытие 4ч свечи ниже $0.58."
+     }
+    ],
+    "avoid": [
+     {
+      "symbol": "WLFI",
+      "reason": "Экстремальное падение (-67% за неделю) и негативный новостной фон вокруг проекта делают его крайне опасным для покупки."
+     },
+     {
+      "symbol": "TRX",
+      "reason": "Технический тренд направлен вниз, RSI перепродан, но нет признаков разворота или накопления."
+     }
+    ],
+    "watchlist": [
+     {
+      "symbol": "BTC",
+      "trigger": "Закрепление выше $62,500 на дневном графике."
+     },
+     {
+      "symbol": "HYPE",
+      "trigger": "Пробой уровня $75 с подтверждением на объеме."
+     }
+    ],
+    "_model": "gemini-3.1-flash-lite"
+   },
+   "Nemotron": {
+    "market_view": "Рынок в режиме Extreme Fear (12), BTC доминирует 58.7% — капитал уходит в безопасность. Дневной тренд BTC нисходящий (RSI 35.5, ниже EMA50/200), но 4-часовой показывает отскок от $55к и консолидацию выше EMA20. Рекордные оттоки из BTC-ETF ($6.2B в ноябре), регуляторные удары (бан РФ на 6 мес, разговоры о запрете prediction markets в США) давят. Funding ~0 — нет перегрева. Ожидаем волатильный флэт/медленный сброс до пробоя $65к вверх или $55к вниз.",
+    "market_regime": "risk_off",
+    "btc_bias": "neutral",
+    "ideas": [
+     {
+      "symbol": "QNT",
+      "basket": "spot_long",
+      "action": "long",
+      "trade_type": "position",
+      "market": "spot",
+      "entry": [
+       140,
+       144
+      ],
+      "stop": 126,
+      "targets": [
+       173,
+       195,
+       220
+      ],
+      "horizon": "3-6 недель",
+      "entry_mode": "limit",
+      "valid_until": "2026-12-20 12:35",
+      "leverage": 1,
+      "confidence": 65,
+      "thesis": "Enterprise interoperability (Overledger), реальная выручка, токен нужен для лицензий. Технически: дневной RSI 43, выше EMA200 ($126), откат к EMA50 ($163). Вход в зоне $140-144 даёт R/R >2 к дневному hi20 $173. Объём низкий — накопление.",
+      "fundamentals": "Quant Network — B2B межблокчейновая платформа, клиенты: банки, ЦБ (CBDC). Токен QNT — лицензия на доступ к Overledger. Разлоки минимальны, команда публична, регуляторный риск низче среднего.",
+      "risks": "Продолжение медвежьего рынка тянет всё вниз; потеря enterprise-клиентов; конкуренция от LayerZero, Axelar, CCIP.",
+      "invalidation": "Закрытие дня ниже $125 (EMA200) или пробой $130 с объёмом вниз до входа."
+     },
+     {
+      "symbol": "NEAR",
+      "basket": "spot_long",
+      "action": "long",
+      "trade_type": "position",
+      "market": "spot",
+      "entry": [
+       3.1,
+       3.25
+      ],
+      "stop": 2.8,
+      "targets": [
+       3.65,
+       4.1,
+       4.6
+      ],
+      "horizon": "3-8 недель",
+      "entry_mode": "limit",
+      "valid_until": "2026-12-20 12:35",
+      "leverage": 1,
+      "confidence": 60,
+      "thesis": "AI + chain abstraction нарратив, шардинг Nightshade работает, растут DAU/TVL. Дневной выше EMA200 ($3.00), 4h перекуплен (RSI 69) — ждём отката к $3.10-3.25 (4h EMA20 $3.07). Стоп под 4h lo20 $2.85. Цель 1 — дневной hi20 $3.64.",
+      "fundamentals": "NEAR Protocol — L1 с юзабилити-фокусом (human-readable аккаунты, meta-tx). Экосистема AI-агентов, intent-centric дизайн. Токен: газ, стейкинг, говернанс. Инфляция ~5%, сжигание комиссий. Команда опытная (ex-Google/MemSQL).",
+      "risks": "Конкуренция от Solana, Base, Sui; макро-сброс тянет альты ниже локальных лоу; задержка AI-интеграций.",
+      "invalidation": "Дневное закрытие ниже $2.80 или потеря $3.00 (EMA200) с высоким объёмом до входа."
+     },
+     {
+      "symbol": "SOL",
+      "basket": "spot_long",
+      "action": "long",
+      "trade_type": "position",
+      "market": "spot",
+      "entry": [
+       70,
+       72
+      ],
+      "stop": 64.5,
+      "targets": [
+       81,
+       88,
+       95
+      ],
+      "horizon": "4-10 недель",
+      "entry_mode": "limit",
+      "valid_until": "2026-12-25 12:35",
+      "leverage": 1,
+      "confidence": 70,
+      "thesis": "Лидер по активности/TVL среди не-EVM L1 ($4.7B TVL). Дневной RSI 41 — перепродан, 4h флэт выше $69. Вход $70-72 (ближе к 4h lo20 $69.1), стоп под дневным lo20 $64.9. Цель 1 — $81 (психологический + 0.618 фибо от $84→$65), R/R ~2.5.",
+      "fundamentals": "Solana — высокопроизводительный L1 (PoH), доминирует в меметике, DePIN, мобильных dApps (Saga). Токен: газ, стейкинг, говернанс. Инфляция ~6%→1.5% за 10 лет. Риск: централизация валидаторов, аварии сети, FTX/Alameda оверханг (в основном реализован).",
+      "risks": "Новая сетевая авария; макросброс BTC <$55k; регуляторский удар на SOL как security (SEC vs Binance/Coinbase включал SOL).",
+      "invalidation": "Дневное закрытие ниже $64 или пробой $68 вниз с объёмом до входа."
+     },
+     {
+      "symbol": "HYPE",
+      "basket": "early_alts",
+      "action": "long",
+      "trade_type": "swing",
+      "market": "spot",
+      "entry": [
+       66,
+       68
+      ],
+      "stop": 60,
+      "targets": [
+       75.5,
+       82,
+       90
+      ],
+      "horizon": "2-4 недели",
+      "entry_mode": "limit",
+      "valid_until": "2026-12-15 12:35",
+      "leverage": 1,
+      "confidence": 75,
+      "thesis": "Hyperliquid — #1 perp DEX по объёму ($512M/день), реальные сборы, buyback HYPE с комиссий. 4h тренд up (RSI 68, >EMA20/50), дневной флэт. Покупаем откат к 4h EMA20 $65.9. Стоп под 4h lo20 $60.9. Цель 1 — дневной hi20 $75.35 (R/R ~2.3). Токеномика дефляционная, нет инвесторов — fair launch.",
+      "fundamentals": "Hyperliquid L1 — высокопроизводительный order book DEX (20k TPS), нативный USDC, спот/перпы. HYPE: стейкинг для валидаторов, говернанс, 100% комиссий на buyback. TVL $2.43B. Команда анонимна, но продукт работает 2+ года без взломов.",
+      "risks": "Анонимная команда; конкуренция от CEX и новых DEX (Vertex, Aevo); смарт-контракт риск; низкая ликвидность спот-рынка HYPE.",
+      "invalidation": "4h закрытие ниже $62 или потеря $65 с объёмом до входа."
+     },
+     {
+      "symbol": "SUI",
+      "basket": "early_alts",
+      "action": "long",
+      "trade_type": "swing",
+      "market": "spot",
+      "entry": [
+       0.65,
+       0.67
+      ],
+      "stop": 0.58,
+      "targets": [
+       0.75,
+       0.83,
+       0.92
+      ],
+      "horizon": "2-5 недель",
+      "entry_mode": "limit",
+      "valid_until": "2026-12-15 12:35",
+      "leverage": 1,
+      "confidence": 60,
+      "thesis": "Move-based L1 (Mysten Labs, ex-Meta Diem), объектная модель, растущая экосистема DeFi/Gaming. Дневной down (RSI 40), 4h флэт. Вход у 4h lo20 $0.636 / EMA20 $0.665. Стоп под дневным lo20 $0.588. Цель 1 — $0.75 (локальный хай), Цель 2 — дневной hi20 $0.83. R/R к цели 2 >2.",
+      "fundamentals": "Sui — L1 на Move, параллельное исполнение, zkLogin, спонсорские транзакции. Токен: газ, стейкинг, говернанс, storage fund. Инфляция ~3-4%. Разблоки: инвесторы/команда линейно до 2027-2030. TVL растёт, интеграции с Circle (USDC), Franklin Templeton.",
+      "risks": "Большие будущие анлоки (инвесторы/команда); конкуренция от Aptos, Monad, Sei; зависимость от VC-финансирования.",
+      "invalidation": "Дневное закрытие ниже $0.58 или пробой $0.62 вниз с объёмом до входа."
+     }
+    ],
+    "avoid": [
+     {
+      "symbol": "WLFI",
+      "reason": "Крах -67% за неделю, инсайдерские разлоки, регуляторный риск (Trump-связи), RSI 10 — ловить падающий нож опасно."
+     },
+     {
+      "symbol": "TRX",
+      "reason": "Нисходящий тренд на всех ТФ, RSI 27, бан РФ на покупку недружественными, централизация у Джастина Сана."
+     },
+     {
+      "symbol": "SUN",
+      "reason": "Тренд вниз, объёмы на продажах, зависимость от TRX, нет уникального продукта."
+     },
+     {
+      "symbol": "CRV",
+      "reason": "Структурный упадок TVL/fees, veCRV инфляция, crvUSD не набирает долю, дневной RSI 28."
+     },
+     {
+      "symbol": "LIT",
+      "reason": "Экстремальный ATR 25%, объём 0.05x среднего — неликвидно для входа, высокий риск проскальзывания."
+     },
+     {
+      "symbol": "PENGU",
+      "reason": "Спекулятивный меме-токен NFT-бренда, нет фундаментальной оценки, дневной тренд вниз."
+     }
+    ],
+    "watchlist": [
+     {
+      "symbol": "BTC",
+      "trigger": "Закрытие 4h выше $61.3k (hi20) с объёмом — рассмотрим лонг на продолжение отскока к $65k."
+     },
+     {
+      "symbol": "ETH",
+      "trigger": "Возврат выше $1800 (EMA50 дневной) — сигнал смены тренда для альтов."
+     },
+     {
+      "symbol": "HYPE",
+      "trigger": "Пробой $75.5 на объёме — добавление в позицию к цели $82-90."
+     },
+     {
+      "symbol": "SOL",
+      "trigger": "Закрытие дня выше $80 — подтверждение разворота, цель $95-105."
+     },
+     {
+      "symbol": "VIRTUAL",
+      "trigger": "Возврат выше $0.45 (EMA50 дневной) с объёмом — AI-агент нарратив может дать быстрый свинг."
+     }
+    ],
+    "_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+   },
+   "GPT-OSS": {
+    "market_view": "Рынок находится в режиме глубокой коррекции и экстремального страха (Fear & Greed 12). BTC откатился на 22% за месяц, потеряв ключевые уровни поддержки, и сейчас тестирует зону $60k. Отток из спотовых ETF в $6.2 млрд за ноябрь — сильный негативный сигнал, указывающий на институциональное отступление. Альткоины показывают слабость, большинство находится ниже EMA50 на дневном графике. Ключевой риск — пробой уровня $55k по BTC, что откроет путь к $50k. Любые лонги альтов сейчас крайне рискованны без подтверждения разворота BTC.",
+    "market_regime": "risk_off",
+    "btc_bias": "short",
+    "ideas": [
+     {
+      "symbol": "BTC",
+      "basket": "futures",
+      "action": "short",
+      "trade_type": "intraday",
+      "market": "futures",
+      "entry": [
+       61200,
+       61500
+      ],
+      "stop": 62500,
+      "targets": [
+       59500,
+       58000,
+       56500
+      ],
+      "horizon": "1-2 дня",
+      "entry_mode": "now",
+      "valid_until": "2026-12-02 12:00",
+      "leverage": 3,
+      "confidence": 65,
+      "thesis": "BTC торгуется ниже EMA50 (69.4k) и EMA200 (73.4k) на дневном графике, тренд нисходящий. RSI 35.5 указывает на слабость, но не на перепроданность. Откат к локальному максимуму H4 ($61.2k) является точкой входа для шорта. Цель — возврат к поддержке $59.5k и далее к $58k. Соотношение риск/прибыль к первой цели ~1.5, к второй ~3.0.",
+      "fundamentals": "Bitcoin. Основной актив рынка. Негативный фактор: рекордный отток из ETF, снижение доминансы не компенсирует падение цены. Позитив: техническая стабилизация на H4, MACD положительный на H4.",
+      "risks": "Резкий откуп до $62.5k+, новость о притоке в ETF, макроэкономические данные, подтверждающие смягчение политики ФРС.",
+      "invalidation": "Закрепление выше $62.5k на 4-часовом графике."
+     },
+     {
+      "symbol": "SOL",
+      "basket": "futures",
+      "action": "short",
+      "trade_type": "swing",
+      "market": "futures",
+      "entry": [
+       73.5,
+       74.5
+      ],
+      "stop": 78.0,
+      "targets": [
+       68.0,
+       65.0,
+       62.0
+      ],
+      "horizon": "3-7 дней",
+      "entry_mode": "limit",
+      "valid_until": "2026-12-05 12:00",
+      "leverage": 2,
+      "confidence": 60,
+      "thesis": "SOL находится в нисходящем тренде (D1 trend: down), цена ниже EMA50 ($84.2) и EMA200 ($89.6). Текущий отскок к $73.45 является попыткой теста верхней границы диапазона H4. RSI D1 40.6 — нет силы для продолжения роста. Цель — возврат к поддержке $68 и далее к $65. Соотношение риск/прибыль к первой цели ~1.5, к второй ~2.5.",
+      "fundamentals": "Solana. Лидер среди альткоинов по TVL. Негатив: падение на 23% за месяц, слабость по сравнению с BTC. Позитив: активная экосистема, низкие комиссии.",
+      "risks": "Рост BTC выше $62k, приток в SOL ETF, технический отскок выше $78.",
+      "invalidation": "Закрепление выше $78.0 на 4-часовом графике."
+     },
+     {
+      "symbol": "NEAR",
+      "basket": "spot_long",
+      "action": "long",
+      "trade_type": "spot",
+      "market": "spot",
+      "entry": [
+       3.25,
+       3.35
+      ],
+      "stop": 2.9,
+      "targets": [
+       3.65,
+       3.9,
+       4.2
+      ],
+      "horizon": "2-4 недели",
+      "entry_mode": "limit",
+      "valid_until": "2026-12-15 12:00",
+      "leverage": 1,
+      "confidence": 55,
+      "thesis": "NEAR показывает относительную силу: рост на 10% за неделю, RSI H4 68.7 (перекупленность, но тренд вверх). Цена выше EMA200 D1 ($2.999), что является долгосрочной поддержкой. Вход на откате к $3.25-3.35. Цель — возврат к локальному максимуму $3.65 и выше. Соотношение риск/прибыль к первой цели ~1.5, к второй ~2.5.",
+      "fundamentals": "NEAR Protocol. Масштабируемая L1 с фокусом на AI и децентрализованные приложения. Позитив: рост TVL, партнерства. Негатив: высокая волатильность, зависимость от общего рынка.",
+      "risks": "Падение BTC ниже $58k, отток ликвидности из DeFi, технический пробой $2.90.",
+      "invalidation": "Закрепление ниже $2.90 на дневном графике."
+     },
+     {
+      "symbol": "HYPE",
+      "basket": "early_alts",
+      "action": "long",
+      "trade_type": "swing",
+      "market": "futures",
+      "entry": [
+       69.0,
+       70.0
+      ],
+      "stop": 64.0,
+      "targets": [
+       75.0,
+       80.0,
+       85.0
+      ],
+      "horizon": "5-10 дней",
+      "entry_mode": "limit",
+      "valid_until": "2026-12-08 12:00",
+      "leverage": 2,
+      "confidence": 50,
+      "thesis": "HYPE показывает сильную динамику: +9% за неделю, RSI H4 67.9 (тренд вверх). Цена выше EMA20 H4 ($65.9). Вход на откате к $69-70. Цель — возврат к локальному максимуму $75.35 и выше. Соотношение риск/прибыль к первой цели ~1.5, к второй ~2.5. Высокий риск из-за волатильности.",
+      "fundamentals": "Hyperliquid. L1 блокчейн для деривативов. Позитив: высокая TVL ($2.43B), активная торговля. Негатив: высокая конкуренция, зависимость от объема торгов.",
+      "risks": "Снижение объема торгов, падение BTC, технический пробой $64.",
+      "invalidation": "Закрепление ниже $64.0 на 4-часовом графике."
+     }
+    ],
+    "avoid": [
+     {
+      "symbol": "WLFI",
+      "reason": "Резкое падение на 67% за неделю, RSI 10.5 (экстремальная перепроданность, но тренд вниз). Высокий риск дальнейшего падения, нет признаков разворота."
+     },
+     {
+      "symbol": "TRX",
+      "reason": "Нисходящий тренд, RSI 27.2, цена ниже EMA50 и EMA200. Нет катализаторов для роста."
+     },
+     {
+      "symbol": "SUN",
+      "reason": "Нисходящий тренд, RSI 26.4, низкая ликвидность. Высокий риск просадки."
+     },
+     {
+      "symbol": "CRV",
+      "reason": "Падение на 38% за месяц, RSI 28.2, нет признаков стабилизации."
+     }
+    ],
+    "_model": "qwen/qwen3.8-27b"
+   }
+  },
+  "round2": {
+   "Claude": {
+    "critique": [
+     {
+      "agent": "Gemini",
+      "symbol": "NEAR",
+      "verdict": "agree",
+      "comment": "Относительная сила NEAR (ch7d +10%, выше EMA200) подтверждается у меня и Nemotron — упустил эту идею в раунде 1, забираю её."
+     },
+     {
+      "agent": "Gemini",
+      "symbol": "JUP",
+      "verdict": "adjust",
+      "comment": "Стоп 0.205 (-17%) слишком далёк от ATR(8.22%) и даёт R:R к цели1 (0.28) всего ~1.05 — риск неоправданно большой при слабой первой цели."
+     },
+     {
+      "agent": "Gemini",
+      "symbol": "SUI",
+      "verdict": "agree",
+      "comment": "Логика совпадает с моей, стоп у дневного lo20 обоснован."
+     },
+     {
+      "agent": "Nemotron",
+      "symbol": "QNT",
+      "verdict": "agree",
+      "comment": "Стоп на EMA200 (126) — хороший макро-уровень, дополняет мой более тугой вход; обе версии валидны."
+     },
+     {
+      "agent": "Nemotron",
+      "symbol": "NEAR",
+      "verdict": "agree",
+      "comment": "Подтверждает идею Gemini, забираю NEAR в свой список."
+     },
+     {
+      "agent": "Nemotron",
+      "symbol": "SOL",
+      "verdict": "adjust",
+      "comment": "Технически сетап неплох (RSI 40.6 на дневке, h4 выше EMA20/50), но помечен как 'spot_long' хотя SOL отсутствует в skrinner-басках (spot_long содержит только JUP/STX/NEAR/QNT) — это выход за пределы отобранных кандидатов, стоп у самого дневного lo20 (64.87) слишком близко к шуму."
+     },
+     {
+      "agent": "Nemotron",
+      "symbol": "HYPE",
+      "verdict": "agree",
+      "comment": "Третий независимый лонг по HYPE (я, GPT-OSS, Nemotron) — сильный консенсус, стоп у h4 lo20 обоснован."
+     },
+     {
+      "agent": "Nemotron",
+      "symbol": "SUI",
+      "verdict": "agree",
+      "comment": "Согласуется с моей и Gemini идеей по SUI."
+     },
+     {
+      "agent": "GPT-OSS",
+      "symbol": "BTC",
+      "verdict": "disagree",
+      "comment": "Шорт BTC противоречит новостному фону (Coinbase CEO и Standard Chartered говорят о дне, 'Bitcoin reclaims $60k'), нейтральному funding и положительному MACD на d1 и h4 — в Extreme Fear (12) шорт на отскоке выглядит contrarian к контрарианскому сигналу. Basket 'futures' у скринера пуст — это не отобранная идея."
+     },
+     {
+      "agent": "GPT-OSS",
+      "symbol": "SOL",
+      "verdict": "disagree",
+      "comment": "Прямое противоречие с лонгом SOL у Nemotron на тех же данных (h4 RSI 60, MACD+, d1 RSI 40.6 — перепродан, не перекуплен). Тезис 'нет силы для роста' не подтверждён цифрами; плюс basket 'futures' у скринера пуст."
+     },
+     {
+      "agent": "GPT-OSS",
+      "symbol": "NEAR",
+      "verdict": "adjust",
+      "comment": "Вход 3.25-3.35 у текущей цены на перекупленном h4 (RSI 68.7) — покупка на хаях даёт R:R к цели1 (3.65) всего ~0.88 (<1). Лучше ждать откат к h4 EMA20 (3.07-3.10), как делаю в своей версии."
+     },
+     {
+      "agent": "GPT-OSS",
+      "symbol": "HYPE",
+      "verdict": "agree",
+      "comment": "Подтверждает консенсус по HYPE (3 из 4 аналитиков лонгуют), вход ближе к текущей цене чуть агрессивнее моего и Nemotron."
+     }
+    ],
+    "endorse": [
+     {
+      "symbol": "NEAR",
+      "action": "long",
+      "from_agent": "Gemini/Nemotron",
+      "why": "Упустил эту идею в раунде 1: NEAR — лучший относительный performer в выборке (ch7d +10.2%, выше d1 EMA200), подтверждён двумя независимыми аналитиками — забираю в свой финальный список."
+     },
+     {
+      "symbol": "HYPE",
+      "action": "long",
+      "from_agent": "Nemotron",
+      "why": "Три из четырёх аналитиков независимо пришли к лонгу HYPE с похожими уровнями — редкий случай полного консенсуса, усиливает уверенность в идее."
+     }
+    ],
+    "revised_ideas": [
+     {
+      "symbol": "JUP",
+      "basket": "spot_long",
+      "action": "long",
+      "entry": [
+       0.245,
+       0.252
+      ],
+      "stop": 0.236,
+      "targets": [
+       0.2735,
+       0.3,
+       0.33
+      ],
+      "leverage": 1,
+      "confidence": 55,
+      "thesis": "Без изменений: относительная сила к BTC, зажат между EMA50/EMA200 d1, h4 аптренд. Стоп Gemini (0.205) слишком широкий для R:R — оставляю свой тугой стоп под h4 EMA50."
+     },
+     {
+      "symbol": "QNT",
+      "basket": "spot_long",
+      "action": "long",
+      "entry": [
+       144,
+       149
+      ],
+      "stop": 140,
+      "targets": [
+       161,
+       173,
+       185
+      ],
+      "leverage": 1,
+      "confidence": 50,
+      "thesis": "Подтверждено Nemotron с альтернативным (более широким) стопом на EMA200 ($126) — обе версии валидны, оставляю свою более тугую для лучшего R:R."
+     },
+     {
+      "symbol": "NEAR",
+      "basket": "spot_long",
+      "action": "long",
+      "entry": [
+       3.1,
+       3.2
+      ],
+      "stop": 2.82,
+      "targets": [
+       3.64,
+       3.9,
+       4.2
+      ],
+      "leverage": 1,
+      "confidence": 55,
+      "thesis": "Новая идея, добытая у Gemini/Nemotron: ch7d +10%, цена выше d1 EMA200, но h4 RSI 68.7 перекуплен — вход не на хаях (как у GPT-OSS), а на откате к h4 EMA20 (3.07-3.10). Стоп под h4 lo20 (2.854). R:R к цели1 ~1.5, к цели3 ~3.2."
+     },
+     {
+      "symbol": "CRV",
+      "basket": "swing",
+      "action": "long",
+      "entry": [
+       0.172,
+       0.178
+      ],
+      "stop": 0.162,
+      "targets": [
+       0.201,
+       0.218,
+       0.2428
+      ],
+      "leverage": 1,
+      "confidence": 35,
+      "thesis": "Идея не подтверждена другими аналитиками — снижаю уверенность. Риск: mcap всего $277M, vol24 $30M — низкая ликвидность, возможны проскальзывания на входе/стопе. Технически сетап (d1 RSI 28, h4 разворот) остаётся валидным, но держу как спекулятивную позицию малого размера."
+     },
+     {
+      "symbol": "HYPE",
+      "basket": "early_alts",
+      "action": "long",
+      "entry": [
+       64.5,
+       66.5
+      ],
+      "stop": 61.0,
+      "targets": [
+       74.5,
+       78,
+       82
+      ],
+      "leverage": 2,
+      "confidence": 55,
+      "thesis": "Усилено консенсусом трёх аналитиков (я, Nemotron, GPT-OSS) — повышаю уверенность, но снижаю плечо с 3x до 2x, так как даже самый агрессивный коллега (GPT-OSS) использует 2x, а Nemotron вообще без плеча из-за близости стопа к h4 lo20 (60.93) — риск вышибания на шуме."
+     },
+     {
+      "symbol": "SUI",
+      "basket": "early_alts",
+      "action": "long",
+      "entry": [
+       0.664,
+       0.668
+      ],
+      "stop": 0.63,
+      "targets": [
+       0.723,
+       0.75,
+       0.7948
+      ],
+      "leverage": 2,
+      "confidence": 45,
+      "thesis": "Подтверждено Gemini и Nemotron. Расширяю стоп с 0.638 до 0.63 — старый стоп был практически на линии h4 lo20 (0.6358) и мог сработать от шума свечи, а не от реального пробоя."
+     },
+     {
+      "symbol": "PENGU",
+      "basket": "early_alts",
+      "action": "long",
+      "entry": [
+       0.0044,
+       0.00455
+      ],
+      "stop": 0.0041,
+      "targets": [
+       0.005225,
+       0.0056,
+       0.005905
+      ],
+      "leverage": 1,
+      "confidence": 35,
+      "thesis": "Без подтверждения от других аналитиков — снижаю уверенность с 40 до 35, оставляю как спекулятивную малую позицию. Технический сетап (h4 разворот, перепроданный d1) не изменился."
+     }
+    ],
+    "changed_mind": "Добавил NEAR в список (упустил его при трёх независимых подтверждениях), снизил плечо по HYPE с 3x до 2x и расширил стоп по SUI, чтобы избежать срабатывания от шума на h4 lo20. Понизил уверенность по CRV и PENGU, так как их не поддержал никто из коллег и это чисто малоликвидные спекулятивные позиции. Отклонил шорты BTC и SOL от GPT-OSS — они противоречат новостному фону о 'дне' и положительному MACD/структуре h4, а также выходят за пределы отобранных скринером бумаг (futures-корзина у скринера пуста).",
+    "_model": "sonnet"
+   },
+   "Gemini": {
+    "critique": [
+     {
+      "agent": "Claude",
+      "symbol": "JUP",
+      "verdict": "adjust",
+      "comment": "Stop loss at 0.236 is too tight given the 8.22% daily ATR; risk of being stopped out by noise."
+     },
+     {
+      "agent": "Nemotron",
+      "symbol": "SOL",
+      "verdict": "agree",
+      "comment": "Strong fundamental case (TVL) and technical support at 4h lo20 makes this a better long candidate than my previous aggressive picks."
+     },
+     {
+      "agent": "GPT-OSS",
+      "symbol": "BTC",
+      "verdict": "disagree",
+      "comment": "Shorting BTC at 61k with a 1.5k stop is dangerous given the 'Extreme Fear' sentiment and potential for short squeezes in a range-bound market."
+     }
+    ],
+    "endorse": [
+     {
+      "symbol": "SOL",
+      "action": "long",
+      "from_agent": "Nemotron",
+      "why": "High TVL and resilience in a downtrend make it a safer bet than smaller, more volatile alts."
+     },
+     {
+      "symbol": "HYPE",
+      "action": "long",
+      "from_agent": "Claude",
+      "why": "Strongest momentum in the current list; clear H4 trend and high volume support the long thesis."
+     }
+    ],
+    "revised_ideas": [
+     {
+      "symbol": "NEAR",
+      "basket": "spot_long",
+      "action": "long",
+      "entry": [
+       3.05,
+       3.2
+      ],
+      "stop": 2.7,
+      "targets": [
+       3.6,
+       4.0,
+       4.5
+      ],
+      "leverage": 1,
+      "confidence": 65,
+      "thesis": "Retaining long but widening stop to account for 9% daily ATR. Strong relative strength and AI narrative support."
+     },
+     {
+      "symbol": "SOL",
+      "basket": "spot_long",
+      "action": "long",
+      "entry": [
+       70.0,
+       72.0
+      ],
+      "stop": 64.5,
+      "targets": [
+       81.0,
+       88.0,
+       95.0
+      ],
+      "leverage": 1,
+      "confidence": 70,
+      "thesis": "Following Nemotron's logic: strong TVL, oversold daily RSI, and solid support at 4h lo20."
+     },
+     {
+      "symbol": "HYPE",
+      "basket": "early_alts",
+      "action": "long",
+      "entry": [
+       65.0,
+       67.0
+      ],
+      "stop": 60.5,
+      "targets": [
+       75.0,
+       82.0,
+       90.0
+      ],
+      "leverage": 2,
+      "confidence": 60,
+      "thesis": "Strongest momentum and volume. Entering on pullback to H4 EMA50 to improve R:R."
+     }
+    ],
+    "changed_mind": "I removed JUP and SUI to focus on higher-conviction assets (SOL, HYPE) with better liquidity and stronger technical setups. I also widened my stop-loss levels to respect the high ATR of the current market environment.",
+    "_model": "gemini-3.1-flash-lite"
+   },
+   "Nemotron": {
+    "critique": [
+     {
+      "agent": "Claude",
+      "symbol": "QNT",
+      "verdict": "disagree",
+      "comment": "Стоп 140 слишком тесен — выше дневного lo20 (126.9) и менее 0.5 ATR дневки. При волатильности 9% риск выбить по шуму высок. Нужен стоп под 126."
+     },
+     {
+      "agent": "Claude",
+      "symbol": "HYPE",
+      "verdict": "adjust",
+      "comment": "Идея верная, но плечо 3 на фьючерсах в Extreme Fear избыточно рискованно. Лучше спот или плечо 1–2. Стоп 61.0 ок (чуть выше h4 lo20 60.93)."
+     },
+     {
+      "agent": "Claude",
+      "symbol": "SUI",
+      "verdict": "adjust",
+      "comment": "Стоп 0.638 практически примыкает к h4 lo20 (0.6358) — шум выбьет. Следует опустить под 0.63 или использовать дневной lo20 0.588."
+     },
+     {
+      "agent": "Claude",
+      "symbol": "PENGU",
+      "verdict": "disagree",
+      "comment": "Объём минимален (vol_x 0.21), спред большой, R:R к первой цели ~1.8. Слишком лотерейно для свинга."
+     },
+     {
+      "agent": "Gemini",
+      "symbol": "JUP",
+      "verdict": "adjust",
+      "comment": "Стоп 0.205 очень широк (2+ ATR дневки) — позиция получится мелкой. Лучше стоп под h4 EMA50 (0.2407) или h4 lo20 (0.2313)."
+     },
+     {
+      "agent": "Gemini",
+      "symbol": "SUI",
+      "verdict": "adjust",
+      "comment": "Плечо 2 на альте в страхе добавляет риск ликвидации. Спотовый лонг с тем же стопом 0.58 безопаснее."
+     },
+     {
+      "agent": "GPT-OSS",
+      "symbol": "BTC",
+      "verdict": "disagree",
+      "comment": "Шорт с плечом 3 и стопом 62.5k (0.46 ATR дневки) — почти гарантированная ликвидация при любом отскоке. Рынок в экстремальном страхе — шорт здесь ловит короткий сквиз."
+     },
+     {
+      "agent": "GPT-OSS",
+      "symbol": "SOL",
+      "verdict": "disagree",
+      "comment": "Шорт у верха h4-рейнджа (73.5–74.5) со стопом 78 (выше h4 hi20 74.1) даёт R:R <1.3 к первой цели. Против тренда h4 (range) и при перепроданном дневном RSI 40 — низкая вероятность."
+     },
+     {
+      "agent": "GPT-OSS",
+      "symbol": "HYPE",
+      "verdict": "adjust",
+      "comment": "Направление верно, но вход 69–70 (текущая цена) без отката и плечо 2 повышают риск. Лучше лимит у h4 EMA20 65.9."
+     }
+    ],
+    "endorse": [
+     {
+      "symbol": "JUP",
+      "action": "long",
+      "from_agent": "Claude",
+      "why": "JUP устойчивее BTC (30д -5.6% vs -22%), h4 аптренд, цена между EMA50/200 дневки — классическое накопление. Стоп под h4 EMA50 даёт адекватный R:R."
+     },
+     {
+      "symbol": "NEAR",
+      "action": "long",
+      "from_agent": "Gemini",
+      "why": "Подтверждает относительную силу: пробой h4 EMA20, объём выше среднего, цена выше дневной EMA200. Консенсус трёх аналитиков усиливает сигнал."
+     },
+     {
+      "symbol": "HYPE",
+      "action": "long",
+      "from_agent": "Claude",
+      "why": "Чистейший сетап: h4 явный аптренд, огромный OI ($1.35B), реальные сборы протокола. Спотовый лонг с откатом к EMA20 h4 — высокопробабильностная сделка."
+     },
+     {
+      "symbol": "SUI",
+      "action": "long",
+      "from_agent": "Gemini",
+      "why": "Отскок от локальных минимумов, h4 база, RSI восходит. Несколько аналитиков видят один и тот же уровень входа (0.65–0.68) и стоп под дневным lo20."
+     }
+    ],
+    "revised_ideas": [
+     {
+      "symbol": "QNT",
+      "basket": "spot_long",
+      "action": "long",
+      "entry": [
+       140,
+       144
+      ],
+      "stop": 126,
+      "targets": [
+       173,
+       195,
+       220
+      ],
+      "leverage": 1,
+      "confidence": 65,
+      "thesis": "Enterprise interoperability, реальная выручка. Дневной RSI 43, выше EMA200 ($126). Вход в зоне $140-144 даёт R/R >2 к дневному hi20 $173. Стоп под дневным lo20 защищает от шума."
+     },
+     {
+      "symbol": "NEAR",
+      "basket": "spot_long",
+      "action": "long",
+      "entry": [
+       3.1,
+       3.25
+      ],
+      "stop": 2.8,
+      "targets": [
+       3.65,
+       4.1,
+       4.6
+      ],
+      "leverage": 1,
+      "confidence": 70,
+      "thesis": "AI + chain abstraction нарратив, растут DAU/TVL. Дневной выше EMA200 ($3.00), 4h перекуплен — ждём отката к $3.10-3.25. Стоп под 4h lo20 $2.85. Консенсус 3 аналитиков."
+     },
+     {
+      "symbol": "SOL",
+      "basket": "spot_long",
+      "action": "long",
+      "entry": [
+       70,
+       71
+      ],
+      "stop": 64.5,
+      "targets": [
+       81,
+       88,
+       95
+      ],
+      "leverage": 1,
+      "confidence": 60,
+      "thesis": "Лидер по TVL среди не-EVM L1. Дневной RSI 41 — перепродан, 4h флэт выше $69. Вход $70-71 (ближе к 4h lo20 $69.1), стоп под дневным lo20 $64.9. Снизил уверенность из-за контр-аргумента GPT-OSS и нисходящего дневного тренда."
+     },
+     {
+      "symbol": "HYPE",
+      "basket": "early_alts",
+      "action": "long",
+      "entry": [
+       66,
+       68
+      ],
+      "stop": 60,
+      "targets": [
+       75.5,
+       82,
+       90
+      ],
+      "leverage": 1,
+      "confidence": 80,
+      "thesis": "#1 perp DEX, buyback с комиссий, fair launch. 4h тренд up, откат к EMA20 $65.9. Стоп под 4h lo20 $60.9. Цель 1 — дневной hi20 $75.35. Плечо 1 — безопаснее в страхе."
+     },
+     {
+      "symbol": "SUI",
+      "basket": "early_alts",
+      "action": "long",
+      "entry": [
+       0.65,
+       0.67
+      ],
+      "stop": 0.58,
+      "targets": [
+       0.75,
+       0.83,
+       0.92
+      ],
+      "leverage": 1,
+      "confidence": 65,
+      "thesis": "Move-based L1, растущая экосистема. Дневной down, 4h флэт. Вход у 4h lo20 $0.636 / EMA20 $0.665. Стоп под дневным lo20 $0.588. Спот, без плеча."
+     },
+     {
+      "symbol": "JUP",
+      "basket": "spot_long",
+      "action": "long",
+      "entry": [
+       0.24,
+       0.248
+      ],
+      "stop": 0.23,
+      "targets": [
+       0.273,
+       0.3,
+       0.33
+      ],
+      "leverage": 1,
+      "confidence": 55,
+      "thesis": "Относительная сила vs BTC, h4 аптренд, цена зажата между EMA50/200 дневки. Вход на откате к 4h EMA50 (0.2407). Стоп под 4h lo20 0.2313. Цель 1 — дневной hi20 0.2732. Добавлен по консенсусу Claude и Gemini."
+     }
+    ],
+    "changed_mind": "Добавил JUP в портфель по консенсусу коллег — упустил сильный сетап с относительной силой. Снизил уверенность в SOL с 70 до 60 из-за валидного контр-аргумента GPT-OSS (нисходящий дневной тренд, риск продолжения падения BTC). Убрал плево везде, где коллеги предлагали 2–3x — в Extreme Fear это лишний риск. Оставил широкие стопы под ключевыми дневными уровнями (lo20/EMA200) — они переживают шум лучше тесных стопов коллег.",
+    "_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+   },
+   "GPT-OSS": {
+    "critique": [
+     {
+      "agent": "analyst_JUP",
+      "symbol": "JUP",
+      "verdict": "adjust",
+      "comment": "Entry at current price gives ~1:1 R:R; stop too close to low and target too low. Recommend tighter stop or skip."
+     },
+     {
+      "agent": "analyst_QNT",
+      "symbol": "QNT",
+      "verdict": "agree",
+      "comment": "Range with decent upside; stop at 126.9 and target 173.1 gives R:R ~1.3, acceptable."
+     },
+     {
+      "agent": "analyst_NEAR",
+      "symbol": "NEAR",
+      "verdict": "disagree",
+      "comment": "Overbought on 4h (RSI 68.7); target below entry gives poor R:R (<0.5). Skip or short with tighter stop."
+     },
+     {
+      "agent": "analyst_HYPE",
+      "symbol": "HYPE",
+      "verdict": "disagree",
+      "comment": "Wide range, stop at 55.8 and target 75.35 yields R:R <0.5; trend neutral. Not a good long."
+     },
+     {
+      "agent": "analyst_LIT",
+      "symbol": "LIT",
+      "verdict": "adjust",
+      "comment": "Downtrend on daily, but high ATR gives good upside if breakout above EMA50. Adjust entry to breakout level."
+     },
+     {
+      "agent": "analyst_DRV",
+      "symbol": "DRV",
+      "verdict": "agree",
+      "comment": "Strong recent gains, RSI not overbought, ATR moderate. Long viable."
+     },
+     {
+      "agent": "analyst_PENGU",
+      "symbol": "PENGU",
+      "verdict": "adjust",
+      "comment": "Downtrend; short better than long. Adjust to short with target near 0.0040."
+     },
+     {
+      "agent": "analyst_WLFI",
+      "symbol": "WLFI",
+      "verdict": "adjust",
+      "comment": "Extremely low RSI, but volatility huge; need tighter stop above entry to achieve R:R >1."
+     },
+     {
+      "agent": "analyst_SUN",
+      "symbol": "SUN",
+      "verdict": "disagree",
+      "comment": "Very low volume, stop would be too wide relative to target; risk/reward unfavorable."
+     },
+     {
+      "agent": "analyst_TRX",
+      "symbol": "TRX",
+      "verdict": "agree",
+      "comment": "Downtrend, RSI 27, good short with reasonable R:R."
+     },
+     {
+      "agent": "analyst_VIRTUAL",
+      "symbol": "VIRTUAL",
+      "verdict": "agree",
+      "comment": "Downtrend, clear short setup with R:R >1.5."
+     },
+     {
+      "agent": "analyst_CRV",
+      "symbol": "CRV",
+      "verdict": "agree",
+      "comment": "Downtrend, short with solid R:R."
+     }
+    ],
+    "endorse": [
+     {
+      "symbol": "WLFI",
+      "action": "short",
+      "from_agent": "analyst_WLFI",
+      "why": "Very low RSI (10.5) and massive upside potential; adjusted stop gives R:R ~1.2."
+     },
+     {
+      "symbol": "TRX",
+      "action": "short",
+      "from_agent": "analyst_TRX",
+      "why": "Clear downtrend, RSI 27, stop/tgt give R:R >1."
+     },
+     {
+      "symbol": "VIRTUAL",
+      "action": "short",
+      "from_agent": "analyst_VIRTUAL",
+      "why": "Downtrend, RSI 28, ATR low; R:R ~1.7."
+     },
+     {
+      "symbol": "CRV",
+      "action": "short",
+      "from_agent": "analyst_CRV",
+      "why": "Downtrend, RSI 28, tight stop/tgt yields R:R ~1."
+     },
+     {
+      "symbol": "QNT",
+      "action": "long",
+      "from_agent": "analyst_QNT",
+      "why": "Range-bound with upside; stop at 126.9, target 173.1 gives R:R ~1.3."
+     }
+    ],
+    "revised_ideas": [
+     {
+      "symbol": "WLFI",
+      "action": "short",
+      "entry": 0.0136,
+      "stop": 0.015,
+      "target": 0.0122,
+      "RR": "1.2",
+      "timeframe": "swing",
+      "rationale": "RSI 10.5, extreme oversold, high volatility; stop just above entry to keep risk low."
+     },
+     {
+      "symbol": "TRX",
+      "action": "short",
+      "entry": 0.2904,
+      "stop": 0.295,
+      "target": 0.285,
+      "RR": "1.2",
+      "timeframe": "swing",
+      "rationale": "Downtrend, RSI 27, ATR low; stop set slightly above entry for acceptable risk."
+     },
+     {
+      "symbol": "VIRTUAL",
+      "action": "short",
+      "entry": 0.3631,
+      "stop": 0.38,
+      "target": 0.3336,
+      "RR": "1.7",
+      "timeframe": "swing",
+      "rationale": "RSI 28, downtrend, decent volume; stop above recent high gives good R:R."
+     }
+    ],
+    "_model": "openai/gpt-oss-120b"
+   }
+  },
+  "final_ideas": {
+   "Claude": [
+    {
+     "symbol": "JUP",
+     "basket": "spot_long",
+     "action": "long",
+     "entry": [
+      0.245,
+      0.252
+     ],
+     "stop": 0.236,
+     "targets": [
+      0.2735,
+      0.3,
+      0.33
+     ],
+     "leverage": 1,
+     "confidence": 55,
+     "thesis": "Без изменений: относительная сила к BTC, зажат между EMA50/EMA200 d1, h4 аптренд. Стоп Gemini (0.205) слишком широкий для R:R — оставляю свой тугой стоп под h4 EMA50."
+    },
+    {
+     "symbol": "QNT",
+     "basket": "spot_long",
+     "action": "long",
+     "entry": [
+      144,
+      149
+     ],
+     "stop": 140,
+     "targets": [
+      161,
+      173,
+      185
+     ],
+     "leverage": 1,
+     "confidence": 50,
+     "thesis": "Подтверждено Nemotron с альтернативным (более широким) стопом на EMA200 ($126) — обе версии валидны, оставляю свою более тугую для лучшего R:R."
+    },
+    {
+     "symbol": "NEAR",
+     "basket": "spot_long",
+     "action": "long",
+     "entry": [
+      3.1,
+      3.2
+     ],
+     "stop": 2.82,
+     "targets": [
+      3.64,
+      3.9,
+      4.2
+     ],
+     "leverage": 1,
+     "confidence": 55,
+     "thesis": "Новая идея, добытая у Gemini/Nemotron: ch7d +10%, цена выше d1 EMA200, но h4 RSI 68.7 перекуплен — вход не на хаях (как у GPT-OSS), а на откате к h4 EMA20 (3.07-3.10). Стоп под h4 lo20 (2.854). R:R к цели1 ~1.5, к цели3 ~3.2."
+    },
+    {
+     "symbol": "CRV",
+     "basket": "swing",
+     "action": "long",
+     "entry": [
+      0.172,
+      0.178
+     ],
+     "stop": 0.162,
+     "targets": [
+      0.201,
+      0.218,
+      0.2428
+     ],
+     "leverage": 1,
+     "confidence": 35,
+     "thesis": "Идея не подтверждена другими аналитиками — снижаю уверенность. Риск: mcap всего $277M, vol24 $30M — низкая ликвидность, возможны проскальзывания на входе/стопе. Технически сетап (d1 RSI 28, h4 разворот) остаётся валидным, но держу как спекулятивную позицию малого размера."
+    },
+    {
+     "symbol": "HYPE",
+     "basket": "early_alts",
+     "action": "long",
+     "entry": [
+      64.5,
+      66.5
+     ],
+     "stop": 61.0,
+     "targets": [
+      74.5,
+      78,
+      82
+     ],
+     "leverage": 2,
+     "confidence": 55,
+     "thesis": "Усилено консенсусом трёх аналитиков (я, Nemotron, GPT-OSS) — повышаю уверенность, но снижаю плечо с 3x до 2x, так как даже самый агрессивный коллега (GPT-OSS) использует 2x, а Nemotron вообще без плеча из-за близости стопа к h4 lo20 (60.93) — риск вышибания на шуме."
+    },
+    {
+     "symbol": "SUI",
+     "basket": "early_alts",
+     "action": "long",
+     "entry": [
+      0.664,
+      0.668
+     ],
+     "stop": 0.63,
+     "targets": [
+      0.723,
+      0.75,
+      0.7948
+     ],
+     "leverage": 2,
+     "confidence": 45,
+     "thesis": "Подтверждено Gemini и Nemotron. Расширяю стоп с 0.638 до 0.63 — старый стоп был практически на линии h4 lo20 (0.6358) и мог сработать от шума свечи, а не от реального пробоя."
+    },
+    {
+     "symbol": "PENGU",
+     "basket": "early_alts",
+     "action": "long",
+     "entry": [
+      0.0044,
+      0.00455
+     ],
+     "stop": 0.0041,
+     "targets": [
+      0.005225,
+      0.0056,
+      0.005905
+     ],
+     "leverage": 1,
+     "confidence": 35,
+     "thesis": "Без подтверждения от других аналитиков — снижаю уверенность с 40 до 35, оставляю как спекулятивную малую позицию. Технический сетап (h4 разворот, перепроданный d1) не изменился."
+    }
+   ],
+   "Gemini": [
+    {
+     "symbol": "NEAR",
+     "basket": "spot_long",
+     "action": "long",
+     "entry": [
+      3.05,
+      3.2
+     ],
+     "stop": 2.7,
+     "targets": [
+      3.6,
+      4.0,
+      4.5
+     ],
+     "leverage": 1,
+     "confidence": 65,
+     "thesis": "Retaining long but widening stop to account for 9% daily ATR. Strong relative strength and AI narrative support."
+    },
+    {
+     "symbol": "SOL",
+     "basket": "spot_long",
+     "action": "long",
+     "entry": [
+      70.0,
+      72.0
+     ],
+     "stop": 64.5,
+     "targets": [
+      81.0,
+      88.0,
+      95.0
+     ],
+     "leverage": 1,
+     "confidence": 70,
+     "thesis": "Following Nemotron's logic: strong TVL, oversold daily RSI, and solid support at 4h lo20."
+    },
+    {
+     "symbol": "HYPE",
+     "basket": "early_alts",
+     "action": "long",
+     "entry": [
+      65.0,
+      67.0
+     ],
+     "stop": 60.5,
+     "targets": [
+      75.0,
+      82.0,
+      90.0
+     ],
+     "leverage": 2,
+     "confidence": 60,
+     "thesis": "Strongest momentum and volume. Entering on pullback to H4 EMA50 to improve R:R."
+    }
+   ],
+   "Nemotron": [
+    {
+     "symbol": "QNT",
+     "basket": "spot_long",
+     "action": "long",
+     "entry": [
+      140,
+      144
+     ],
+     "stop": 126,
+     "targets": [
+      173,
+      195,
+      220
+     ],
+     "leverage": 1,
+     "confidence": 65,
+     "thesis": "Enterprise interoperability, реальная выручка. Дневной RSI 43, выше EMA200 ($126). Вход в зоне $140-144 даёт R/R >2 к дневному hi20 $173. Стоп под дневным lo20 защищает от шума."
+    },
+    {
+     "symbol": "NEAR",
+     "basket": "spot_long",
+     "action": "long",
+     "entry": [
+      3.1,
+      3.25
+     ],
+     "stop": 2.8,
+     "targets": [
+      3.65,
+      4.1,
+      4.6
+     ],
+     "leverage": 1,
+     "confidence": 70,
+     "thesis": "AI + chain abstraction нарратив, растут DAU/TVL. Дневной выше EMA200 ($3.00), 4h перекуплен — ждём отката к $3.10-3.25. Стоп под 4h lo20 $2.85. Консенсус 3 аналитиков."
+    },
+    {
+     "symbol": "SOL",
+     "basket": "spot_long",
+     "action": "long",
+     "entry": [
+      70,
+      71
+     ],
+     "stop": 64.5,
+     "targets": [
+      81,
+      88,
+      95
+     ],
+     "leverage": 1,
+     "confidence": 60,
+     "thesis": "Лидер по TVL среди не-EVM L1. Дневной RSI 41 — перепродан, 4h флэт выше $69. Вход $70-71 (ближе к 4h lo20 $69.1), стоп под дневным lo20 $64.9. Снизил уверенность из-за контр-аргумента GPT-OSS и нисходящего дневного тренда."
+    },
+    {
+     "symbol": "HYPE",
+     "basket": "early_alts",
+     "action": "long",
+     "entry": [
+      66,
+      68
+     ],
+     "stop": 60,
+     "targets": [
+      75.5,
+      82,
+      90
+     ],
+     "leverage": 1,
+     "confidence": 80,
+     "thesis": "#1 perp DEX, buyback с комиссий, fair launch. 4h тренд up, откат к EMA20 $65.9. Стоп под 4h lo20 $60.9. Цель 1 — дневной hi20 $75.35. Плечо 1 — безопаснее в страхе."
+    },
+    {
+     "symbol": "SUI",
+     "basket": "early_alts",
+     "action": "long",
+     "entry": [
+      0.65,
+      0.67
+     ],
+     "stop": 0.58,
+     "targets": [
+      0.75,
+      0.83,
+      0.92
+     ],
+     "leverage": 1,
+     "confidence": 65,
+     "thesis": "Move-based L1, растущая экосистема. Дневной down, 4h флэт. Вход у 4h lo20 $0.636 / EMA20 $0.665. Стоп под дневным lo20 $0.588. Спот, без плеча."
+    },
+    {
+     "symbol": "JUP",
+     "basket": "spot_long",
+     "action": "long",
+     "entry": [
+      0.24,
+      0.248
+     ],
+     "stop": 0.23,
+     "targets": [
+      0.273,
+      0.3,
+      0.33
+     ],
+     "leverage": 1,
+     "confidence": 55,
+     "thesis": "Относительная сила vs BTC, h4 аптренд, цена зажата между EMA50/200 дневки. Вход на откате к 4h EMA50 (0.2407). Стоп под 4h lo20 0.2313. Цель 1 — дневной hi20 0.2732. Добавлен по консенсусу Claude и Gemini."
+    }
+   ],
+   "GPT-OSS": [
+    {
+     "symbol": "WLFI",
+     "action": "short",
+     "entry": 0.0136,
+     "stop": 0.015,
+     "target": 0.0122,
+     "RR": "1.2",
+     "timeframe": "swing",
+     "rationale": "RSI 10.5, extreme oversold, high volatility; stop just above entry to keep risk low."
+    },
+    {
+     "symbol": "TRX",
+     "action": "short",
+     "entry": 0.2904,
+     "stop": 0.295,
+     "target": 0.285,
+     "RR": "1.2",
+     "timeframe": "swing",
+     "rationale": "Downtrend, RSI 27, ATR low; stop set slightly above entry for acceptable risk."
+    },
+    {
+     "symbol": "VIRTUAL",
+     "action": "short",
+     "entry": 0.3631,
+     "stop": 0.38,
+     "target": 0.3336,
+     "RR": "1.7",
+     "timeframe": "swing",
+     "rationale": "RSI 28, downtrend, decent volume; stop above recent high gives good R:R."
+    }
+   ]
+  },
+  "judge": {
+   "headline": "Extreme Fear (12) и рекордный отток ETF ($6.2B) — рынок risk-off, но альты дают контр-трендовый отскок; лонги только на откатах, без погони за ценой",
+   "market_summary": "Рынок в экстремальном страхе (F&G 12, без изменений за неделю) — исторически зона локальных минимумов, но не гарантия разворота. BTC отскочил к $61.2k (+2.5% за сутки) после -22% за месяц, однако объём отскока слабый (vol_x 0.45 на дневке), funding нейтральный (0.01%) — это техническая коррекция внутри нисходящего тренда, а не смена режима. Ноябрь закрылся рекордным оттоком из спот-BTC-ETF ($6.2B), что давит на институциональный спрос. Голоса разделились: Coinbase CEO и Standard Chartered говорят о формировании дна, при этом регуляторный фон тяжёлый (расследование по WLFI/Trump Media, бан РФ на покупку крипты недружественными на 6 мес, хаки бирж на сотни млн). Альты NEAR/HYPE/LIT/DRV прибавили +9-25% за неделю, но почти все ниже дневных EMA50/200 — это отскок, а не тренд. Ликвидность низкая (vol_x<1 почти везде), что усиливает движения в обе стороны.",
+   "market_regime": "risk_off",
+   "btc_outlook": "Диапазон $58-63k, цена глубоко под дневной EMA50 ($69.5k) и EMA200 ($73.4k) — макро-тренд вниз, h4 отскок. Бычий сигнал — закрытие дня выше $62.5k, далее цель $65k. Медвежий — потеря h4 lo20 $57.9k, тогда отмена всех лонгов альтов и путь к $55k/$50k.",
+   "plan": [
+    {
+     "symbol": "NEAR",
+     "basket": "spot_long",
+     "action": "long",
+     "trade_type": "swing",
+     "market": "spot",
+     "entry": [
+      3.05,
+      3.15
+     ],
+     "stop": 2.82,
+     "targets": [
+      3.64,
+      4.0,
+      4.4
+     ],
+     "leverage": 1,
+     "horizon": "3-7 дней",
+     "confidence": 62,
+     "votes": [
+      "Claude",
+      "Gemini",
+      "Nemotron"
+     ],
+     "entry_mode": "limit",
+     "when": "Сейчас выставить лимитки 3.05-3.15 и ждать откат (цена 3.305 на перекупленном h4 RSI 68.7); держать заявку до 4 дек 12:00",
+     "valid_until": "2026-12-04 12:00",
+     "trigger": null,
+     "why": "Лучший относительный перформер выборки (+10.2% за 7д), единственный лонг с консенсусом 3 из 4 аналитиков. Цена выше дневной EMA200 ($3.00) — редкая сила в risk-off.",
+     "fundamentals": "L1 с нарративом AI + chain abstraction, растут DAU/TVL, активная экосистема.",
+     "how_to_enter": "Не покупать по рынку — h4 перекуплен. Лимитки в зоне EMA20 h4 (3.05-3.15), входить частями. Фикс 1/3 на 3.64 (d1 hi20), 1/3 на 4.0, остаток на 4.4, стоп в безубыток после T1.",
+     "risks": "ATR дневки 9% — высокая волатильность; если BTC теряет $58k, отскок альтов обнулится.",
+     "invalidation": "Закрытие дня ниже 2.85 (h4 lo20) или пробой BTC ниже $57.9k."
+    },
+    {
+     "symbol": "HYPE",
+     "basket": "early_alts",
+     "action": "long",
+     "trade_type": "swing",
+     "market": "futures",
+     "entry": [
+      64.5,
+      66.5
+     ],
+     "stop": 60.4,
+     "targets": [
+      75.0,
+      82.0,
+      90.0
+     ],
+     "leverage": 2,
+     "horizon": "3-7 дней",
+     "confidence": 60,
+     "votes": [
+      "Claude",
+      "Gemini",
+      "Nemotron"
+     ],
+     "entry_mode": "limit",
+     "when": "Выставить лимитки 64.5-66.5 (откат к EMA20 h4 65.9), держать до 4 дек 12:00; цена сейчас 69.8 — не гнаться",
+     "valid_until": "2026-12-04 12:00",
+     "trigger": null,
+     "why": "Самый сильный моментум и объём (vol_x 1.28 h4), h4 явный аптренд, консенсус 3 аналитиков. Реальные сборы протокола и buyback.",
+     "fundamentals": "#1 perp-DEX по объёму, OI $1.35B, fair launch, выкуп токена с комиссий — один из немногих альтов с живой выручкой.",
+     "how_to_enter": "Лимит у h4 EMA20 (65.9) и EMA50 (64.6), частями. Фикс 1/3 на 75 (d1 hi20), затем 82 и 90. Плечо 2x максимум (в страхе не больше). Стоп в безубыток после 75.",
+     "risks": "Откат к EMA200 отсутствует (ema200 null — молодой актив), плечо усиливает риск вышибания на шуме у h4 lo20 60.93.",
+     "invalidation": "Закрытие h4 ниже 60.4 или общий слом рынка по BTC."
+    },
+    {
+     "symbol": "QNT",
+     "basket": "spot_long",
+     "action": "long",
+     "trade_type": "swing",
+     "market": "spot",
+     "entry": [
+      139,
+      144
+     ],
+     "stop": 131,
+     "targets": [
+      161,
+      173,
+      185
+     ],
+     "leverage": 1,
+     "horizon": "3-7 дней",
+     "confidence": 55,
+     "votes": [
+      "Claude",
+      "Nemotron",
+      "GPT-OSS"
+     ],
+     "entry_mode": "limit",
+     "when": "Лимитки 139-144 на откат после +7.6% за сутки, держать до 4 дек 12:00",
+     "valid_until": "2026-12-04 12:00",
+     "trigger": null,
+     "why": "Консенсус 3 аналитиков, цена выше дневной EMA200 ($126), днёвка оторвалась от лоу. R:R к первой цели ~2.0 от середины зоны.",
+     "fundamentals": "Enterprise interoperability (Overledger), реальная выручка и корпоративные интеграции — фундаментал выше среднего альта.",
+     "how_to_enter": "Лимит в зоне h4 lo20/EMA50 (133-144). Стоп под h4 lo20 (131). Фикс 1/3 на 161, 1/3 на 173 (d1 hi20), остаток 185.",
+     "risks": "Низкий объём (vol_x 0.35 днёвка) — возможны проскальзывания; широкий ATR 9%.",
+     "invalidation": "Закрытие дня ниже 131 или потеря дневной EMA200 $126."
+    },
+    {
+     "symbol": "SOL",
+     "basket": "spot_long",
+     "action": "long",
+     "trade_type": "swing",
+     "market": "spot",
+     "entry": [
+      69.0,
+      71.0
+     ],
+     "stop": 64.5,
+     "targets": [
+      81.0,
+      88.0,
+      95.0
+     ],
+     "leverage": 1,
+     "horizon": "3-7 дней",
+     "confidence": 55,
+     "votes": [
+      "Gemini",
+      "Nemotron"
+     ],
+     "entry_mode": "limit",
+     "when": "Лимитки 69-71 (у h4 lo20 69.1), держать до 4 дек 12:00; сейчас 73.4 — ждать откат",
+     "valid_until": "2026-12-04 12:00",
+     "trigger": null,
+     "why": "Лидер по TVL среди не-EVM L1, дневной RSI 41 — перепродан, h4 держит флэт выше $69. 2 голоса за лонг.",
+     "fundamentals": "L1 с крупнейшим non-EVM TVL ($4.7B), активная экосистема, устойчивость в даунтренде.",
+     "how_to_enter": "Лимит ближе к нижней границе (69-70) для R:R ~2.0 к первой цели. Стоп под дневным lo20 (64.9). Фикс 1/3 на 81, далее 88 и 95.",
+     "risks": "Дневной тренд вниз (ниже EMA50/200), GPT-OSS предлагал шорт — сделка спорная; -23% за месяц.",
+     "invalidation": "Закрытие дня ниже 64.5 (d1 lo20) или слом BTC ниже $58k."
+    },
+    {
+     "symbol": "JUP",
+     "basket": "spot_long",
+     "action": "long",
+     "trade_type": "swing",
+     "market": "spot",
+     "entry": [
+      0.24,
+      0.248
+     ],
+     "stop": 0.231,
+     "targets": [
+      0.273,
+      0.3,
+      0.33
+     ],
+     "leverage": 1,
+     "horizon": "3-7 дней",
+     "confidence": 50,
+     "votes": [
+      "Claude",
+      "Nemotron"
+     ],
+     "entry_mode": "limit",
+     "when": "Сейчас выставить лимитки 0.240-0.248 (цена 0.248 у верха зоны), держать до 4 дек 12:00",
+     "valid_until": "2026-12-04 12:00",
+     "trigger": null,
+     "why": "Относительная сила к BTC (-5.6% за 30д vs -22%), h4 аптренд, цена зажата между дневными EMA50/200 — накопление. 2 голоса.",
+     "fundamentals": "Крупнейший DEX-агрегатор Solana, реальные объёмы и комиссии.",
+     "how_to_enter": "Лимит у h4 EMA50 (0.2407). Стоп под h4 lo20 (0.2313). Фикс 1/3 на 0.273 (d1 hi20), далее 0.30 и 0.33.",
+     "risks": "ATR дневки 8.2%, объём низкий; Gemini убрал идею в пользу ликвидных активов.",
+     "invalidation": "Закрытие h4 ниже 0.231 или потеря общей структуры рынка."
+    },
+    {
+     "symbol": "SUI",
+     "basket": "early_alts",
+     "action": "long",
+     "trade_type": "swing",
+     "market": "spot",
+     "entry": [
+      0.65,
+      0.67
+     ],
+     "stop": 0.628,
+     "targets": [
+      0.723,
+      0.78,
+      0.83
+     ],
+     "leverage": 1,
+     "horizon": "3-7 дней",
+     "confidence": 47,
+     "votes": [
+      "Claude",
+      "Nemotron"
+     ],
+     "entry_mode": "limit",
+     "when": "Лимитки 0.650-0.670 (у h4 EMA20 0.665), держать до 4 дек 12:00",
+     "valid_until": "2026-12-04 12:00",
+     "trigger": null,
+     "why": "Отскок от локальных минимумов, h4 база, RSI восходит. 2 голоса за одинаковый уровень входа.",
+     "fundamentals": "Move-based L1, растущая экосистема и TVL.",
+     "how_to_enter": "Лимит у h4 EMA20 (0.665)/lo20 (0.636). Стоп 0.628 (под h4 lo20, тугой для R:R ~2.0 — Nemotron предлагал широкий 0.58, но тогда R:R падает). Фикс 1/3 на 0.723, далее 0.78 и 0.83.",
+     "risks": "Дневной тренд вниз, малая ликвидность; тугой стоп может выбить шумом.",
+     "invalidation": "Закрытие h4 ниже 0.628 или пробой дневного lo20 0.588."
+    }
+   ],
+   "avoid": [
+    {
+     "symbol": "WLFI",
+     "reason": "Падающий нож: -67.5% за 7д, RSI(d1) 10.5, цена в разы ниже EMA50/200, активное регуляторное давление (расследование Democrats). Нет признаков разворота — шорт GPT-OSS тоже слишком рискован на таком перепроде."
+    },
+    {
+     "symbol": "TRX",
+     "reason": "Даунтренд на d1/h4, RSI 27, но шорты перегружены (funding -0.034%) — риск сквиза в обе стороны. Централизация и бан РФ давят, но входить опасно."
+    },
+    {
+     "symbol": "SUN",
+     "reason": "Низкая ликвидность ($21М), RSI перепродан без катализатора, объём на капитуляции — скорее продолжение падения."
+    },
+    {
+     "symbol": "CRV",
+     "reason": "Поддержан только 1 аналитиком как лонг, GPT-OSS шортит — разнобой. Структурный упадок TVL/fees, mcap $277M, низкая ликвидность."
+    },
+    {
+     "symbol": "LIT",
+     "reason": "Экстремальный ATR 25%, объём 0.05x среднего — неликвидно, h4 даунтренд (MACD-), слишком хаотично для входа."
+    },
+    {
+     "symbol": "PENGU",
+     "reason": "Поддержан только Claude с низкой уверенностью (35), объём минимален (vol_x 0.21), спред большой — лотерея, а не сделка."
+    }
+   ],
+   "watchlist": [
+    {
+     "symbol": "BTC",
+     "action": "long",
+     "trigger": "Закрепление выше дневной EMA50",
+     "direction": "above",
+     "level": 62500,
+     "valid_until": "2026-12-04 12:00",
+     "then": "Вход в лонг-продолжение к $65k, стоп под $59k; сигнал зелёного света для агрессивных лонгов альтов."
+    },
+    {
+     "symbol": "BTC",
+     "action": "short",
+     "trigger": "Потеря h4 lo20 — возврат risk-off",
+     "direction": "below",
+     "level": 57900,
+     "valid_until": "2026-12-04 12:00",
+     "then": "Отмена ВСЕХ лонгов плана выше, цель $55k/$50k; закрыть открытые позиции альтов."
+    },
+    {
+     "symbol": "VIRTUAL",
+     "action": "long",
+     "trigger": "Возврат выше дневной EMA50 с объёмом",
+     "direction": "above",
+     "level": 0.45,
+     "valid_until": "2026-12-04 12:00",
+     "then": "Вход в свинг-лонг на AI-агент нарративе, стоп под 0.40, цели 0.50/0.53. (GPT-OSS предлагал шорт — только по триггеру наверх)."
+    },
+    {
+     "symbol": "STX",
+     "action": "long",
+     "trigger": "Возврат выше дневной EMA50",
+     "direction": "above",
+     "level": 0.292,
+     "valid_until": "2026-12-04 12:00",
+     "then": "Вход в спот-лонг как подтверждение силы, стоп под 0.249 (h4 lo20), цели 0.312/0.33."
+    },
+    {
+     "symbol": "ETH",
+     "action": "long",
+     "trigger": "Возврат выше дневной EMA50 ($1800+) — сигнал смены тренда для альтов",
+     "direction": "above",
+     "level": 1800,
+     "valid_until": "2026-12-04 12:00",
+     "then": "Подтверждение разворота — можно наращивать альт-лонги; сам ETH лонг со стопом под $1600."
+    }
+   ],
+   "previous_review": [],
+   "disagreements": [
+    "GPT-OSS шортит BTC и альты (risk_off, BTC bias short), остальные трое — нейтральны/лонг; его шорты BTC/SOL отклонены как contrarian к Extreme Fear и противоречащие положительному MACD.",
+    "SOL: Gemini и Nemotron в лонг (TVL, перепроданность), GPT-OSS в шорт у верха рейнджа, Claude вообще исключил — самая спорная идея плана.",
+    "Gemini оценивает режим как neutral, остальные трое — risk_off.",
+    "Ширина стопов: Claude ставит тугие стопы под h4-уровни, Nemotron/Gemini — широкие под дневные lo20/EMA200 с учётом ATR 8-9%; компромисс — стопы под h4 lo20 ради R:R ≥2.",
+    "HYPE: Claude/Gemini за плечо 2x, Nemotron настаивает на споте/1x в страхе — взяли 2x максимум.",
+    "JUP: Claude и Nemotron держат, Gemini убрал ради ликвидных SOL/HYPE."
+   ],
+   "risk_note": "Режим risk_off при Extreme Fear — размер позиций уменьшить (макс 0.5-1% риска на сделку, суммарно не более 3-4% по всему плану). Плечо только по HYPE (2x), остальное спот/1x. Все лонги — контр-трендовые отскоки, поэтому ВХОД ТОЛЬКО ЛИМИТКАМИ на откатах, не по рынку на перекупленном h4. Главный предохранитель: пробой BTC ниже $57.9k = закрыть/не открывать все лонги. Опасаться низкой ликвидности (vol_x<1) — проскальзывания на входе и стопе, особенно по QNT/SUI/JUP. Фиксировать прибыль частями и переводить стоп в безубыток после первой цели. Это аналитика, не гарантия — дисциплина по стопам важнее правоты в направлении.",
+   "_model": "opus"
+  },
+  "judge_model": "claude_cli:opus",
+  "min_votes": 2
+ },
+ "plan": [],
+ "rejected": [
+  {
+   "symbol": "NEAR",
+   "basket": "spot_long",
+   "action": "long",
+   "trade_type": "swing",
+   "market": "spot",
+   "entry": [
+    3.05,
+    3.15
+   ],
+   "stop": 2.82,
+   "targets": [
+    3.64,
+    4.0,
+    4.4
+   ],
+   "leverage": 1,
+   "horizon": "3-7 дней",
+   "confidence": 62,
+   "votes": [
+    "Claude",
+    "Gemini",
+    "Nemotron"
+   ],
+   "entry_mode": "limit",
+   "when": "Сейчас выставить лимитки 3.05-3.15 и ждать откат (цена 3.305 на перекупленном h4 RSI 68.7); держать заявку до 4 дек 12:00",
+   "valid_until": "2026-12-04 12:00",
+   "trigger": null,
+   "why": "Лучший относительный перформер выборки (+10.2% за 7д), единственный лонг с консенсусом 3 из 4 аналитиков. Цена выше дневной EMA200 ($3.00) — редкая сила в risk-off.",
+   "fundamentals": "L1 с нарративом AI + chain abstraction, растут DAU/TVL, активная экосистема.",
+   "how_to_enter": "Не покупать по рынку — h4 перекуплен. Лимитки в зоне EMA20 h4 (3.05-3.15), входить частями. Фикс 1/3 на 3.64 (d1 hi20), 1/3 на 4.0, остаток на 4.4, стоп в безубыток после T1.",
+   "risks": "ATR дневки 9% — высокая волатильность; если BTC теряет $58k, отскок альтов обнулится.",
+   "invalidation": "Закрытие дня ниже 2.85 (h4 lo20) или пробой BTC ниже $57.9k.",
+   "rr": 1.93,
+   "stop_pct": 9.03,
+   "votes_checked": [
+    "Claude",
+    "Gemini",
+    "Nemotron"
+   ],
+   "position_pct_of_deposit": 11.1,
+   "reject": "R:R 1.9 < 2.0",
+   "hold_h": 240,
+   "hold_text": "10 дн"
+  },
+  {
+   "symbol": "HYPE",
+   "basket": "early_alts",
+   "action": "long",
+   "trade_type": "swing",
+   "market": "futures",
+   "entry": [
+    64.5,
+    66.5
+   ],
+   "stop": 60.4,
+   "targets": [
+    75.0,
+    82.0,
+    90.0
+   ],
+   "leverage": 1,
+   "horizon": "3-7 дней",
+   "confidence": 60,
+   "votes": [
+    "Claude",
+    "Gemini",
+    "Nemotron"
+   ],
+   "entry_mode": "limit",
+   "when": "Выставить лимитки 64.5-66.5 (откат к EMA20 h4 65.9), держать до 4 дек 12:00; цена сейчас 69.8 — не гнаться",
+   "valid_until": "2026-12-04 12:00",
+   "trigger": null,
+   "why": "Самый сильный моментум и объём (vol_x 1.28 h4), h4 явный аптренд, консенсус 3 аналитиков. Реальные сборы протокола и buyback.",
+   "fundamentals": "#1 perp-DEX по объёму, OI $1.35B, fair launch, выкуп токена с комиссий — один из немногих альтов с живой выручкой.",
+   "how_to_enter": "Лимит у h4 EMA20 (65.9) и EMA50 (64.6), частями. Фикс 1/3 на 75 (d1 hi20), затем 82 и 90. Плечо 2x максимум (в страхе не больше). Стоп в безубыток после 75.",
+   "risks": "Откат к EMA200 отсутствует (ema200 null — молодой актив), плечо усиливает риск вышибания на шуме у h4 lo20 60.93.",
+   "invalidation": "Закрытие h4 ниже 60.4 или общий слом рынка по BTC.",
+   "rr": 1.86,
+   "stop_pct": 7.79,
+   "votes_checked": [
+    "Claude",
+    "Gemini",
+    "Nemotron"
+   ],
+   "position_pct_of_deposit": 12.8,
+   "reject": "R:R 1.9 < 2.0",
+   "hold_h": 240,
+   "hold_text": "10 дн"
+  },
+  {
+   "symbol": "QNT",
+   "basket": "spot_long",
+   "action": "long",
+   "trade_type": "swing",
+   "market": "spot",
+   "entry": [
+    139.0,
+    144.0
+   ],
+   "stop": 131.0,
+   "targets": [
+    161.0,
+    173.0,
+    185.0
+   ],
+   "leverage": 1,
+   "horizon": "3-7 дней",
+   "confidence": 55,
+   "votes": [
+    "Claude",
+    "Nemotron",
+    "GPT-OSS"
+   ],
+   "entry_mode": "limit",
+   "when": "Лимитки 139-144 на откат после +7.6% за сутки, держать до 4 дек 12:00",
+   "valid_until": "2026-12-04 12:00",
+   "trigger": null,
+   "why": "Консенсус 3 аналитиков, цена выше дневной EMA200 ($126), днёвка оторвалась от лоу. R:R к первой цели ~2.0 от середины зоны.",
+   "fundamentals": "Enterprise interoperability (Overledger), реальная выручка и корпоративные интеграции — фундаментал выше среднего альта.",
+   "how_to_enter": "Лимит в зоне h4 lo20/EMA50 (133-144). Стоп под h4 lo20 (131). Фикс 1/3 на 161, 1/3 на 173 (d1 hi20), остаток 185.",
+   "risks": "Низкий объём (vol_x 0.35 днёвка) — возможны проскальзывания; широкий ATR 9%.",
+   "invalidation": "Закрытие дня ниже 131 или потеря дневной EMA200 $126.",
+   "rr": 1.86,
+   "stop_pct": 7.42,
+   "votes_checked": [
+    "Claude",
+    "Nemotron"
+   ],
+   "position_pct_of_deposit": 13.5,
+   "reject": "R:R 1.9 < 2.0; уверенность 55 < 60",
+   "hold_h": 240,
+   "hold_text": "10 дн"
+  },
+  {
+   "symbol": "SOL",
+   "basket": "spot_long",
+   "action": "long",
+   "trade_type": "swing",
+   "market": "spot",
+   "entry": [
+    69.0,
+    71.0
+   ],
+   "stop": 64.5,
+   "targets": [
+    81.0,
+    88.0,
+    95.0
+   ],
+   "leverage": 1,
+   "horizon": "3-7 дней",
+   "confidence": 55,
+   "votes": [
+    "Gemini",
+    "Nemotron"
+   ],
+   "entry_mode": "limit",
+   "when": "Лимитки 69-71 (у h4 lo20 69.1), держать до 4 дек 12:00; сейчас 73.4 — ждать откат",
+   "valid_until": "2026-12-04 12:00",
+   "trigger": null,
+   "why": "Лидер по TVL среди не-EVM L1, дневной RSI 41 — перепродан, h4 держит флэт выше $69. 2 голоса за лонг.",
+   "fundamentals": "L1 с крупнейшим non-EVM TVL ($4.7B), активная экосистема, устойчивость в даунтренде.",
+   "how_to_enter": "Лимит ближе к нижней границе (69-70) для R:R ~2.0 к первой цели. Стоп под дневным lo20 (64.9). Фикс 1/3 на 81, далее 88 и 95.",
+   "risks": "Дневной тренд вниз (ниже EMA50/200), GPT-OSS предлагал шорт — сделка спорная; -23% за месяц.",
+   "invalidation": "Закрытие дня ниже 64.5 (d1 lo20) или слом BTC ниже $58k.",
+   "rr": 2.0,
+   "stop_pct": 7.86,
+   "votes_checked": [
+    "Gemini",
+    "Nemotron"
+   ],
+   "position_pct_of_deposit": 12.7,
+   "reject": "уверенность 55 < 60",
+   "hold_h": 240,
+   "hold_text": "10 дн"
+  },
+  {
+   "symbol": "JUP",
+   "basket": "spot_long",
+   "action": "long",
+   "trade_type": "swing",
+   "market": "spot",
+   "entry": [
+    0.24,
+    0.248
+   ],
+   "stop": 0.231,
+   "targets": [
+    0.273,
+    0.3,
+    0.33
+   ],
+   "leverage": 1,
+   "horizon": "3-7 дней",
+   "confidence": 50,
+   "votes": [
+    "Claude",
+    "Nemotron"
+   ],
+   "entry_mode": "limit",
+   "when": "Сейчас выставить лимитки 0.240-0.248 (цена 0.248 у верха зоны), держать до 4 дек 12:00",
+   "valid_until": "2026-12-04 12:00",
+   "trigger": null,
+   "why": "Относительная сила к BTC (-5.6% за 30д vs -22%), h4 аптренд, цена зажата между дневными EMA50/200 — накопление. 2 голоса.",
+   "fundamentals": "Крупнейший DEX-агрегатор Solana, реальные объёмы и комиссии.",
+   "how_to_enter": "Лимит у h4 EMA50 (0.2407). Стоп под h4 lo20 (0.2313). Фикс 1/3 на 0.273 (d1 hi20), далее 0.30 и 0.33.",
+   "risks": "ATR дневки 8.2%, объём низкий; Gemini убрал идею в пользу ликвидных активов.",
+   "invalidation": "Закрытие h4 ниже 0.231 или потеря общей структуры рынка.",
+   "rr": 2.23,
+   "stop_pct": 5.33,
+   "votes_checked": [
+    "Claude",
+    "Nemotron"
+   ],
+   "position_pct_of_deposit": 18.8,
+   "reject": "уверенность 50 < 60",
+   "hold_h": 240,
+   "hold_text": "10 дн"
+  },
+  {
+   "symbol": "SUI",
+   "basket": "early_alts",
+   "action": "long",
+   "trade_type": "swing",
+   "market": "spot",
+   "entry": [
+    0.65,
+    0.67
+   ],
+   "stop": 0.628,
+   "targets": [
+    0.723,
+    0.78,
+    0.83
+   ],
+   "leverage": 1,
+   "horizon": "3-7 дней",
+   "confidence": 47,
+   "votes": [
+    "Claude",
+    "Nemotron"
+   ],
+   "entry_mode": "limit",
+   "when": "Лимитки 0.650-0.670 (у h4 EMA20 0.665), держать до 4 дек 12:00",
+   "valid_until": "2026-12-04 12:00",
+   "trigger": null,
+   "why": "Отскок от локальных минимумов, h4 база, RSI восходит. 2 голоса за одинаковый уровень входа.",
+   "fundamentals": "Move-based L1, растущая экосистема и TVL.",
+   "how_to_enter": "Лимит у h4 EMA20 (0.665)/lo20 (0.636). Стоп 0.628 (под h4 lo20, тугой для R:R ~2.0 — Nemotron предлагал широкий 0.58, но тогда R:R падает). Фикс 1/3 на 0.723, далее 0.78 и 0.83.",
+   "risks": "Дневной тренд вниз, малая ликвидность; тугой стоп может выбить шумом.",
+   "invalidation": "Закрытие h4 ниже 0.628 или пробой дневного lo20 0.588.",
+   "rr": 1.97,
+   "stop_pct": 4.85,
+   "votes_checked": [
+    "Claude",
+    "Nemotron"
+   ],
+   "position_pct_of_deposit": 20.6,
+   "reject": "уверенность 47 < 60",
+   "hold_h": 240,
+   "hold_text": "10 дн"
+  }
+ ],
+ "changes": [],
+ "stats": {},
+ "risk_pct": 1.0,
+ "reason": null,
+ "prev_id": null
+}
