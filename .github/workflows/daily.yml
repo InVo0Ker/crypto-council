@@ -24,7 +24,7 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }     # свежие данные после предыдущего запуска, а не снимок на момент постановки в очередь
@@ -77,4 +77,11 @@ jobs:
         with: { path: site }
       - id: deploy
         if: always()
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Пауза перед повтором публикации
+        if: always() && steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - id: deploy2               # у GitHub Pages бывают сбои «artifact not found» — пробуем ещё раз
+        if: always() && steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
