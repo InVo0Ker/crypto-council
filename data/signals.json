@@ -3,7 +3,7 @@
   "id": "2026-12-01 13:17-JUP-long",
   "report_id": "2026-12-01 13:17",
   "created_ms": 1796124615512,
-  "checked_ms": 1796140800000,
+  "checked_ms": 1796144400000,
   "symbol": "JUP",
   "pair": "JUPUSDT",
   "basket": "futures",
@@ -40,7 +40,7 @@
     "вход"
    ]
   ],
-  "last_px": 0.2433,
+  "last_px": 0.2475,
   "entry_px": 0.243,
   "entry_ms": 1796130000000,
   "exit_by_ms": 1796994000000
@@ -49,7 +49,7 @@
   "id": "2026-12-01 13:17-NEAR-long",
   "report_id": "2026-12-01 13:17",
   "created_ms": 1796124615512,
-  "checked_ms": 1796140800000,
+  "checked_ms": 1796144400000,
   "symbol": "NEAR",
   "pair": "NEARUSDT",
   "basket": "spot_long",
@@ -80,13 +80,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 3.189
+  "last_px": 3.231
  },
  {
   "id": "2026-12-01 13:17-HYPE-long",
   "report_id": "2026-12-01 13:17",
   "created_ms": 1796124615512,
-  "checked_ms": 1796140800000,
+  "checked_ms": 1796144400000,
   "symbol": "HYPE",
   "pair": "HYPEUSDT",
   "basket": "swing",
@@ -116,6 +116,6 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 68.89
+  "last_px": 69.36
  }
 ]
