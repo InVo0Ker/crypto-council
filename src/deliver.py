@@ -71,7 +71,7 @@ def render(rep: dict) -> list[str]:
     c = rep["council"]
     j, ctx = c["judge"], rep["context"]
     fg, g = ctx.get("fear_greed", {}), ctx.get("global", {})
-    plan, rej = rep["plan"], rep["rejected"]
+    plan, rej = [p for p in rep["plan"] if not p.get("held")], rep["rejected"]  # в «Входим» — только новые сделки
     # «почти прошли»: поддержка совета есть, не хватило только уверенности/R:R
     near = [r for r in rej if len(r.get("votes_checked") or []) >= c["min_votes"] and r.get("entry")
             and "неправильной" not in r["reject"] and "неполные" not in r["reject"]]
@@ -82,7 +82,22 @@ def render(rep: dict) -> list[str]:
           f"BTC ${fmt_px(ctx['btc'].get('price'))} ({ctx['btc'].get('ch24'):+}%) · BTC.D {g.get('btc_dominance', 0):.1f}%",
           *([f"⚡ <b>Внеплановый анализ:</b> {e(rep['reason'])}"] if rep.get("reason") else []),
           "", SEP("🧭 ИТОГ"), f"<b>{e(_cut(j.get('headline'), 300))}</b>", ""]
-    pr = j.get("previous_review") or []
+    jr = rep.get("journal") or []
+    if jr:
+        WAS = {"pending": "заявка", "active": "позиция"}
+        m1 += [SEP("📒 НАШИ СДЕЛКИ — что с ними делать")]
+        for i, d in enumerate(jr, 1):
+            head = f"{i}. <b>{e(d['symbol'])}</b> {_arrow(d['action'])} · {e(trade_label(d))} · {WAS.get(d['was'], d['was'])}"
+            if d["decision"] == "отменена":
+                m1.append(f"{head}\n   ✖️ <b>Отменяем — сними ордер.</b> {e(_cut(d['reason'], 220))}")
+            elif d["decision"] == "закрыть":
+                m1.append(f"{head}\n   🔒 <b>Закрой по рынку</b> ~{fmt_px(d.get('exit_px'))} ({d.get('r', 0):+}R). {e(_cut(d['reason'], 220))}")
+            elif d["decision"] == "изменена":
+                m1.append(f"{head}\n   ✏️ <b>Меняем:</b> {e('; '.join(d['changes']))}. Переставь ордер/стоп. {e(_cut(d['reason'], 160))}")
+            else:
+                m1.append(f"{head}\n   ✔️ <b>Держим как есть.</b> {e(_cut(d['reason'], 200))}")
+        m1.append("")
+    pr = [x for x in (j.get("previous_review") or []) if x.get("was") != "trade"]
     if pr:
         ICON = {"в силе": "✔️", "изменена": "✏️", "отменена": "✖️", "сработала": "🎯"}
         m1 += [SEP(f"🔄 ЧТО ИЗМЕНИЛОСЬ С {rep.get('prev_id') or 'ПРОШЛОГО ОТЧЁТА'}")]

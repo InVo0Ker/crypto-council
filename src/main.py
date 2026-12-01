@@ -51,6 +51,15 @@ def prev_summary(sig: list[dict]) -> dict | None:
                              for s in sig if s["status"] in ("pending", "active")]}
 
 
+def journal_summary(sig: list[dict]) -> dict:
+    """Наши сделки — что совет обязан помнить: открытые, заявки и последние итоги."""
+    keep = ("symbol", "action", "trade_type", "status", "entry", "entry_px", "stop", "targets", "last_px", "r", "when")
+    act = [{**{k: s.get(k) for k in keep}, "since": s.get("report_id")} for s in sig if s["status"] in ("pending", "active")]
+    done = [{k: s.get(k) for k in keep} for s in sorted(sig, key=lambda x: x.get("closed_ms") or 0)[-10:]
+            if s["status"] not in ("pending", "active")]
+    return {"open_and_pending": act, "last_closed": done}
+
+
 def log(msg: str):
     print(f"[{datetime.now(TZ):%H:%M:%S}] {msg}", flush=True)
 
@@ -76,6 +85,7 @@ def main():
     prev = prev_summary(sig)
     if prev:  # монеты из прошлого плана всегда попадают в данные
         extra = {x["symbol"] for k in ("plan", "near", "watchlist", "open_signals") for x in prev[k] if x.get("symbol")}
+        extra |= {s["symbol"] for s in sig if s["status"] in ("pending", "active")}
         cfg["universe"]["always_include"] = sorted(set(cfg["universe"]["always_include"]) | extra)
     data = collect.collect_all(cfg)
     log(f"  монет: {len(data['markets'])}, свечи: {len(data['klines'])}, перпы: {len(data['perps'])}, новости: {len(data['news'])}")
@@ -93,20 +103,24 @@ def main():
         log(f"Готово за {time.time() - t0:.0f}с (без ИИ)")
         return
 
-    package = council.build_package(ctx, scr, data["news"], st, prev)
+    package = council.build_package(ctx, scr, data["news"], st, prev, journal_summary(sig))
     log(f"Пакет данных для ИИ: {len(package)} символов")
     c = council.run_council(cfg, package, log)
-    plan, rejected = risk.apply(c["judge"].get("plan"), c, scr["coins"], cfg)
+    held = {(s["symbol"], s["action"]) for s in sig if s["status"] in ("pending", "active")}
+    plan, rejected = risk.apply(c["judge"].get("plan"), c, scr["coins"], cfg, held)
     risk.timing(plan + rejected, cfg)
+    prices = {k: v.get("price") for k, v in scr["coins"].items()}
+    journal = track.reconcile(sig, plan, c["judge"].get("previous_review") or [], prices)
+    new_plan = [p for p in plan if (p["symbol"], p["action"]) not in held]
     log(f"План: {len(plan)} сделок, отсеяно: {len(rejected)}")
 
     rep = {"id": rid, "context": ctx, "baskets": scr["baskets"], "table": scr["table"], "news": data["news"], "council": c, "plan": plan,
            "rejected": rejected, "changes": changes, "stats": st, "risk_pct": cfg["risk"]["deposit_risk_pct"],
-           "reason": os.getenv("RERUN_REASON") or None, "prev_id": prev and prev["id"]}
+           "reason": os.getenv("RERUN_REASON") or None, "prev_id": prev and prev["id"], "journal": journal}
     msgs = deliver.render(rep)
 
     if not args.dry_run:
-        track.add(sig, plan, data["pairs"], cfg["tracking"]["horizon_days"], rid)
+        track.add(sig, new_plan, data["pairs"], cfg["tracking"]["horizon_days"], rid)
     track.save(sig)
     out = ROOT / "data" / "reports" / f"{rid.replace(' ', '_').replace(':', '')}.json"
     out.parent.mkdir(parents=True, exist_ok=True)

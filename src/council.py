@@ -17,7 +17,7 @@ def _prompt(name: str, **kw) -> str:
     return text
 
 
-def build_package(ctx: dict, scr: dict, news: list[dict], track_stats: dict | None, prev: dict | None = None) -> str:
+def build_package(ctx: dict, scr: dict, news: list[dict], track_stats: dict | None, prev: dict | None = None, journal: dict | None = None) -> str:
     j = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
     parts = [
         "## РЫНОК\n" + j(ctx),
@@ -27,6 +27,9 @@ def build_package(ctx: dict, scr: dict, news: list[dict], track_stats: dict | No
         + "\n".join(j(c) for c in scr["coins"].values()),
         "## НОВОСТИ ЗА 24Ч\n" + "\n".join(f"- [{n['time']} {n['src']}] {n['title']}" for n in news),
     ]
+    if journal and (journal["open_and_pending"] or journal["last_closed"]):
+        parts.append("## НАШИ СДЕЛКИ (журнал — это реальные позиции и заявки трейдера; по каждой из open_and_pending реши в previous_review: "
+                     "в силе / изменена / отменена / закрыть)\n" + j(journal))
     if prev:
         parts.append("## ПРОШЛЫЙ ОТЧЁТ (что совет советовал в прошлый раз — разбери в previous_review)\n" + j(prev))
     if track_stats:

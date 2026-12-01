@@ -36,7 +36,7 @@ def add(sig: list[dict], plan: list[dict], pairs: dict, horizons: dict, report_i
     now = int(time.time() * 1000)
     for p in plan:
         sig.append({
-            "id": f"{report_id}-{p['symbol']}-{p['action']}", "created_ms": now, "checked_ms": now,
+            "id": f"{report_id}-{p['symbol']}-{p['action']}", "report_id": report_id, "created_ms": now, "checked_ms": now,
             "symbol": p["symbol"], "pair": pairs.get(p["symbol"]), "basket": p["basket"], "action": p["action"],
             "entry": p["entry"], "stop": p["stop"], "targets": p["targets"], "rr": p["rr"],
             "confidence": p.get("confidence"), "votes": p["votes_checked"],
@@ -44,6 +44,72 @@ def add(sig: list[dict], plan: list[dict], pairs: dict, horizons: dict, report_i
             "valid_until_ms": kyiv_ms(p.get("valid_until")), "when": p.get("when"), "entry_mode": p.get("entry_mode"),
             "trade_type": p.get("trade_type"), "hold_h": p.get("hold_h"), "hold_text": p.get("hold_text"),
             "status": "pending" if pairs.get(p["symbol"]) else "untracked", "events": []})
+
+
+LEVEL_TOL = 0.015  # уровни меняем, только если сдвиг больше 1.5% — мелкий шум ИИ не дёргает ордера
+
+
+def _moved(old, new) -> bool:
+    try:
+        return abs(float(new) - float(old)) / abs(float(old)) > LEVEL_TOL
+    except (TypeError, ValueError, ZeroDivisionError):
+        return False
+
+
+def reconcile(sig: list[dict], plan: list[dict], review: list[dict], prices: dict) -> list[dict]:
+    """Сверка наших сделок с новым решением совета. Без объективной причины сделка остаётся в силе.
+    Возвращает список решений для отчёта: {symbol, action, was, decision, reason, changes}."""
+    now = int(time.time() * 1000)
+    rv = {}
+    for x in review:
+        sym = str(x.get("symbol", "")).upper()
+        rv.setdefault(sym, []).append(x)
+    out = []
+    for s in sig:
+        if s["status"] not in ("pending", "active"):
+            continue
+        sym, act = s["symbol"], s["action"]
+        cand = [x for x in rv.get(sym, []) if x.get("action") in (None, act)]
+        r = next((x for x in cand if x.get("was") == "trade"), cand[0] if cand else None)
+        st, reason = (r or {}).get("status"), str((r or {}).get("reason") or "").strip()
+        newp = next((p for p in plan if p["symbol"] == sym and p["action"] == act), None)
+        d = {"symbol": sym, "action": act, "was": s["status"], "trade_type": s.get("trade_type"),
+             "basket": s.get("basket"), "decision": "в силе", "reason": reason, "changes": []}
+        if st in ("отменена", "закрыть") and len(reason) >= 15:  # без внятной причины не отменяем
+            px = prices.get(sym) or s.get("last_px")
+            if s["status"] == "pending":
+                s.update(status="cancelled", closed_ms=now, cancel_reason=reason)
+                s["events"].append([now, "отменена советом"])
+                d["decision"] = "отменена"
+            elif px:
+                sign = 1 if act == "long" else -1
+                risk_ = abs(s["entry_px"] - s["stop"])
+                s.update(status="closed", closed_ms=now, last_px=px, cancel_reason=reason,
+                         r=round(sign * (px - s["entry_px"]) / risk_, 2))
+                s["events"].append([now, "закрыта советом"])
+                d.update(decision="закрыть", exit_px=px, r=s["r"])
+        elif newp:
+            ch = []
+            sign = 1 if act == "long" else -1
+            # стоп: у заявки — при заметном сдвиге; у открытой позиции — только ближе (уменьшаем риск), не шире
+            if _moved(s["stop"], newp["stop"]) and (s["status"] == "pending" or sign * (newp["stop"] - s["stop"]) > 0):
+                ch.append(f"стоп {s['stop']} → {newp['stop']}"); s["stop"] = newp["stop"]
+            if _moved(s["targets"][0], newp["targets"][0]):
+                ch.append(f"цели {'/'.join(map(str, s['targets']))} → {'/'.join(map(str, newp['targets']))}"); s["targets"] = newp["targets"]
+            if s["status"] == "pending":
+                if _moved(min(s["entry"]), min(newp["entry"])) or _moved(max(s["entry"]), max(newp["entry"])):
+                    ch.append(f"вход {s['entry'][0]}–{s['entry'][1]} → {newp['entry'][0]}–{newp['entry'][1]}"); s["entry"] = newp["entry"]
+                vu = kyiv_ms(newp.get("valid_until"))
+                if vu and vu != s.get("valid_until_ms"):
+                    s["valid_until_ms"] = vu
+                s["when"] = newp.get("when") or s.get("when")
+            if ch:
+                s["events"].append([now, "изменена: " + "; ".join(ch)])
+                d.update(decision="изменена", changes=ch)
+        elif st in ("отменена", "закрыть"):
+            d["reason"] = "совет предложил отменить, но без внятной причины — держим по плану"
+        out.append(d)
+    return out
 
 
 def update(sig: list[dict]) -> list[dict]:

@@ -46,8 +46,20 @@ def count_votes(final_ideas: dict, symbol: str, action: str) -> list[str]:
             if any(str(i.get("symbol", "")).upper() == symbol and i.get("action") == action for i in ideas)]
 
 
-def apply(plan: list[dict], council: dict, coins: dict, cfg: dict) -> tuple[list[dict], list[dict]]:
-    r = cfg["risk"]
+def smooth_conf(judge_conf, council: dict, voters: list[str], symbol: str, action: str) -> int:
+    """Итоговая уверенность = середина между судьёй и медианой голосовавших ИИ (гасит случайный разброс)."""
+    xs = sorted(c for n in voters for i in council["final_ideas"].get(n) or []
+                if str(i.get("symbol", "")).upper() == symbol and i.get("action") == action
+                and (c := _num(i.get("confidence"))) is not None)
+    if not xs:
+        return round(judge_conf)
+    med = xs[len(xs) // 2] if len(xs) % 2 else (xs[len(xs) // 2 - 1] + xs[len(xs) // 2]) / 2
+    return round((judge_conf + med) / 2)
+
+
+def apply(plan: list[dict], council: dict, coins: dict, cfg: dict, held: set | None = None) -> tuple[list[dict], list[dict]]:
+    """held — (symbol, action) уже одобренных сделок из журнала: для них мягкие пороги удержания."""
+    r, held = cfg["risk"], held or set()
     ok, rejected = [], []
     for p in plan or []:
         sym = str(p.get("symbol", "")).upper()
@@ -66,15 +78,20 @@ def apply(plan: list[dict], council: dict, coins: dict, cfg: dict) -> tuple[list
             rejected.append({**p, "reject": "стоп/цели с неправильной стороны"}); continue
         stop_pct = abs(mid - stop) / mid * 100
         rr = abs(tps[0] - mid) / abs(mid - stop)
-        if rr < r["min_rr"] - 0.05:
-            why.append(f"R:R {rr:.1f} < {r['min_rr']}")
+        is_held = (sym, act) in held
+        min_rr = r.get("hold_min_rr", r["min_rr"]) if is_held else r["min_rr"]
+        min_conf = r.get("hold_min_confidence", r["min_confidence"]) if is_held else r["min_confidence"]
+        if rr < min_rr - 0.05:
+            why.append(f"R:R {rr:.1f} < {min_rr}")
         if stop_pct > r["max_stop_pct"].get(basket, 15) + 0.1:
             why.append(f"стоп {stop_pct:.1f}% слишком широкий для {basket}")
-        conf = _num(p.get("confidence")) or 0
-        if conf < r["min_confidence"]:
-            why.append(f"уверенность {conf:.0f} < {r['min_confidence']}")
         votes = count_votes(council["final_ideas"], sym, act)
-        if len(votes) < council["min_votes"]:
+        judge_conf = _num(p.get("confidence")) or 0
+        conf = smooth_conf(judge_conf, council, votes, sym, act)
+        p = {**p, "confidence": conf, "confidence_judge": judge_conf, "held": is_held}
+        if conf < min_conf:
+            why.append(f"уверенность {conf:.0f} < {min_conf}")
+        if len(votes) < council["min_votes"] and not is_held:
             why.append(f"голосов {len(votes)} < {council['min_votes']}")
         if act == "short" and basket in ("spot_long", "early_alts"):
             why.append("шорт в спотовой корзине")

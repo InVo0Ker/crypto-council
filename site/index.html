@@ -303,12 +303,13 @@ function renderToday(){
       <div class="kpi"><div class="k">Средний результат</div><div class="v">${closed.length?Rtxt(closed.reduce((a,s)=>a+s.r,0)/closed.length):"—"}</div></div>
       <div class="kpi"><div class="k">Рынок</div><div class="v ${reg[1]}">${reg[0]}</div></div>
     </div></section>`;
-  if(r)h+=`<div class="box" style="margin-top:14px"><b>Последний анализ ${esc(r.id)}:</b> ${r.plan.length?`входим в ${r.plan.map(p=>esc(p.symbol)).join(", ")}`:"новых сделок нет"} — ${esc(j.headline)}</div>`;
+  if(r)h+=`<div class="box" style="margin-top:14px"><b>Последний анализ ${esc(r.id)}:</b> ${r.plan.filter(p=>!p.held).length?`новые входы: ${r.plan.filter(p=>!p.held).map(p=>esc(p.symbol)).join(", ")}`:"новых сделок нет"}${(r.journal||[]).filter(d=>d.decision!=="в силе").map(d=>` · ${esc(d.symbol)}: ${esc(d.decision)}`).join("")} — ${esc(j.headline)}</div>`;
   const row=s=>{const l=s.action!=="short",cr=curR(s);let mid,right,tag;
     if(s.status==="pending"){tag=["ЖДЁМ ВХОД","a-lim"];mid=`Лимитка ${fmt(lo(s.entry))}–${fmt(hi(s.entry))} · стоп ${fmt(s.stop)} · цель ${fmt(s.targets[0])} · <b>заявка до ${dt(s.valid_until_ms||s.expires_ms)}</b>`;right=`<span class="muted sm">риск ${usd(D*RP)}</span>`}
     else if(s.status==="active"){tag=["ОТКРЫТА","a-in"];mid=`Вход ~${fmt(s.entry_px)} (${dt(s.entry_ms||s.created_ms)}) · стоп ${fmt(s.stop)} · цель ${fmt(s.targets[0])} · <b>закрыть до ${dt(s.exit_by_ms||s.expires_ms)}</b>`;right=`<span class="mono ${cr>0?"up":cr<0?"down":""}">сейчас ${Rtxt(cr)}</span>`}
+    else if(s.status==="cancelled"){tag=["ОТМЕНЕНА","a-out"];mid=`Заявку ${fmt(lo(s.entry))}–${fmt(hi(s.entry))} сняли ${dt(s.closed_ms)}: ${esc(s.cancel_reason||"")}`;right=`<span class="muted">—</span>`}
     else if(s.status==="expired"||s.status==="untracked"){tag=["НЕ ВОШЛИ","a-out"];mid=`Цена не дошла до ${fmt(lo(s.entry))}–${fmt(hi(s.entry))} до ${dt(s.valid_until_ms||s.expires_ms)} — заявку сняли`;right=`<span class="muted">—</span>`}
-    else{tag=s.r>0?["ПЛЮС","a-in"]:["МИНУС","a-out"];const why={tp:"цель 1",stopped:"стоп",timeout:"по времени"}[s.status]||s.status;
+    else{tag=s.r>0?["ПЛЮС","a-in"]:["МИНУС","a-out"];const why={tp:"цель 1",stopped:"стоп",timeout:"по времени",closed:"закрыли по решению совета"}[s.status]||s.status;
       mid=`${fmt(s.entry_px)} → ${fmt(exitPx(s))} (${why}) · ${dt(s.entry_ms||s.created_ms)} → ${dt(s.closed_ms)}`;
       right=`<b class="mono ${s.r>0?"up":"down"}">${Rtxt(s.r)} · ${s._usd>=0?"+":""}${usd(s._usd||0)}</b>`}
     return `<button class="row trow" data-id="${esc(s.id)}" aria-expanded="false"><span class="s">${esc(s.symbol)}</span><span class="pill ${l?"p-long":"p-short"}">${l?"LONG":"SHORT"}</span>
