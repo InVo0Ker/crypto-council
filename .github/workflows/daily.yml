@@ -1,8 +1,8 @@
 name: daily
 on:
   schedule:
-    - cron: "0 6,18 * * *"   # полный совет: 08:00 и 20:00 по Киеву (летом 09:00 и 21:00)
-    - cron: "30 * * * *"     # сторож каждый час: цены, триггеры, резкие движения
+    - cron: "3 6,18 * * *"   # полный совет: 08:00 и 20:00 по Киеву (летом 09:00 и 21:00)
+    - cron: "17 * * * *"     # сторож каждый час: цены, триггеры, резкие движения
   workflow_dispatch:
     inputs:
       site_only:
@@ -29,14 +29,14 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Сторож
         id: watch
-        if: ${{ github.event.schedule == '30 * * * *' }}
+        if: ${{ github.event.schedule == '17 * * * *' }}
         run: python -m src.watch
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       - name: Нужен ли совет
         id: need
-        run: echo "council=${{ (github.event_name == 'workflow_dispatch' && !inputs.site_only) || github.event.schedule == '0 6,18 * * *' || steps.watch.outputs.rerun == 'true' }}" >> "$GITHUB_OUTPUT"
+        run: echo "council=${{ (github.event_name == 'workflow_dispatch' && !inputs.site_only) || github.event.schedule == '3 6,18 * * *' || steps.watch.outputs.rerun == 'true' }}" >> "$GITHUB_OUTPUT"
       - if: ${{ steps.need.outputs.council == 'true' }}
         run: npm i -g @anthropic-ai/claude-code
       - name: Совет ИИ
