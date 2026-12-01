@@ -309,7 +309,7 @@ function renderToday(){
       <h1>${usd(bal)}</h1>
       <p><b class="${pnl>0?"up":pnl<0?"down":""}">${pnl>=0?"+":""}${usd(pnl)} (${pnl>=0?"+":""}${(pnl/D*100).toFixed(2)}%)</b> · закрыто ${closed.length} · в плюс ${wins} из ${closed.length}</p></div>
     <div class="kpis">
-      <div class="kpi"><div class="k">Портфель</div><div class="v">${open.length+wait.length} / ${META.max_open||5}</div></div>
+      <div class="kpi"><div class="k">Риск в работе</div><div class="v">${open.length+wait.length}% · ${usd((open.length+wait.length)*D*RP)}</div></div>
       <div class="kpi"><div class="k">В позиции · заявки</div><div class="v">${open.length} · ${wait.length}</div></div>
       <div class="kpi"><div class="k">Средний результат</div><div class="v">${closed.length?Rtxt(closed.reduce((a,s)=>a+s.r,0)/closed.length):"—"}</div></div>
       <div class="kpi"><div class="k">Рынок</div><div class="v ${reg[1]}">${reg[0]}</div></div>

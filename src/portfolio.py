@@ -39,7 +39,8 @@ def select(plan: list[dict], sig: list[dict], coins: dict, n_agents: int, regime
     cancels — заявки из журнала, которые снимаем ради лимита: [{symbol, action, reason}]."""
     pc = cfg.get("portfolio") or {}
     max_open, max_side = pc.get("max_open", 5), pc.get("max_same_side", 4)
-    max_new, min_q = pc.get("max_new", 2), pc.get("min_quality", 60)
+    max_new, min_q = pc.get("max_new", 15), pc.get("min_quality", 68)
+    hold_q = pc.get("hold_min_quality", 60)
 
     for p in plan:
         p["quality"] = quality(p, coins.get(p["symbol"]), n_agents, regime)
@@ -69,6 +70,8 @@ def select(plan: list[dict], sig: list[dict], coins: dict, n_agents: int, regime
         reason = None
         if kind == "new" and x["quality"] < min_q:
             reason = f"качество {x['quality']} < {min_q}"
+        elif kind == "old" and x.get("quality") is not None and x["quality"] < hold_q:
+            reason = f"качество упало до {x['quality']} (держим заявки от {hold_q})"
         elif taken >= slots:
             reason = "@SLOTS@"
         elif side.get(sd, 0) >= max_side:
