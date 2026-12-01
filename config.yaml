@@ -45,9 +45,11 @@ agents:
   - name: GPT-OSS              # открытая модель OpenAI
     provider: groq
     models: [openai/gpt-oss-120b, openai/gpt-oss-20b]
+    lite: true                 # у Groq лимит 8000 токенов/мин — даём сжатый пакет
   - name: Qwen                 # Alibaba Qwen 3.8
     provider: groq
-    models: [qwen/qwen3.8-27b]
+    models: [qwen/qwen3.8-27b, openai/gpt-oss-20b]
+    lite: true
 
 # Судья — первый доступный. Claude сводит всё в итоговый план.
 judge:

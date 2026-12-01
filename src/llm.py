@@ -18,7 +18,7 @@ API = {
     "openrouter": ("https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY"),
 }
 # лимиты входа у бесплатных тарифов (символы, грубо ~4 симв/токен)
-MAX_CHARS = {"github": 28000, "groq": 11000}
+MAX_CHARS = {"github": 28000, "groq": 9000}
 
 
 class LLMError(Exception):
@@ -89,8 +89,11 @@ def _api(provider: str, system: str, user: str, model: str) -> str:
         if r.status_code >= 400:
             raise LLMError(f"{provider}/{model}: {r.status_code} {r.text[:300]}")
         try:
-            return r.json()["choices"][0]["message"]["content"]
-        except (ValueError, KeyError, IndexError):
+            out = r.json()["choices"][0]["message"]["content"]
+            if not (out or "").strip():
+                raise LLMError(f"{provider}/{model}: пустой ответ")
+            return out
+        except (ValueError, KeyError, IndexError, TypeError):
             raise LLMError(f"{provider}/{model}: неожиданный ответ {r.text[:200]}")
     raise LLMError(f"{provider}/{model}: rate limited")
 

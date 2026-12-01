@@ -37,6 +37,27 @@ def build_package(ctx: dict, scr: dict, news: list[dict], track_stats: dict | No
     return "\n\n".join(parts)
 
 
+def build_lite(ctx: dict, scr: dict, news: list[dict], journal: dict | None) -> str:
+    """Те же факты, но компактно: одна строка на монету. Для моделей с маленьким лимитом токенов."""
+    j = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
+    b, g = ctx.get("btc") or {}, ctx.get("global") or {}
+    head = {"now_kyiv": ctx.get("now_kyiv"), "fear_greed": (ctx.get("fear_greed") or {}).get("now"),
+            "btc": {k: b.get(k) for k in ("price", "ch24", "ch7d", "ch30d")}, "btc_d1": b.get("d1"), "btc_h4": b.get("h4"),
+            "btc_dominance": round(g.get("btc_dominance") or 0, 1)}
+    rows = ["symbol|price|ch24|ch7d|ch30d|rsi_d1|rsi_h4|trend_d1|trend_h4|atr%_h4|lo20_h4|hi20_h4|ema50_d1|funding8h%"]
+    for s in scr["coins"].values():
+        d, h, p = s.get("d1") or {}, s.get("h4") or {}, s.get("perp") or {}
+        rows.append("|".join(str(x) for x in (s["symbol"], s.get("price"), s.get("ch24"), s.get("ch7d"), s.get("ch30d"),
+                    d.get("rsi"), h.get("rsi"), d.get("trend"), h.get("trend"), h.get("atr%"), h.get("lo20"), h.get("hi20"),
+                    d.get("ema50"), p.get("funding8h%"))))
+    parts = ["## РЫНОК\n" + j(head), "## КАНДИДАТЫ\n" + j(scr["baskets"]), "## МОНЕТЫ\n" + "\n".join(rows),
+             "## НОВОСТИ\n" + "\n".join(f"- {n['title']}" for n in news[:10])]
+    if journal and journal["open_and_pending"]:
+        parts.append("## НАШИ СДЕЛКИ\n" + j([{k: x.get(k) for k in ("symbol", "action", "status", "entry", "stop", "targets")}
+                                               for x in journal["open_and_pending"]]))
+    return "\n\n".join(parts)
+
+
 def active_agents(cfg: dict) -> list[dict]:
     out, names = [], set()
     for a in cfg["agents"]:
@@ -49,15 +70,19 @@ def active_agents(cfg: dict) -> list[dict]:
 
 
 def _run(agent: dict, system: str, user: str, log) -> dict | None:
-    try:
-        text, model = llm.complete(agent["provider"], agent["models"], system, user, web=agent.get("web", False))
-        data = llm.parse_json(text)
-        data["_model"] = model
-        log(f"  ✓ {agent['name']} ({model})")
-        return data
-    except Exception as e:
-        log(f"  ✗ {agent['name']}: {str(e)[:200]}")
-        return None
+    """Пробует модели по очереди: ошибка API или сломанный JSON → следующая модель."""
+    errs = []
+    for m in agent["models"]:
+        try:
+            text, model = llm.complete(agent["provider"], [m], system, user, web=agent.get("web", False))
+            data = llm.parse_json(text)
+            data["_model"] = model
+            log(f"  ✓ {agent['name']} ({model})")
+            return data
+        except Exception as e:
+            errs.append(f"{m}: {str(e)[:120]}")
+    log(f"  ✗ {agent['name']}: {' | '.join(errs)[:300]}")
+    return None
 
 
 def _compact_ideas(ideas: list[dict]) -> list[dict]:
@@ -65,14 +90,15 @@ def _compact_ideas(ideas: list[dict]) -> list[dict]:
     return [{k: i.get(k) for k in keys} for i in ideas or []]
 
 
-def run_council(cfg: dict, package: str, log=print) -> dict:
+def run_council(cfg: dict, package: str, log=print, lite: str | None = None) -> dict:
+    pk = lambda a: lite if (a.get("lite") and lite) else package  # сжатый пакет для моделей с маленьким лимитом
     agents = active_agents(cfg)
     if not agents:
         raise RuntimeError("Нет доступных агентов: установи claude CLI или добавь API-ключи в .env")
     log(f"Раунд 1 — независимый анализ: {', '.join(a['name'] for a in agents)}")
     sys1 = _prompt("analyst")
     with ThreadPoolExecutor(len(agents)) as ex:
-        r1 = dict(zip([a["name"] for a in agents], ex.map(lambda a: _run(a, sys1, package, log), agents)))
+        r1 = dict(zip([a["name"] for a in agents], ex.map(lambda a: _run(a, sys1, pk(a), log), agents)))
     r1 = {k: v for k, v in r1.items() if v}
     if not r1:
         raise RuntimeError("Ни один агент не ответил — проверь авторизацию claude/codex и API-ключи")
@@ -86,9 +112,12 @@ def run_council(cfg: dict, package: str, log=print) -> dict:
             if a["name"] not in r1:
                 return None
             mine = {"market_view": r1[a["name"]].get("market_view"), "ideas": _compact_ideas(r1[a["name"]].get("ideas"))}
-            others = {n: {"market_view": v.get("market_view"), "ideas": _compact_ideas(v.get("ideas"))}
+            small = bool(a.get("lite") and lite)
+            others = {n: ({"ideas": [{k: i.get(k) for k in ("symbol", "action", "entry", "stop", "targets", "confidence")}
+                                     for i in v.get("ideas") or []]} if small else
+                          {"market_view": v.get("market_view"), "ideas": _compact_ideas(v.get("ideas"))})
                       for n, v in r1.items() if n != a["name"]}
-            user = (package + "\n\n## ТВОЙ ОТВЕТ В РАУНДЕ 1\n" + json.dumps(mine, ensure_ascii=False)
+            user = (pk(a) + "\n\n## ТВОЙ ОТВЕТ В РАУНДЕ 1\n" + json.dumps(mine, ensure_ascii=False)
                     + "\n\n## ОТВЕТЫ ДРУГИХ АНАЛИТИКОВ\n" + json.dumps(others, ensure_ascii=False))
             return _run({**a, "web": False}, sys2, user, log)
         with ThreadPoolExecutor(len(agents)) as ex:

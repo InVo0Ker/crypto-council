@@ -105,7 +105,8 @@ def main():
 
     package = council.build_package(ctx, scr, data["news"], st, prev, journal_summary(sig))
     log(f"Пакет данных для ИИ: {len(package)} символов")
-    c = council.run_council(cfg, package, log)
+    lite = council.build_lite(ctx, scr, data["news"], journal_summary(sig))
+    c = council.run_council(cfg, package, log, lite)
     held = {(s["symbol"], s["action"]) for s in sig if s["status"] in ("pending", "active")}
     plan, rejected = risk.apply(c["judge"].get("plan"), c, scr["coins"], cfg, held)
     risk.timing(plan + rejected, cfg)
