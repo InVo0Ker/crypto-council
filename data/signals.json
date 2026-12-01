@@ -3,7 +3,7 @@
   "id": "2026-12-01 13:17-JUP-long",
   "report_id": "2026-12-01 13:17",
   "created_ms": 1796124615512,
-  "checked_ms": 1796151600000,
+  "checked_ms": 1796155200000,
   "symbol": "JUP",
   "pair": "JUPUSDT",
   "basket": "futures",
@@ -40,7 +40,7 @@
     "вход"
    ]
   ],
-  "last_px": 0.2494,
+  "last_px": 0.2496,
   "entry_px": 0.243,
   "entry_ms": 1796130000000,
   "exit_by_ms": 1796994000000
@@ -49,7 +49,7 @@
   "id": "2026-12-01 13:17-NEAR-long",
   "report_id": "2026-12-01 13:17",
   "created_ms": 1796124615512,
-  "checked_ms": 1796151600000,
+  "checked_ms": 1796155200000,
   "symbol": "NEAR",
   "pair": "NEARUSDT",
   "basket": "spot_long",
@@ -80,13 +80,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 3.304
+  "last_px": 3.308
  },
  {
   "id": "2026-12-01 13:17-HYPE-long",
   "report_id": "2026-12-01 13:17",
   "created_ms": 1796124615512,
-  "checked_ms": 1796151600000,
+  "checked_ms": 1796155200000,
   "symbol": "HYPE",
   "pair": "HYPEUSDT",
   "basket": "swing",
@@ -116,13 +116,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 69.01
+  "last_px": 69.13
  },
  {
   "id": "2026-12-01 20:03-JST-long",
   "report_id": "2026-12-01 20:03",
   "created_ms": 1796148180000,
-  "checked_ms": 1796148180000,
+  "checked_ms": 1796155200000,
   "symbol": "JST",
   "pair": "JSTUSDT",
   "basket": "spot_long",
@@ -152,13 +152,14 @@
   "hold_h": 240,
   "hold_text": "10 дн",
   "status": "pending",
-  "events": []
+  "events": [],
+  "last_px": 0.156
  },
  {
   "id": "2026-12-01 20:03-STX-long",
   "report_id": "2026-12-01 20:03",
   "created_ms": 1796148180000,
-  "checked_ms": 1796148180000,
+  "checked_ms": 1796155200000,
   "symbol": "STX",
   "pair": "STXUSDT",
   "basket": "spot_long",
@@ -187,13 +188,14 @@
   "hold_h": 240,
   "hold_text": "10 дн",
   "status": "pending",
-  "events": []
+  "events": [],
+  "last_px": 0.2715
  },
  {
   "id": "2026-12-01 20:03-HBAR-short",
   "report_id": "2026-12-01 20:03",
   "created_ms": 1796148180000,
-  "checked_ms": 1796148180000,
+  "checked_ms": 1796155200000,
   "symbol": "HBAR",
   "pair": "HBARUSDT",
   "basket": "futures",
@@ -222,6 +224,7 @@
   "hold_h": 24,
   "hold_text": "24 ч",
   "status": "pending",
-  "events": []
+  "events": [],
+  "last_px": 0.05133
  }
 ]
