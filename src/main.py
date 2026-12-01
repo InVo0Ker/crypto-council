@@ -59,7 +59,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-llm", action="store_true")
+    ap.add_argument("--skip-if-fresh", type=float, default=0, help="пропустить, если последний отчёт моложе N часов")
     args = ap.parse_args()
+    if args.skip_if_fresh:
+        last = sorted((ROOT / "data" / "reports").glob("*.json"))
+        made = last and datetime.strptime(last[-1].stem, "%Y-%m-%d_%H%M").replace(tzinfo=TZ).timestamp()  # время из имени файла
+        if made and time.time() - made < args.skip_if_fresh * 3600:
+            log(f"Свежий отчёт {last[-1].name} уже есть — плановый прогон пропущен"); return
     load_env()
     cfg = yaml.safe_load((ROOT / "config.yaml").read_text())
     rid = datetime.now(TZ).strftime("%Y-%m-%d %H:%M")

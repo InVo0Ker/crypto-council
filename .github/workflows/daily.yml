@@ -9,6 +9,11 @@ on:
         description: "Только пересобрать сайт (без ИИ)"
         type: boolean
         default: false
+      mode:
+        description: "full — совет сейчас; scheduled — плановый (пропустить, если отчёт свежий); watch — только сторож"
+        type: choice
+        options: [full, scheduled, watch]
+        default: full
 permissions:
   contents: write
   pages: write
@@ -29,19 +34,21 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Сторож
         id: watch
-        if: ${{ github.event.schedule == '17 * * * *' }}
+        if: ${{ github.event.schedule == '17 * * * *' || inputs.mode == 'watch' }}
         run: python -m src.watch
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       - name: Нужен ли совет
         id: need
-        run: echo "council=${{ (github.event_name == 'workflow_dispatch' && !inputs.site_only) || github.event.schedule == '3 6,18 * * *' || steps.watch.outputs.rerun == 'true' }}" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "council=${{ (github.event_name == 'workflow_dispatch' && !inputs.site_only && inputs.mode != 'watch') || github.event.schedule == '3 6,18 * * *' || steps.watch.outputs.rerun == 'true' }}" >> "$GITHUB_OUTPUT"
+          echo "fresh=${{ (github.event.schedule == '3 6,18 * * *' || inputs.mode == 'scheduled') && '--skip-if-fresh 3' || '' }}" >> "$GITHUB_OUTPUT"
       - if: ${{ steps.need.outputs.council == 'true' }}
         run: npm i -g @anthropic-ai/claude-code
       - name: Совет ИИ
         if: ${{ steps.need.outputs.council == 'true' }}
-        run: python -m src.main
+        run: python -m src.main ${{ steps.need.outputs.fresh }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
