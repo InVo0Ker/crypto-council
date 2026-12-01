@@ -96,7 +96,7 @@ def run_council(cfg: dict, package: str, log=print) -> dict:
         r2 = {k: v for k, v in r2.items() if v}
 
     final_ideas = {n: (r2.get(n, {}).get("revised_ideas") or r1[n].get("ideas") or []) for n in r1}
-    min_votes = min(cfg["risk"]["min_votes"], len(r1))
+    min_votes = min(max(cfg["risk"]["min_votes"], len(r1) // 2), len(r1))  # 4 ИИ → 2 голоса, 6 ИИ → 3
 
     log("Судья — итоговый план")
     council_dump = {

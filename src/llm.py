@@ -81,7 +81,7 @@ def _api(provider: str, system: str, user: str, model: str) -> str:
     for i in range(3):
         r = httpx.post(url, json=body, headers={"Authorization": f"Bearer {key}"}, timeout=300)
         if r.status_code in (429, 500, 502, 503) and i < 2:
-            time.sleep(10 * (i + 1))
+            time.sleep(62 if r.status_code == 429 and provider in ("groq", "openrouter") else 10 * (i + 1))
             continue
         if r.status_code == 400 and "response_format" in body and "json" in r.text.lower():
             body.pop("response_format")  # модель не уложилась в строгий JSON-режим — пробуем без него, парсер разберёт

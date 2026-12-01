@@ -38,10 +38,16 @@ agents:
     models: [gemini-3.8-flash, gemini-3.5-flash, gemini-flash-latest, gemini-3.1-flash-lite]
   - name: Nemotron
     provider: openrouter
-    models: ["nvidia/nemotron-3-ultra-550b-a55b:free", "google/gemma-4-31b-it:free"]
-  - name: GPT-OSS
+    models: ["nvidia/nemotron-3-ultra-550b-a55b:free", "nvidia/nemotron-3.5-super-vl:free"]
+  - name: ERNIE                # Baidu ERNIE 5.5
+    provider: openrouter
+    models: ["baidu/ernie-5.5-flash-preview:free", "google/gemma-4-31b-it:free"]
+  - name: GPT-OSS              # открытая модель OpenAI
     provider: groq
-    models: [openai/gpt-oss-120b, qwen/qwen3.8-27b]
+    models: [openai/gpt-oss-120b, openai/gpt-oss-20b]
+  - name: Qwen                 # Alibaba Qwen 3.8
+    provider: groq
+    models: [qwen/qwen3.8-27b]
 
 # Судья — первый доступный. Claude сводит всё в итоговый план.
 judge:
