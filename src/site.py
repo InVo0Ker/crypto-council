@@ -8,6 +8,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import httpx
+import yaml
 
 from .collect import klines
 
@@ -70,6 +71,9 @@ def build(limit: int = 60):
             syms |= {p["symbol"] for p in s["plan"] + s["rejected"]}
     (OUT / "index.json").write_text(json.dumps(index[::-1], **J))
 
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text())["risk"]
+    (OUT / "meta.json").write_text(json.dumps({"deposit": cfg.get("deposit_usd", 1000), "risk_pct": cfg["deposit_risk_pct"],
+                                               "start": cfg.get("start_date", "")}, **J))
     sig_f = ROOT / "data" / "signals.json"
     sig = json.loads(sig_f.read_text()) if sig_f.exists() else []
     (OUT / "signals.json").write_text(json.dumps(sig, **J))

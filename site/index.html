@@ -51,6 +51,7 @@ main{padding:20px 0 40px}
 .verdict h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:4px 0 8px}
 .verdict p{margin:0;max-width:70ch}
 .v-go{border-color:transparent;background:var(--up-soft)} .v-go .state,.v-go h1{color:var(--up)}
+.v-red{border-color:transparent;background:var(--down-soft)} .v-red h1{color:var(--down)}
 .v-no{border-color:transparent;background:var(--warn-soft)} .v-no .state,.v-no h1{color:var(--warn)}
 .kpis{display:grid;grid-template-columns:repeat(2,auto);gap:10px 24px}
 .kpi .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
@@ -148,8 +149,7 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
 <header><div class="wrap">
   <div class="brand"><i></i><span>Crypto Council</span></div>
   <nav class="tabs" role="tablist">
-    <button role="tab" data-v="today" aria-selected="true">Сегодня</button>
-    <button role="tab" data-v="journal">Журнал</button>
+    <button role="tab" data-v="today" aria-selected="true">Сделки</button>
     <button role="tab" data-v="council">Совет ИИ</button>
     <button role="tab" data-v="screener">Скринер</button>
   </nav>
@@ -176,7 +176,7 @@ const pct=x=>x==null?"—":`<span class="${x>=0?"up":"down"}">${x>0?"+":""}${(+x
 const dt=ms=>new Date(ms).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
 const dd=s=>s&&s.length>=16?`${s.slice(8,10)}.${s.slice(5,7)} ${s.slice(11,16)}`:(s||"—");
 const lo=a=>Math.min(...a), hi=a=>Math.max(...a);
-let R=null,SIG=[],charts=[];
+let R=null,SIG=[],META={},charts=[];
 
 /* ---------- Графики: TradingView Lightweight Charts ---------- */
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -279,84 +279,58 @@ function expander(list,mk){ // строки-аккордеоны с график
   });
 }
 
-/* ---------- Сегодня ---------- */
+/* ---------- Сегодня: депозит, сделки, результат ---------- */
+const usd=x=>(x<0?"−":"")+"$"+Math.abs(x).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
+const exitPx=s=>s.status==="tp"?s.targets[0]:s.status==="stopped"?s.stop:s.last_px;
+const curR=s=>s.entry_px&&s.last_px?((s.action==="short"?-1:1)*(s.last_px-s.entry_px)/Math.abs(s.entry_px-s.stop)):null;
+const Rtxt=x=>x==null?"—":(x>0?"+":"")+(+x).toFixed(2)+"R";
+const lbl=s=>`${TT[ttype(s)]} · ${mkt(s)==="futures"?"фьючерсы":"спот"}`;
 function renderToday(){
-  const r=R,j=r.judge,c=r.context,agents=Object.keys(r.agents),n=r.plan.length;
-  const near=r.rejected.filter(x=>(x.votes_checked||[]).length>=r.min_votes).sort((a,b)=>(b.confidence||0)-(a.confidence||0));
-  const reg=REG[j.market_regime]||["—",""],fg=c.fear_greed||{};
-  const word=n===1?"сделку":n<5?"сделки":"сделок";
-  let h=r.reason?`<div class="flash">⚡ Внеплановый анализ: ${esc(r.reason)}</div>`:"";
-  h+=`<section class="verdict ${n?"v-go":"v-no"}">
-    <div><div class="state">Решение совета ИИ · ${esc(r.id)}</div>
-      <h1>${n?`Входим: ${n} ${word}`:"Сегодня не входим"}</h1><p>${esc(j.headline)}</p></div>
+  const v=$("#v-today"), D=META.deposit||1000, RP=(META.risk_pct||1)/100;
+  const closed=SIG.filter(s=>s.r!=null).sort((a,b)=>(a.closed_ms||0)-(b.closed_ms||0));
+  let bal=D; closed.forEach(s=>{s._usd=bal*RP*s.r; bal+=s._usd});
+  const pnl=bal-D, wins=closed.filter(s=>s.r>0).length;
+  const open=SIG.filter(s=>s.status==="active"), wait=SIG.filter(s=>s.status==="pending");
+  const done=SIG.filter(s=>!["active","pending"].includes(s.status)).sort((a,b)=>(b.closed_ms||b.created_ms)-(a.closed_ms||a.created_ms));
+  const r=R, j=r?.judge||{}, reg=REG[j.market_regime]||["—",""];
+  let h=`<section class="verdict ${pnl>0?"v-go":pnl<0?"v-red":""}">
+    <div><div class="state">Депозит · старт ${esc(META.start||"")} с ${usd(D)} · риск ${(RP*100).toFixed(0)}% (${usd(D*RP)}) на сделку</div>
+      <h1>${usd(bal)}</h1>
+      <p><b class="${pnl>0?"up":pnl<0?"down":""}">${pnl>=0?"+":""}${usd(pnl)} (${pnl>=0?"+":""}${(pnl/D*100).toFixed(2)}%)</b> · закрыто ${closed.length} · в плюс ${wins} из ${closed.length}</p></div>
     <div class="kpis">
+      <div class="kpi"><div class="k">Открыто</div><div class="v">${open.length}</div></div>
+      <div class="kpi"><div class="k">Ждём вход</div><div class="v">${wait.length}</div></div>
+      <div class="kpi"><div class="k">Средний результат</div><div class="v">${closed.length?Rtxt(closed.reduce((a,s)=>a+s.r,0)/closed.length):"—"}</div></div>
       <div class="kpi"><div class="k">Рынок</div><div class="v ${reg[1]}">${reg[0]}</div></div>
-      <div class="kpi"><div class="k">BTC</div><div class="v">$${fmt(c.btc?.price)} ${pct(c.btc?.ch24)}</div></div>
-      <div class="kpi"><div class="k">Страх / жадность</div><div class="v">${fg.now??"—"} <span class="muted sm">${esc(fg.label||"")}</span></div></div>
-      <div class="kpi"><div class="k">Голосовали</div><div class="v">${agents.length} ИИ</div></div>
     </div></section>`;
-  // ПЛАН ДЕЙСТВИЙ: что делать прямо сейчас
-  const sid=p=>`${r.id}-${p.symbol}-${p.action}`, now=Date.now();
-  const acts=r.plan.map(p=>{const s=SIG.find(x=>x.id===sid(p));let st=s?.status;
-    const tag=st==="active"?["В ПОЗИЦИИ","a-in"]:st==="tp"?["ЦЕЛЬ 1 ✓","a-in"]:st==="stopped"?["СТОП","a-out"]:st==="expired"?["ОТМЕНЕНА","a-out"]:
-      p.entry_mode==="now"?["ВХОДИТЬ СЕЙЧАС","a-now"]:p.entry_mode==="trigger"?["ЖДАТЬ ТРИГГЕР","a-wait"]:["ЛИМИТКА","a-lim"];
-    return {p,tag,text:`${TT[ttype(p)]} · ${p.when||MODE[p.entry_mode]||""}`,until:st==="active"?null:p.valid_until}});
-  SIG.filter(s=>s.status==="active"&&!r.plan.some(p=>sid(p)===s.id)).forEach(s=>acts.unshift({p:s,tag:["В ПОЗИЦИИ","a-in"],
-    text:`Открыта по сигналу ${dt(s.created_ms)}: стоп ${fmt(s.stop)}, цель ${fmt(s.targets[0])}`,until:null}));
-  if(acts.length)h+=`<div class="h"><h2>План действий</h2><span class="muted">что делать прямо сейчас</span></div><div class="rows">
-    ${acts.map(a=>{const l=a.p.action!=="short";return `<div class="row act"><span class="s">${esc(a.p.symbol)}</span><span class="pill ${l?"p-long":"p-short"}">${l?"LONG":"SHORT"}</span>
-      <span class="t2"><span class="atag ${a.tag[1]}">${a.tag[0]}</span> ${esc(a.text)}</span><span class="mono muted sm">${a.until?"заявка до "+esc(dd(a.until)):""}${a.p.hold_text?"<br>держим ≤ "+esc(a.p.hold_text):""}</span></div>`}).join("")}</div>`;
-  const pr=(j.previous_review||[]).slice().sort((a,b)=>(a.status==="в силе")-(b.status==="в силе"));
-  if(pr.length)h+=`<div class="h"><h2>Что изменилось</h2><span class="muted">с отчёта ${esc(r.prev_id||"")} · нажми, чтобы раскрыть</span></div>
-    <div class="mini">${pr.map(x=>{const v=RV[x.status]||["•",""];return `<div class="it one"><b class="${v[1]}">${v[0]} ${esc(x.symbol)} · ${esc(x.status)}</b> ${esc(x.reason)}</div>`}).join("")}</div>`;
-  const mounts=[];
-  if(n){h+=`<div class="h"><h2>Сделки дня</h2><span class="muted">прошли голосование и риск-фильтр</span></div>`;
-    r.plan.forEach(p=>{const t=tradeCard(p,{agents,ts:r.ts});h+=t.html;mounts.push(t.mount)})}
-  if(near.length){
-    h+=`<div class="h"><h2>${n?"Почти готовы":"Лучшие кандидаты — пока не входим"}</h2><span class="muted">ИИ согласны, но не хватило уверенности или R:R · нажми — откроется график</span></div><div class="rows" id="near">`;
-    near.forEach((p,i)=>{const l=p.action!=="short";h+=`<button class="row" data-i="${i}" aria-expanded="false"><span class="s">${esc(p.symbol)}</span>
-      <span class="pill ${l?"p-long":"p-short"}">${l?"LONG":"SHORT"}</span>
-      <span class="t">${TT[ttype(p)].split(" · ")[0]} · ${esc(p.reject)}</span><span class="mono muted sm">${p.confidence}% · ${(p.votes_checked||[]).length}/${agents.length} ИИ</span></button><div class="slot" hidden></div>`});
-    h+=`</div>`}
-  const wl=j.watchlist||[],av=j.avoid||[];
-  h+=`<div class="h"><h2>Остальное</h2></div><div class="cols">
-    <div class="mini"><h3>⏳ Ждём сигнала · сторож проверяет каждый час</h3>${wl.map(w=>`<div class="it"><b>${esc(w.symbol)}</b>${w.action?`<span class="${w.action==="short"?"down":"up"}">${w.action==="short"?"▼":"▲"}</span> `:""}${esc(w.trigger)}${w.valid_until?` <span class="muted sm">· до ${esc(w.valid_until)}</span>`:""}${w.then?`<div class="muted sm clamp">👉 ${esc(w.then)}</div>`:""}</div>`).join("")||'<div class="it muted">—</div>'}</div>
-    <div class="mini"><h3>⛔ Не трогать</h3>${av.map(w=>`<div class="it clamp"><b>${esc(w.symbol)}</b>${esc(w.reason)}</div>`).join("")||'<div class="it muted">—</div>'}</div></div>
-  <div class="h"><h2>Рынок коротко</h2></div>
-  <div class="box"><p><b>BTC:</b> ${esc(j.btc_outlook)}</p><p><b>Риск:</b> ${esc(j.risk_note)}</p>
-    <details><summary class="muted sm" style="cursor:pointer">Полная сводка рынка</summary><p style="margin-top:8px">${esc(j.market_summary)}</p></details></div>`;
-  const v=$("#v-today");v.innerHTML=h;mounts.forEach(m=>m(v));
-  $$(".clamp,.one",v).forEach(e=>e.onclick=()=>e.classList.toggle("x"));
-  expander(v=>$("#near",v)||v,(i,slot)=>{const t=tradeCard(near[i],{rejected:true,agents,ts:r.ts});slot.innerHTML=t.html;t.mount(slot)})(v);
-  if(!n&&near.length)$("#near .row",v).click();
-}
-
-/* ---------- Журнал ---------- */
-const ST={pending:["Ждёт входа","p-type"],active:["Открыта","p-long"],tp:["Цель 1 ✓","p-long"],stopped:["Стоп ✗","p-short"],expired:["Не вошли","p-type"],timeout:["По времени","p-warn"],untracked:["Нет данных","p-type"]};
-function renderJournal(){
-  const v=$("#v-journal"),done=SIG.filter(s=>s.r!=null),wins=done.filter(s=>s.r>0).length;
-  const avg=done.length?(done.reduce((a,s)=>a+s.r,0)/done.length):null;
-  let h=`<div class="tiles">
-    <div class="tile"><div class="v">${SIG.length}</div><div class="k">сигналов всего</div></div>
-    <div class="tile"><div class="v">${SIG.filter(s=>["pending","active"].includes(s.status)).length}</div><div class="k">в работе</div></div>
-    <div class="tile"><div class="v">${done.length?Math.round(wins/done.length*100)+"%":"—"}</div><div class="k">прибыльных из закрытых</div></div>
-    <div class="tile"><div class="v ${avg>0?"up":avg<0?"down":""}">${avg==null?"—":(avg>0?"+":"")+avg.toFixed(2)+"R"}</div><div class="k">средний результат</div></div></div>`;
-  if(!SIG.length){v.innerHTML=h+`<div class="empty" style="margin-top:14px">Пока пусто: сделок в плане ещё не было.<br>Каждая сделка из плана попадёт сюда с графиком: точка сигнала, вход, выход по цели или стопу и итог.<br><span class="sm">R — результат в размерах риска: +2R = заработали два стопа, −1R = сработал стоп.</span></div>`;return}
-  const list=[...SIG].sort((a,b)=>b.created_ms-a.created_ms);
-  h+=`<div class="h"><h2>Сделки</h2><span class="muted">нажми — график входа и выхода</span></div><div class="rows" id="jr">`;
-  list.forEach((s,i)=>{const st=ST[s.status]||[s.status,"p-type"],l=s.action!=="short";
-    h+=`<button class="row" data-i="${i}" aria-expanded="false"><span class="s">${esc(s.symbol)}</span><span class="pill ${l?"p-long":"p-short"}">${l?"LONG":"SHORT"}</span>
-    <span class="t">${dt(s.created_ms)} · вход ${fmt(lo(s.entry))}–${fmt(hi(s.entry))} · стоп ${fmt(s.stop)} · цель ${fmt(s.targets[0])}</span>
-    <span><span class="pill ${st[1]}">${st[0]}</span> <b class="mono ${s.r>0?"up":s.r<0?"down":""}">${s.r!=null?(s.r>0?"+":"")+s.r+"R":""}</b></span></button><div class="slot" hidden></div>`});
-  v.innerHTML=h+"</div>";
-  const K={"вход":"in","стоп":"stop","цель 1":"tp"};
-  expander(v=>$("#jr",v),(i,slot)=>{const s=list[i];
-    slot.innerHTML=`<div class="trade"><div class="trade-h"><b>${esc(s.symbol)}</b><span class="muted sm">синяя стрелка — сигнал, кружки — вход и выход</span><span class="sp"></span><div class="tf">${tfButtons("4h")}</div></div><div class="chart"></div></div>`;
-    const el=$(".chart",slot),o={sym:s.symbol,tf:"4h",entry:s.entry,stop:s.stop,targets:s.targets,
-      markers:[{t:s.created_ms,text:"сигнал",kind:s.action!=="short"?"signal":"sigS"},...(s.events||[]).map(e=>({t:e[0],text:e[1],kind:K[e[1]]||"in"}))],
-      from:s.created_ms-30*TFMS["4h"],to:s.closed_ms?s.closed_ms+20*TFMS["4h"]:null};
-    drawChart(el,o);tfSwitch($(".tf",slot),el,o);
-  })(v);
+  if(r)h+=`<div class="box" style="margin-top:14px"><b>Последний анализ ${esc(r.id)}:</b> ${r.plan.length?`входим в ${r.plan.map(p=>esc(p.symbol)).join(", ")}`:"новых сделок нет"} — ${esc(j.headline)}</div>`;
+  const row=s=>{const l=s.action!=="short",cr=curR(s);let mid,right,tag;
+    if(s.status==="pending"){tag=["ЖДЁМ ВХОД","a-lim"];mid=`Лимитка ${fmt(lo(s.entry))}–${fmt(hi(s.entry))} · стоп ${fmt(s.stop)} · цель ${fmt(s.targets[0])} · <b>заявка до ${dt(s.valid_until_ms||s.expires_ms)}</b>`;right=`<span class="muted sm">риск ${usd(D*RP)}</span>`}
+    else if(s.status==="active"){tag=["ОТКРЫТА","a-in"];mid=`Вход ~${fmt(s.entry_px)} (${dt(s.entry_ms||s.created_ms)}) · стоп ${fmt(s.stop)} · цель ${fmt(s.targets[0])} · <b>закрыть до ${dt(s.exit_by_ms||s.expires_ms)}</b>`;right=`<span class="mono ${cr>0?"up":cr<0?"down":""}">сейчас ${Rtxt(cr)}</span>`}
+    else if(s.status==="expired"||s.status==="untracked"){tag=["НЕ ВОШЛИ","a-out"];mid=`Цена не дошла до ${fmt(lo(s.entry))}–${fmt(hi(s.entry))} до ${dt(s.valid_until_ms||s.expires_ms)} — заявку сняли`;right=`<span class="muted">—</span>`}
+    else{tag=s.r>0?["ПЛЮС","a-in"]:["МИНУС","a-out"];const why={tp:"цель 1",stopped:"стоп",timeout:"по времени"}[s.status]||s.status;
+      mid=`${fmt(s.entry_px)} → ${fmt(exitPx(s))} (${why}) · ${dt(s.entry_ms||s.created_ms)} → ${dt(s.closed_ms)}`;
+      right=`<b class="mono ${s.r>0?"up":"down"}">${Rtxt(s.r)} · ${s._usd>=0?"+":""}${usd(s._usd||0)}</b>`}
+    return `<button class="row trow" data-id="${esc(s.id)}" aria-expanded="false"><span class="s">${esc(s.symbol)}</span><span class="pill ${l?"p-long":"p-short"}">${l?"LONG":"SHORT"}</span>
+      <span class="t2"><span class="atag ${tag[1]}">${tag[0]}</span> <span class="muted sm">${lbl(s)}</span><br>${mid}</span><span>${right}</span></button><div class="slot" hidden></div>`};
+  const grp=(title,list,empty)=>`<div class="h"><h2>${title}</h2><span class="muted">${list.length}</span></div>`+(list.length?`<div class="rows">${list.map(row).join("")}</div>`:`<div class="empty sm">${empty}</div>`);
+  h+=grp("🟢 Открытые сделки",open,"Нет открытых сделок");
+  h+=grp("⏳ Ждём входа",wait,"Нет заявок — совет пока не нашёл хороших входов");
+  if(done.length)h+=grp("🏁 Закрытые",done,"");
+  const wl=j.watchlist||[];
+  if(wl.length)h+=`<div class="h"><h2>👀 Ждём сигнала</h2><span class="muted">пока не входим · сторож напишет, когда сработает</span></div><div class="mini">${wl.map(w=>`<div class="it"><b>${esc(w.symbol)}</b>${w.action?`<span class="${w.action==="short"?"down":"up"}">${w.action==="short"?"▼":"▲"}</span> `:""}${esc(w.trigger)}${w.valid_until?` <span class="muted sm">· до ${esc(dd(w.valid_until))}</span>`:""}</div>`).join("")}</div>`;
+  h+=`<p class="muted sm" style="margin-top:16px">R — прибыль в размерах риска. 1R = ${usd(D*RP)} от старта (1% депозита, дальше 1% от текущего). Закрытие на цели 1 считается полностью. Почему совет так решил — вкладка «Совет ИИ».</p>`;
+  v.innerHTML=h;
+  const K={"вход":"in","стоп":"stop","цель 1":"tp","время сделки вышло":"stop","время вышло":"stop"};
+  $$(".trow",v).forEach(b=>b.onclick=()=>{const s=SIG.find(x=>x.id===b.dataset.id),slot=b.nextElementSibling,open=slot.hidden;
+    slot.hidden=!open;b.classList.toggle("open",open);b.setAttribute("aria-expanded",open);
+    if(open&&!slot.innerHTML){
+      slot.innerHTML=`<div class="trade"><div class="trade-h"><b>${esc(s.symbol)}</b><span class="muted sm">стрелка — сигнал, кружки — вход и выход</span><span class="sp"></span><div class="tf">${tfButtons("4h")}</div></div><div class="chart"></div>${s.when?`<p class="how" style="padding:10px 16px;margin:0">⏰ ${esc(s.when)}</p>`:""}</div>`;
+      const el=$(".chart",slot),o={sym:s.symbol,tf:"4h",entry:s.entry,stop:s.stop,targets:s.targets,
+        markers:[{t:s.created_ms,text:"сигнал",kind:s.action!=="short"?"signal":"sigS"},...(s.events||[]).map(e=>({t:e[0],text:e[1],kind:K[e[1]]||"in"}))],
+        from:s.created_ms-30*TFMS["4h"],to:s.closed_ms?s.closed_ms+20*TFMS["4h"]:null};
+      drawChart(el,o);tfSwitch($(".tf",slot),el,o);
+    }});
 }
 
 /* ---------- Совет ИИ ---------- */
@@ -411,7 +385,7 @@ function renderScreener(){
 
 /* ---------- Навигация ---------- */
 let view="today";
-const RENDER={today:renderToday,journal:renderJournal,council:renderCouncil,screener:renderScreener};
+const RENDER={today:renderToday,council:renderCouncil,screener:renderScreener};
 function show(v){if(!RENDER[v])v="today";view=v;clearCharts();
   $$(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
   $$(".view").forEach(e=>{e.hidden=e.id!=="v-"+v;if(e.hidden)e.innerHTML=""});
@@ -422,6 +396,7 @@ async function load(file){R=await (await fetch("data/"+file)).json();show(view)}
   try{
     const idx=await (await fetch("data/index.json")).json();
     try{SIG=await (await fetch("data/signals.json")).json()}catch(e){SIG=[]}
+    try{META=await (await fetch("data/meta.json")).json()}catch(e){META={}}
     $("#rep").innerHTML=idx.map(i=>`<option value="${i.file}">${esc(i.id)} · ${i.trades?i.trades+" сд.":"без сделок"}</option>`).join("");
     $("#rep").onchange=e=>load(e.target.value);
     await load(idx[0].file);
