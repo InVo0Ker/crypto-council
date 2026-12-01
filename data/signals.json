@@ -3,7 +3,7 @@
   "id": "2026-12-01 13:17-JUP-long",
   "report_id": "2026-12-01 13:17",
   "created_ms": 1796124615512,
-  "checked_ms": 1796148000000,
+  "checked_ms": 1796151600000,
   "symbol": "JUP",
   "pair": "JUPUSDT",
   "basket": "futures",
@@ -40,7 +40,7 @@
     "вход"
    ]
   ],
-  "last_px": 0.2457,
+  "last_px": 0.2474,
   "entry_px": 0.243,
   "entry_ms": 1796130000000,
   "exit_by_ms": 1796994000000
@@ -49,7 +49,7 @@
   "id": "2026-12-01 13:17-NEAR-long",
   "report_id": "2026-12-01 13:17",
   "created_ms": 1796124615512,
-  "checked_ms": 1796148000000,
+  "checked_ms": 1796151600000,
   "symbol": "NEAR",
   "pair": "NEARUSDT",
   "basket": "spot_long",
@@ -73,20 +73,20 @@
   ],
   "expires_ms": 1800012615512,
   "valid_until_ms": 1796378400000,
-  "when": "Выставить лимитки 3.00–3.10 и ждать откат — цена 3.28 на перегретом h4 RSI 67.6; держать до 4 дек 12:00",
+  "when": "Держать лимитки 3.00–3.10 и ждать откат — цена 3.29 на перегретом h4 RSI 66.9, не гнаться; снять если вход не случился к 4 дек 12:00",
   "entry_mode": "limit",
   "trade_type": "swing",
   "hold_h": 240,
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 3.276
+  "last_px": 3.292
  },
  {
   "id": "2026-12-01 13:17-HYPE-long",
   "report_id": "2026-12-01 13:17",
   "created_ms": 1796124615512,
-  "checked_ms": 1796148000000,
+  "checked_ms": 1796151600000,
   "symbol": "HYPE",
   "pair": "HYPEUSDT",
   "basket": "swing",
@@ -109,13 +109,119 @@
   ],
   "expires_ms": 1796988615512,
   "valid_until_ms": 1796378400000,
-  "when": "Выставить лимитки 64.5–66.0 (откат к h4 EMA20 66.0), цена 70.5 перегрета (h4 RSI 69.5) — НЕ гнаться по рынку; держать до 4 дек 12:00",
+  "when": "Держать лимитки 64.5–66.0 (откат к h4 EMA20 66.5), цена 68.9 перегрета (h4 RSI 62.6) — не гнаться по рынку; снять если нет входа к 4 дек 12:00",
   "entry_mode": "limit",
   "trade_type": "swing",
   "hold_h": 240,
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 68.82
+  "last_px": 68.92
+ },
+ {
+  "id": "2026-12-01 20:03-JST-long",
+  "report_id": "2026-12-01 20:03",
+  "created_ms": 1796149097755,
+  "checked_ms": 1796149097755,
+  "symbol": "JST",
+  "pair": "JSTUSDT",
+  "basket": "spot_long",
+  "action": "long",
+  "entry": [
+   0.147,
+   0.153
+  ],
+  "stop": 0.14,
+  "targets": [
+   0.176,
+   0.195,
+   0.22
+  ],
+  "rr": 2.6,
+  "confidence": 60,
+  "votes": [
+   "Claude",
+   "Gemini",
+   "Nemotron"
+  ],
+  "expires_ms": 1800037097755,
+  "valid_until_ms": 1796378400000,
+  "when": "Выставить лимитки 0.147–0.153 (откат к h4 EMA50/lo20 после здорового -5.8% за сутки), цена 0.157 чуть выше зоны; держать до 4 дек 12:00",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": []
+ },
+ {
+  "id": "2026-12-01 20:03-STX-long",
+  "report_id": "2026-12-01 20:03",
+  "created_ms": 1796149097755,
+  "checked_ms": 1796149097755,
+  "symbol": "STX",
+  "pair": "STXUSDT",
+  "basket": "spot_long",
+  "action": "long",
+  "entry": [
+   0.26,
+   0.267
+  ],
+  "stop": 0.248,
+  "targets": [
+   0.306,
+   0.33,
+   0.36
+  ],
+  "rr": 2.74,
+  "confidence": 60,
+  "votes": [
+   "Claude",
+   "Nemotron"
+  ],
+  "expires_ms": 1800037097755,
+  "valid_until_ms": 1796320800000,
+  "when": "Выставить лимитки 0.260–0.267 (у h4 EMA20/50 и над d1 EMA200 0.265), цена 0.271 — ждать небольшой откат; держать до 3 дек 20:00",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": []
+ },
+ {
+  "id": "2026-12-01 20:03-HBAR-short",
+  "report_id": "2026-12-01 20:03",
+  "created_ms": 1796149097755,
+  "checked_ms": 1796149097755,
+  "symbol": "HBAR",
+  "pair": "HBARUSDT",
+  "basket": "futures",
+  "action": "short",
+  "entry": [
+   0.052,
+   0.0526
+  ],
+  "stop": 0.0539,
+  "targets": [
+   0.0482,
+   0.046,
+   0.043
+  ],
+  "rr": 2.56,
+  "confidence": 60,
+  "votes": [
+   "Claude",
+   "Nemotron"
+  ],
+  "expires_ms": 1796408297755,
+  "valid_until_ms": 1796192280000,
+  "when": "Выставить sell-лимитки 0.0520–0.0526 на отскок к сопротивлению h4 EMA20/50 (цена 0.0509) — НЕ шортить в рынок на минимуме; снять если нет входа к 3 дек 20:00",
+  "entry_mode": "limit",
+  "trade_type": "intraday",
+  "hold_h": 24,
+  "hold_text": "24 ч",
+  "status": "pending",
+  "events": []
  }
 ]
