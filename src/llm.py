@@ -78,6 +78,9 @@ def _api(provider: str, system: str, user: str, model: str) -> str:
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
     if provider != "openrouter":
         body["response_format"] = {"type": "json_object"}
+    if provider == "groq" and "gpt-oss" in model:
+        # рассуждающая модель: без лимита она тратит весь бюджет на «мысли» и отдаёт пустой ответ
+        body.update(reasoning_effort="low", max_completion_tokens=3500)
     for i in range(3):
         r = httpx.post(url, json=body, headers={"Authorization": f"Bearer {key}"}, timeout=300)
         if r.status_code in (429, 500, 502, 503) and i < 2:
