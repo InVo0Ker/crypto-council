@@ -134,6 +134,14 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
 .filters input{font:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px;color:var(--ink);min-width:0;flex:1 1 140px;max-width:220px}
 .chipf{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 10px;font-size:12px}
 .chipf[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.star{border:0;background:none;font-size:18px;line-height:1;color:var(--warn);padding:0 4px}
+.cw{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px;align-items:start}
+#favs .fl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.fchip{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.fchip button{border:0;background:none;padding:4px 10px;font-size:13px;font-weight:600}
+.fchip .x{padding:4px 8px 4px 0;color:var(--muted);font-weight:400}
+.fchip.on{background:var(--ink)} .fchip.on button{color:var(--panel)}
+@media (max-width:860px){.cw{grid-template-columns:1fr} #tvc{height:520px!important}}
 .disc{font-size:12px;color:var(--muted);margin-top:36px;text-align:center}
 @media (max-width:860px){
   .trade-b{grid-template-columns:1fr} .side{border-left:0;border-top:1px solid var(--line)}
@@ -150,6 +158,7 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
   <div class="brand"><i></i><span>Crypto Council</span></div>
   <nav class="tabs" role="tablist">
     <button role="tab" data-v="today" aria-selected="true">Сделки</button>
+    <button role="tab" data-v="chart">График</button>
     <button role="tab" data-v="council">Совет ИИ</button>
     <button role="tab" data-v="screener">Скринер</button>
   </nav>
@@ -158,6 +167,7 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
 <main class="wrap">
   <div class="view" id="v-today"></div>
   <div class="view" id="v-journal" hidden></div>
+  <div class="view" id="v-chart" hidden></div>
   <div class="view" id="v-council" hidden></div>
   <div class="view" id="v-screener" hidden></div>
   <p class="disc">Аналитика ИИ, не финансовый совет. Бот не торгует. Всегда ставь стоп.</p>
@@ -180,7 +190,7 @@ let R=null,SIG=[],META={},charts=[];
 
 /* ---------- Графики: TradingView Lightweight Charts ---------- */
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const TZO=-new Date().getTimezoneOffset()*60, TFMS={"1h":36e5,"4h":144e5,"1d":864e5}, cache={};
+const TZO=-new Date().getTimezoneOffset()*60, TFMS={"15m":9e5,"1h":36e5,"4h":144e5,"1d":864e5}, cache={};
 async function candles(sym,tf){
   const k=sym+tf; if(cache[k])return cache[k];
   const live=async()=>{const r=await fetch(`https://data-api.binance.vision/api/v3/klines?symbol=${sym}USDT&interval=${tf}&limit=500`,{signal:AbortSignal.timeout(6000)});
@@ -226,7 +236,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.uno
 const lazyChart=(el,o)=>{el._o=o;io.observe(el)};
 function clearCharts(){charts.forEach(c=>{try{c.remove()}catch(e){}});charts=[]}
 function tfSwitch(box,el,o){$$("button",box).forEach(b=>b.onclick=()=>{$$("button",box).forEach(x=>x.setAttribute("aria-pressed",x===b));o.tf=b.dataset.tf;drawChart(el,o)})}
-const tfButtons=tf=>["1h","4h","1d"].map(t=>`<button aria-pressed="${t===tf}" data-tf="${t}">${t.toUpperCase()}</button>`).join("");
+const tfButtons=tf=>["15m","1h","4h","1d"].map(t=>`<button aria-pressed="${t===tf}" data-tf="${t}">${t.toUpperCase()}</button>`).join("");
 
 /* ---------- Карточка сделки ---------- */
 let uid=0;
@@ -326,7 +336,7 @@ function renderToday(){
   $$(".trow",v).forEach(b=>b.onclick=()=>{const s=SIG.find(x=>x.id===b.dataset.id),slot=b.nextElementSibling,open=slot.hidden;
     slot.hidden=!open;b.classList.toggle("open",open);b.setAttribute("aria-expanded",open);
     if(open&&!slot.innerHTML){
-      slot.innerHTML=`<div class="trade"><div class="trade-h"><b>${esc(s.symbol)}</b><span class="muted sm">стрелка — сигнал, кружки — вход и выход</span><span class="sp"></span><div class="tf">${tfButtons("4h")}</div></div><div class="chart"></div>${s.when?`<p class="how" style="padding:10px 16px;margin:0">⏰ ${esc(s.when)}</p>`:""}</div>`;
+      slot.innerHTML=`<div class="trade"><div class="trade-h"><b>${esc(s.symbol)}</b>${starBtn(s.symbol)}<button class="chipf" data-open="${esc(s.symbol)}">Открыть в TradingView ↗</button><span class="muted sm">стрелка — сигнал, кружки — вход и выход</span><span class="sp"></span><div class="tf">${tfButtons("4h")}</div></div><div class="chart"></div>${s.when?`<p class="how" style="padding:10px 16px;margin:0">⏰ ${esc(s.when)}</p>`:""}</div>`;
       const el=$(".chart",slot),o={sym:s.symbol,tf:"4h",entry:s.entry,stop:s.stop,targets:s.targets,
         markers:[{t:s.created_ms,text:"сигнал",kind:s.action!=="short"?"signal":"sigS"},...(s.events||[]).map(e=>({t:e[0],text:e[1],kind:K[e[1]]||"in"}))],
         from:s.created_ms-30*TFMS["4h"],to:s.closed_ms?s.closed_ms+20*TFMS["4h"]:null};
@@ -362,11 +372,11 @@ function renderScreener(){
   const r=R,v=$("#v-screener");
   if(!r.table.length){v.innerHTML='<div class="empty">В этом отчёте нет таблицы скринера — выбери отчёт новее</div>';return}
   const B=r.baskets||{},inB=s=>Object.keys(B).filter(b=>(B[b]||[]).includes(s));
-  v.innerHTML=`<div class="trade"><div class="trade-h"><span class="sym" id="scs">BTC</span><span class="muted sm">нажми на монету в таблице</span><span class="sp"></span><div class="tf" id="sctf">${tfButtons("4h")}</div></div><div class="chart" id="scc"></div></div>
+  v.innerHTML=`<div class="trade"><div class="trade-h"><span class="sym" id="scs">BTC</span><span id="scstar"></span><button class="chipf" id="sctv">Открыть в TradingView ↗</button><span class="muted sm">нажми на монету в таблице</span><span class="sp"></span><div class="tf" id="sctf">${tfButtons("4h")}</div></div><div class="chart" id="scc"></div></div>
   <div class="filters"><input id="q" placeholder="Поиск монеты" value="${esc(flt)}">
    ${[["","Все"],["spot_long","Спот"],["swing","Свинг"],["futures","Фьючерсы"],["early_alts","Ранние альты"]].map(([k,l])=>`<button class="chipf" data-b="${k}" aria-pressed="${bf===k}">${l}</button>`).join("")}</div>
   <div class="tbl"><table><thead><tr>${COLS.map(([k,l])=>`<th data-k="${k}">${l}${sortK===k?(sortD>0?" ↑":" ↓"):""}</th>`).join("")}</tr></thead><tbody id="tb"></tbody></table></div>`;
-  const el=$("#scc"),o={sym:"BTC",tf:"4h"};drawChart(el,o);tfSwitch($("#sctf"),el,o);
+  const el=$("#scc"),o={sym:"BTC",tf:"4h"};$("#scstar").innerHTML=starBtn("BTC");$("#sctv").onclick=()=>{tvSym=o.sym;show("chart")};drawChart(el,o);tfSwitch($("#sctf"),el,o);
   const val=(s,k)=>({rsi1:s.d1?.rsi,rsi4:s.h4?.rsi,fund:s.perp?.["funding8h%"],tr:s.d1?.trend}[k]??s[k]);
   const body=()=>{
     const rows=r.table.filter(s=>(!flt||s.symbol.toLowerCase().includes(flt.toLowerCase()))&&(!bf||inB(s.symbol).includes(bf)));
@@ -376,7 +386,7 @@ function renderScreener(){
       <td class="mono ${s.d1?.rsi<30?"up":s.d1?.rsi>70?"down":""}">${s.d1?.rsi??"—"}</td><td class="mono">${s.h4?.rsi??"—"}</td>
       <td>${TRN[s.d1?.trend]||"—"} ${TRN[s.h4?.trend]||""}</td><td class="mono">${s.perp?(+s.perp["funding8h%"]).toFixed(4)+"%":"—"}</td><td class="mono">${fmt(s.mcap_m)}</td></tr>`).join("")
       ||`<tr><td colspan="${COLS.length}" class="muted">Ничего не найдено</td></tr>`;
-    $$("#tb tr[data-s]").forEach(t=>t.onclick=()=>{o.sym=t.dataset.s;$("#scs").textContent=o.sym;drawChart(el,o);el.scrollIntoView({behavior:"smooth",block:"center"})});
+    $$("#tb tr[data-s]").forEach(t=>t.onclick=()=>{o.sym=t.dataset.s;$("#scs").textContent=o.sym;$("#scstar").innerHTML=starBtn(o.sym);drawChart(el,o);el.scrollIntoView({behavior:"smooth",block:"center"})});
   };
   body();
   $("#q").oninput=e=>{flt=e.target.value;body()};
@@ -384,9 +394,56 @@ function renderScreener(){
   $$("th[data-k]",v).forEach(t=>t.onclick=()=>{const k=t.dataset.k;sortD=sortK===k?-sortD:-1;sortK=k;renderScreener()});
 }
 
+/* ---------- Избранное (в этом браузере) ---------- */
+const FAV_KEY="cc-favs";
+const getFavs=()=>{try{const x=JSON.parse(localStorage.getItem(FAV_KEY));if(Array.isArray(x))return x}catch(e){}return ["BTC","ETH","SOL"]};
+const setFavs=a=>{try{localStorage.setItem(FAV_KEY,JSON.stringify(a))}catch(e){}};
+const isFav=s=>getFavs().includes(s);
+function toggleFav(s){const f=getFavs();setFavs(f.includes(s)?f.filter(x=>x!==s):[...f,s]);
+  $$(`.star[data-sym="${s}"]`).forEach(b=>{b.textContent=isFav(s)?"★":"☆";b.title=isFav(s)?"Убрать из избранного":"В избранное"});
+  if(view==="chart")renderFavList()}
+const starBtn=s=>`<button class="star" data-sym="${esc(s)}" title="${isFav(s)?"Убрать из избранного":"В избранное"}">${isFav(s)?"★":"☆"}</button>`;
+document.addEventListener("click",e=>{const g=e.target.closest("[data-open]");if(g){e.stopPropagation();tvSym=g.dataset.open;show("chart");return}const b=e.target.closest(".star");if(b){e.stopPropagation();e.preventDefault();toggleFav(b.dataset.sym)}},true);
+
+/* ---------- График: TradingView с инструментами рисования ---------- */
+let tvSym="BTC",tvLoaded=null;
+function loadTV(){return tvLoaded??=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://s3.tradingview.com/tv.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function renderFavList(){
+  const box=$("#favs");if(!box)return;
+  const our=[...new Set(SIG.filter(s=>["pending","active"].includes(s.status)).map(s=>s.symbol))];
+  const chip=(s,rm)=>`<span class="fchip ${s===tvSym?"on":""}"><button data-go="${esc(s)}">${esc(s)}</button>${rm?`<button class="x" data-rm="${esc(s)}" title="Убрать">×</button>`:""}</span>`;
+  box.innerHTML=`${our.length?`<div class="muted sm">Наши сделки</div><div class="fl">${our.map(s=>chip(s,false)).join("")}</div>`:""}
+    <div class="muted sm">⭐ Избранное</div><div class="fl">${getFavs().map(s=>chip(s,true)).join("")||'<span class="muted sm">пусто</span>'}</div>`;
+  $$("[data-go]",box).forEach(b=>b.onclick=()=>openTV(b.dataset.go));
+  $$("[data-rm]",box).forEach(b=>b.onclick=()=>toggleFav(b.dataset.rm));
+}
+async function openTV(sym,interval){
+  tvSym=sym.toUpperCase();renderFavList();
+  $("#tvsym").textContent=tvSym;$("#tvstar").innerHTML=starBtn(tvSym);
+  const el=$("#tvc");el.innerHTML='<div class="nod">загрузка TradingView…</div>';
+  try{await loadTV()}catch(e){el.innerHTML='<div class="nod">TradingView не загрузился — проверь интернет или блокировщик рекламы</div>';return}
+  el.innerHTML='<div id="tvw" style="height:100%"></div>';
+  const dark=matchMedia("(prefers-color-scheme: dark)").matches;
+  new TradingView.widget({container_id:"tvw",autosize:true,symbol:`BINANCE:${tvSym}USDT`,interval:interval||"15",timezone:"Europe/Kyiv",
+    theme:dark?"dark":"light",style:"1",locale:"ru",allow_symbol_change:true,hide_side_toolbar:false,withdateranges:true,
+    details:false,save_image:true});
+}
+function renderChart(){
+  const v=$("#v-chart");
+  v.innerHTML=`<div class="cw"><aside class="box" id="fside">
+      <form id="fadd" class="filters" style="margin:0 0 10px"><input id="fin" placeholder="Монета, напр. SOL" autocomplete="off"><button class="chipf" type="submit">⭐ Добавить</button></form>
+      <div id="favs"></div></aside>
+    <div class="trade" style="margin:0"><div class="trade-h"><span class="sym" id="tvsym"></span><span id="tvstar"></span>
+      <span class="muted sm">слева — инструменты рисования; для входа/стопа/тейка — «Длинная/Короткая позиция»</span></div>
+      <div class="chart" id="tvc" style="height:640px"></div></div></div>
+    <p class="muted sm" style="margin-top:10px">Это график TradingView: все таймфреймы (1м, 15м, 1ч, 4ч, 1Д…), индикаторы и рисование. Избранное хранится в этом браузере. Рисунки на бесплатном виджете могут не сохраниться после перезагрузки страницы — для постоянной разметки открой монету на tradingview.com.</p>`;
+  $("#fadd").onsubmit=e=>{e.preventDefault();const s=$("#fin").value.trim().toUpperCase().replace(/USDT$/,"");if(s){if(!isFav(s))toggleFav(s);$("#fin").value="";openTV(s)}};
+  openTV(tvSym);
+}
+
 /* ---------- Навигация ---------- */
 let view="today";
-const RENDER={today:renderToday,council:renderCouncil,screener:renderScreener};
+const RENDER={today:renderToday,chart:renderChart,council:renderCouncil,screener:renderScreener};
 function show(v){if(!RENDER[v])v="today";view=v;clearCharts();
   $$(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
   $$(".view").forEach(e=>{e.hidden=e.id!=="v-"+v;if(e.hidden)e.innerHTML=""});

@@ -116,7 +116,8 @@ def main():
 
     rep = {"id": rid, "context": ctx, "baskets": scr["baskets"], "table": scr["table"], "news": data["news"], "council": c, "plan": plan,
            "rejected": rejected, "changes": changes, "stats": st, "risk_pct": cfg["risk"]["deposit_risk_pct"],
-           "reason": os.getenv("RERUN_REASON") or None, "prev_id": prev and prev["id"], "journal": journal}
+           "reason": os.getenv("RERUN_REASON") or None, "prev_id": prev and prev["id"], "journal": journal,
+           "deposit": track.balance(sig, cfg["risk"].get("deposit_usd", 1000), cfg["risk"]["deposit_risk_pct"])}
     msgs = deliver.render(rep)
 
     if not args.dry_run:

@@ -159,6 +159,14 @@ def update(sig: list[dict]) -> list[dict]:
     return changes
 
 
+def balance(sig: list[dict], deposit: float, risk_pct: float) -> dict:
+    """Депозит с учётом закрытых сделок: риск % от текущего баланса на каждую сделку (как на сайте)."""
+    bal, n = deposit, 0
+    for s in sorted((x for x in sig if x.get("r") is not None), key=lambda x: x.get("closed_ms") or 0):
+        bal += bal * risk_pct / 100 * s["r"]; n += 1
+    return {"balance": round(bal, 2), "pnl": round(bal - deposit, 2), "closed": n, "risk_usd": round(bal * risk_pct / 100, 2)}
+
+
 def stats(sig: list[dict], days: int = 30) -> dict:
     cutoff = int(time.time() * 1000) - days * 24 * H
     done = [s for s in sig if s.get("r") is not None and s["created_ms"] >= cutoff]
