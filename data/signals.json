@@ -1,1 +1,110 @@
-[]
+[
+ {
+  "id": "2026-12-01 13:17-JUP-long",
+  "report_id": "2026-12-01 13:17",
+  "created_ms": 1796124615512,
+  "checked_ms": 1796124615512,
+  "symbol": "JUP",
+  "pair": "JUPUSDT",
+  "basket": "futures",
+  "action": "long",
+  "entry": [
+   0.24,
+   0.246
+  ],
+  "stop": 0.231,
+  "targets": [
+   0.273,
+   0.3,
+   0.335
+  ],
+  "rr": 2.5,
+  "confidence": 62,
+  "votes": [
+   "Claude",
+   "Gemini",
+   "Nemotron",
+   "GPT-OSS"
+  ],
+  "expires_ms": 1796383815512,
+  "valid_until_ms": 1796320800000,
+  "when": "Сейчас выставить лимитки 0.240–0.246 (откат к h4 EMA20 0.244), цена 0.249 чуть выше зоны — не гнаться; держать заявку до 3 дек 20:00",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": []
+ },
+ {
+  "id": "2026-12-01 13:17-NEAR-long",
+  "report_id": "2026-12-01 13:17",
+  "created_ms": 1796124615512,
+  "checked_ms": 1796124615512,
+  "symbol": "NEAR",
+  "pair": "NEARUSDT",
+  "basket": "spot_long",
+  "action": "long",
+  "entry": [
+   3.0,
+   3.1
+  ],
+  "stop": 2.8,
+  "targets": [
+   3.64,
+   4.0,
+   4.4
+  ],
+  "rr": 2.36,
+  "confidence": 60,
+  "votes": [
+   "Claude",
+   "Nemotron",
+   "GPT-OSS"
+  ],
+  "expires_ms": 1800012615512,
+  "valid_until_ms": 1796378400000,
+  "when": "Выставить лимитки 3.00–3.10 и ждать откат — цена 3.28 на перегретом h4 RSI 67.6; держать до 4 дек 12:00",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": []
+ },
+ {
+  "id": "2026-12-01 13:17-HYPE-long",
+  "report_id": "2026-12-01 13:17",
+  "created_ms": 1796124615512,
+  "checked_ms": 1796124615512,
+  "symbol": "HYPE",
+  "pair": "HYPEUSDT",
+  "basket": "swing",
+  "action": "long",
+  "entry": [
+   64.5,
+   66.0
+  ],
+  "stop": 60.9,
+  "targets": [
+   75.0,
+   82.0,
+   90.0
+  ],
+  "rr": 2.24,
+  "confidence": 60,
+  "votes": [
+   "Gemini",
+   "Nemotron"
+  ],
+  "expires_ms": 1796988615512,
+  "valid_until_ms": 1796378400000,
+  "when": "Выставить лимитки 64.5–66.0 (откат к h4 EMA20 66.0), цена 70.5 перегрета (h4 RSI 69.5) — НЕ гнаться по рынку; держать до 4 дек 12:00",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": []
+ }
+]
