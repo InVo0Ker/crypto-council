@@ -268,6 +268,7 @@ function tradeCard(p,{rejected=false,agents=[],ts}={}){
          <div class="conf"><i style="width:${Math.min(100,p.confidence||0)}%"></i></div></div>
        <div><div class="muted sm" style="margin-bottom:4px">За сделку ${votes.length} из ${agents.length} ИИ</div>
          <div class="votes">${agents.map(a=>`<span class="vote ${votes.includes(a)?"on":""}">${esc(a)}</span>`).join("")}</div></div>
+       ${p.setup?`<p class="how"><b>📐 ${esc(SETUPS[p.setup]||p.setup)}</b>${(p.confluence||[]).length?` — подтверждения: ${esc(p.confluence.join(" · "))}`:""}${(p.votes_against||[]).length?`<br><span class="muted">Против: ${esc(p.votes_against.join(", "))}</span>`:""}</p>`:""}
        ${rejected?`<p class="reason"><b>Почему не входим:</b> ${esc(p.reject)}</p>`:`<p class="how"><b>Как входить:</b> ${esc(p.how_to_enter)}</p>`}
      </div>
    </div>
@@ -324,7 +325,7 @@ function renderToday(){
       mid=`${fmt(s.entry_px)} → ${fmt(exitPx(s))} (${why}) · ${dt(s.entry_ms||s.created_ms)} → ${dt(s.closed_ms)}`;
       right=`<b class="mono ${s.r>0?"up":"down"}">${Rtxt(s.r)} · ${s._usd>=0?"+":""}${usd(s._usd||0)}</b>`}
     return `<button class="row trow" data-id="${esc(s.id)}" aria-expanded="false"><span class="s">${esc(s.symbol)}</span><span class="pill ${l?"p-long":"p-short"}">${l?"LONG":"SHORT"}</span>
-      <span class="t2"><span class="atag ${tag[1]}">${tag[0]}</span> <span class="muted sm">${lbl(s)}${s.quality?` · ⭐ качество ${s.quality}`:""}</span><br>${mid}</span><span>${right}</span></button><div class="slot" hidden></div>`};
+      <span class="t2"><span class="atag ${tag[1]}">${tag[0]}</span> <span class="muted sm">${lbl(s)}${s.quality?` · ⭐ качество ${s.quality}`:""}${s.setup?` · 📐 ${esc(SETUPS[s.setup]||s.setup)}`:""}</span><br>${mid}</span><span>${right}</span></button><div class="slot" hidden></div>`};
   const grp=(title,list,empty)=>`<div class="h"><h2>${title}</h2><span class="muted">${list.length}</span></div>`+(list.length?`<div class="rows">${list.map(row).join("")}</div>`:`<div class="empty sm">${empty}</div>`);
   h+=grp("🟢 Открытые сделки",open,"Нет открытых сделок");
   h+=grp("⏳ Ждём входа",wait,"Нет заявок — совет пока не нашёл хороших входов");
@@ -357,7 +358,7 @@ function renderCouncil(){
   </tbody></table></div>
   <div class="h"><h2>Мнение каждого ИИ</h2><span class="muted">нажми на текст, чтобы раскрыть</span></div><div class="agents">
   ${ag.map(a=>{const x=r.agents[a],rg=REG[x.regime]||["—",""];return `<div class="agent"><h3>${esc(a)} <span class="pill p-type ${rg[1]}">${rg[0]}</span></h3>
-    <div class="m" title="${esc(x.model)}">${esc(x.model)} · BTC: ${esc(x.btc_bias||"—")}</div>
+    <div class="m" title="${esc(x.model)}">${x.lens&&x.lens.length?`🎯 ${esc(x.lens.join(" + "))} · `:""}${esc(x.model)} · BTC: ${esc(x.btc_bias||"—")}</div>
     <div class="clamp" style="-webkit-line-clamp:4">${esc(x.view)}</div>
     ${x.changed_mind?`<details style="margin-top:8px"><summary class="muted" style="cursor:pointer">Что поменял после спора</summary><p style="margin:6px 0 0">${esc(x.changed_mind)}</p></details>`:""}</div>`}).join("")}
   </div>`;
@@ -395,6 +396,7 @@ function renderScreener(){
   $$("th[data-k]",v).forEach(t=>t.onclick=()=>{const k=t.dataset.k;sortD=sortK===k?-sortD:-1;sortK=k;renderScreener()});
 }
 
+const SETUPS={trend_pullback:"откат по тренду",smc_sweep:"SMC: вынос ликвидности",smc_bos:"SMC: слом структуры",breakout_retest:"пробой + ретест",range_bounce:"отскок от зоны",funding_squeeze:"сквиз по funding",reversal:"разворот",news_catalyst:"новостной катализатор",spot_accumulation:"спот: набор в зоне"};
 /* ---------- Личный TradingView: открывается в новой вкладке, где ты залогинен — рисунки сохраняются ---------- */
 const openMyTV=sym=>window.open(`https://www.tradingview.com/chart/?symbol=BINANCE:${encodeURIComponent(String(sym).toUpperCase())}USDT&interval=15`,"_blank","noopener");
 

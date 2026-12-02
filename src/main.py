@@ -35,6 +35,25 @@ def load_env():
 PK = ("symbol", "action", "trade_type", "entry", "stop", "targets", "confidence", "when", "valid_until")
 
 
+def oi_change(data: dict) -> None:
+    """Изменение open interest с прошлого запуска совета (растёт OI + цена = новые деньги в тренде)."""
+    p = ROOT / "data" / "oi_prev.json"
+    try:
+        old = json.loads(p.read_text())
+    except (OSError, ValueError):
+        old = {}
+    now = time.time()
+    hrs = round((now - old.get("_ts", now)) / 3600, 1)
+    for sym, x in data["perps"].items():
+        o = (old.get(sym) or {}).get("oi")
+        if o and hrs >= 1:
+            x["oi_change_pct"] = round((x["open_interest_usd"] / o - 1) * 100, 1)
+            x["oi_change_hours"] = hrs
+    snap = {sym: {"oi": x["open_interest_usd"]} for sym, x in data["perps"].items() if x.get("open_interest_usd")}
+    snap["_ts"] = now
+    p.write_text(json.dumps(snap, separators=(",", ":")))
+
+
 def prev_summary(sig: list[dict]) -> dict | None:
     """Сжатый прошлый отчёт — память совета между прогонами."""
     files = sorted((ROOT / "data" / "reports").glob("*.json"))
@@ -89,6 +108,7 @@ def main():
         cfg["universe"]["always_include"] = sorted(set(cfg["universe"]["always_include"]) | extra)
     data = collect.collect_all(cfg)
     log(f"  монет: {len(data['markets'])}, свечи: {len(data['klines'])}, перпы: {len(data['perps'])}, новости: {len(data['news'])}")
+    oi_change(data)
     scr = quant.screen(data, cfg)
     ctx = quant.market_context(data, scr)
     ctx["now_kyiv"] = datetime.now(TZ).strftime("%Y-%m-%d %H:%M")
@@ -96,6 +116,7 @@ def main():
 
     changes = track.update(sig)
     st = track.stats(sig)
+    portfolio.SETUP_STATS.update({k: {"n": v["n"], "avg_r": v["avg_R"]} for k, v in (st.get("by_setup") or {}).items()})
 
     if args.no_llm:
         print(json.dumps({"context": ctx, "baskets": scr["baskets"], "sample": {k: scr["coins"][k] for k in list(scr["coins"])[:3]},

@@ -85,7 +85,8 @@ def apply(plan: list[dict], council: dict, coins: dict, cfg: dict, held: set | N
             why.append(f"R:R {rr:.1f} < {min_rr}")
         if stop_pct > r["max_stop_pct"].get(basket, 15) + 0.1:
             why.append(f"стоп {stop_pct:.1f}% слишком широкий для {basket}")
-        votes = count_votes(council["final_ideas"], sym, act)
+        sup = (council.get("support") or {}).get(f"{sym}|{act}") or {}
+        votes = sup.get("for") or count_votes(council["final_ideas"], sym, act)
         judge_conf = _num(p.get("confidence")) or 0
         conf = smooth_conf(judge_conf, council, votes, sym, act)
         p = {**p, "confidence": conf, "confidence_judge": judge_conf, "held": is_held}
@@ -104,6 +105,9 @@ def apply(plan: list[dict], council: dict, coins: dict, cfg: dict, held: set | N
             pos_pct = 100
         item = {**p, "symbol": sym, "entry": entry, "stop": stop, "targets": tps, "leverage": lev,
                 "rr": round(rr, 2), "stop_pct": round(stop_pct, 2), "votes_checked": votes,
+                "votes_against": sup.get("against") or [], "votes_authors": sup.get("authors") or votes, "lenses": sup.get("lenses") or [],
+                "setup": p.get("setup") or (sup.get("setups") or [None])[0],
+                "confluence": (p.get("confluence") or sup.get("confluence") or [])[:6],
                 "position_pct_of_deposit": round(min(pos_pct, 100 * lev), 1)}
         if why:
             rejected.append({**item, "reject": "; ".join(why)})

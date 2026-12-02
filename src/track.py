@@ -42,7 +42,9 @@ def add(sig: list[dict], plan: list[dict], pairs: dict, horizons: dict, report_i
             "confidence": p.get("confidence"), "votes": p["votes_checked"],
             "expires_ms": now + horizons.get(p["basket"], 10) * 24 * H,
             "valid_until_ms": kyiv_ms(p.get("valid_until")), "when": p.get("when"), "entry_mode": p.get("entry_mode"),
-            "trade_type": p.get("trade_type"), "quality": p.get("quality"), "hold_h": p.get("hold_h"), "hold_text": p.get("hold_text"),
+            "trade_type": p.get("trade_type"), "quality": p.get("quality"),
+            "setup": p.get("setup"), "confluence": p.get("confluence"), "votes_against": p.get("votes_against"),
+            "votes_authors": p.get("votes_authors"), "hold_h": p.get("hold_h"), "hold_text": p.get("hold_text"),
             "status": "pending" if pairs.get(p["symbol"]) else "untracked", "events": []})
 
 
@@ -176,11 +178,13 @@ def stats(sig: list[dict], days: int = 30) -> dict:
     def agg(rows):
         wins = sum(1 for r in rows if r["r"] > 0)
         return {"n": len(rows), "winrate%": round(wins / len(rows) * 100), "avg_R": round(sum(r["r"] for r in rows) / len(rows), 2)}
-    by_b, by_a = defaultdict(list), defaultdict(list)
+    by_b, by_a, by_s = defaultdict(list), defaultdict(list), defaultdict(list)
     for s in done:
         by_b[s["basket"]].append(s)
+        if s.get("setup"):
+            by_s[s["setup"]].append(s)
         for a in s["votes"]:
             by_a[a].append(s)
     return {"days": days, "all": agg(done), "by_basket": {k: agg(v) for k, v in by_b.items()},
-            "by_agent": {k: agg(v) for k, v in by_a.items()},
+            "by_agent": {k: agg(v) for k, v in by_a.items()}, "by_setup": {k: agg(v) for k, v in by_s.items()},
             "open": sum(1 for s in sig if s["status"] in ("pending", "active"))}

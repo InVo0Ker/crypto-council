@@ -17,7 +17,9 @@ OUT = ROOT / "site" / "data"
 TZ = ZoneInfo("Europe/Kyiv")
 HL = "https://api.hyperliquid.xyz/info"
 KEEP_IDEA = ("symbol", "basket", "action", "trade_type", "market", "entry", "stop", "targets", "leverage",
-             "horizon", "confidence", "thesis", "fundamentals", "risks", "invalidation")
+             "horizon", "confidence", "setup", "confluence", "thesis", "fundamentals", "risks", "invalidation")
+from .lenses import LENSES
+LENS_NAMES = {k: v[0] for k, v in LENSES.items()}
 J = dict(ensure_ascii=False, separators=(",", ":"), default=str)
 
 
@@ -31,6 +33,7 @@ def slim(r: dict) -> dict:
             "view": v.get("market_view"),
             "ideas": [{k: i.get(k) for k in KEEP_IDEA} for i in (c["final_ideas"].get(n) or v.get("ideas") or [])],
             "critique": r2.get("critique") or [], "changed_mind": r2.get("changed_mind"),
+            "lens": [LENS_NAMES.get(l, l) for l in (c.get("roles") or {}).get(n) or []],
         }
     j = {k: v for k, v in c["judge"].items() if k != "plan"}
     ts = int(datetime.strptime(r["id"], "%Y-%m-%d %H:%M").replace(tzinfo=TZ).timestamp() * 1000)

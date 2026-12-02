@@ -57,6 +57,11 @@ def trade_type(p) -> str:
     return t
 
 
+def setup_name(s) -> str:
+    from .lenses import SETUPS
+    return SETUPS.get(s, str(s or ""))
+
+
 def trade_label(p) -> str:
     mk = p.get("market") or ("futures" if p.get("action") == "short" or (p.get("leverage") or 1) > 1 else "spot")
     return f"{TTYPE[trade_type(p)]} · {'фьючерсы' if mk == 'futures' else 'спот'}"
@@ -116,14 +121,16 @@ def render(rep: dict) -> list[str]:
         mode = {"now": "сейчас", "limit": "лимитка", "trigger": "по триггеру"}.get(p.get("entry_mode"), "лимитка")
         m.append(f"• <b>{e(p['symbol'])}</b> {_ico(p['action'])} {e(_short(p))}{lev} · {mode} {fmt_px(min(p['entry']))}–{fmt_px(max(p['entry']))}\n"
                  f"   стоп {fmt_px(p['stop'])} · цели {' / '.join(fmt_px(t) for t in p['targets'][:2])} · R:R {p['rr']}\n"
-                 f"   заявка до {_dt(p.get('valid_until'))} · держим ≤ {e(p.get('hold_text'))} · {p.get('confidence')}% · {len(p['votes_checked'])}/{n_ag} ИИ · ⭐ качество {p.get('quality', '—')}")
+                 f"   заявка до {_dt(p.get('valid_until'))} · держим ≤ {e(p.get('hold_text'))} · {p.get('confidence')}% · {len(p['votes_checked'])}/{n_ag} ИИ · ⭐ качество {p.get('quality', '—')}"
+                 + (f"\n   📐 {e(setup_name(p.get('setup')))}" + (f" ✓ {e(_cut(' · '.join(p['confluence'][:3]), 110))}" if p.get("confluence") else "")
+                    if p.get("setup") else ""))
 
     canc = [x for x in (j.get("previous_review") or []) if x.get("was") != "trade" and x.get("status") == "отменена"]
     if canc:
         m += ["", "<b>✖️ ОТМЕНИЛИ ИДЕИ</b>"] + [f"• {e(x.get('symbol'))} — {e(_cut(x.get('reason'), 110))}" for x in canc[:4]]
 
     if near:
-        m += ["", "<b>⏳ НЕ ВЗЯЛИ</b> (не дотянули до качества 68)"]
+        m += ["", "<b>⏳ НЕ ВЗЯЛИ</b> (не прошли фильтры)"]
         m += [f"• {e(r['symbol'])} {_ico(r['action'])} качество {r.get('quality', '—')} — {e(_cut(r.get('reject'), 70))}" for r in near[:4]]
 
     wl = [w for w in (j.get("watchlist") or []) if w.get("level")]

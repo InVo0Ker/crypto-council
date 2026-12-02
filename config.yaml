@@ -29,27 +29,34 @@ agents:
     provider: claude_cli
     models: [sonnet]
     web: true                 # Claude сам ищет в интернете новости/фундаментал по монетам
+    lens: news                # специализация (см. src/lenses.py); каждый ИИ всё равно проверяет все стратегии
   - name: ChatGPT
     provider: codex_cli
     models: [default]
+    lens: smc
   # GPT-4.1 через GitHub Models отключён: эндпоинт отвечает "OK" вместо ответа модели (ноябрь 2026)
   - name: Gemini
     provider: gemini
     models: [gemini-3.8-flash, gemini-3.5-flash, gemini-flash-latest, gemini-3.1-flash-lite]
+    lens: trend
   - name: Nemotron
     provider: openrouter
     models: ["nvidia/nemotron-3-ultra-550b-a55b:free", "nvidia/nemotron-3.5-super-vl:free"]
+    lens: levels
   - name: ERNIE                # Baidu ERNIE 5.5
     provider: openrouter
     models: ["baidu/ernie-5.5-flash-preview:free", "google/gemma-4-31b-it:free"]
+    lens: breakout
   - name: GPT-OSS              # открытая модель OpenAI
     provider: groq
     models: [openai/gpt-oss-120b, openai/gpt-oss-20b]
     lite: true                 # у Groq лимит 8000 токенов/мин — даём сжатый пакет
+    lens: derivatives
   - name: Qwen                 # Alibaba Qwen 3.8
     provider: groq
     models: [qwen/qwen3.8-27b, openai/gpt-oss-20b]
     lite: true
+    lens: reversal
 
 # Судья — первый доступный. Claude сводит всё в итоговый план.
 judge:

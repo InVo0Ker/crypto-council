@@ -1,6 +1,8 @@
 """Индикаторы и скринер кандидатов по 4 корзинам. Все цифры считает код, не ИИ."""
 from __future__ import annotations
 
+from . import structure
+
 
 def ema(xs: list[float], n: int) -> list[float]:
     k, out = 2 / (n + 1), []
@@ -70,6 +72,8 @@ def coin_snapshot(sym: str, m: dict, kl: dict | None, perp: dict | None) -> dict
          "ch7d": round(m.get("price_change_percentage_7d_in_currency") or 0, 1),
          "ch30d": round(m.get("price_change_percentage_30d_in_currency") or 0, 1),
          "ath_dd": round(m.get("ath_change_percentage") or 0, 1)}
+    if kl and len(kl.get("1d") or []) < 40 or kl and len(kl.get("4h") or []) < 40:
+        kl = None  # новая монета: мало истории для индикаторов
     if kl:
         d, h4 = tf_stats(kl["1d"]), tf_stats(kl["4h"])
         px = kl["4h"][-1][4]
@@ -86,6 +90,9 @@ def coin_snapshot(sym: str, m: dict, kl: dict | None, perp: dict | None) -> dict
     if perp:
         s["perp"] = {"funding8h%": perp["funding_8h_pct"], "oi_m": round(perp["open_interest_usd"] / 1e6, 1),
                      "perp_vol_m": round(perp["perp_volume_24h_usd"] / 1e6, 1)}
+        if perp.get("oi_change_pct") is not None:
+            s["perp"]["oi_ch%"] = perp["oi_change_pct"]
+            s["perp"]["oi_ch_hours"] = perp["oi_change_hours"]
     return s
 
 
@@ -103,6 +110,12 @@ def _trend(px: float, t: dict) -> str:
     return "range"
 
 
+def _struct_score(tags: list[str]) -> float:
+    w = {"BOS": 3, "CHoCH": 3, "sweep": 3, "breakout": 2.5, "retest": 1.5, "fib golden": 2, "at support": 2,
+         "at resistance": 2, "squeeze": 1}
+    return sum(v for t in tags for k_, v in w.items() if k_ in t)
+
+
 def screen(data: dict, cfg: dict) -> dict:
     u, per = cfg["universe"], cfg["screener"]["per_basket"]
     snaps = {}
@@ -113,6 +126,24 @@ def screen(data: dict, cfg: dict) -> dict:
         if _is_stable(m):
             continue
         snaps[sym] = coin_snapshot(sym, m, data["klines"].get(data["pairs"].get(sym, "")), data["perps"].get(sym))
+
+    # структура рынка (SMC, зоны, Фибо, пробои) — для всех монет со свечами
+    struct, setups = {}, []
+    btc = snaps.get("BTC")
+    for sym, s in snaps.items():
+        kl = data["klines"].get(data["pairs"].get(sym, ""))
+        if not kl:
+            continue
+        try:
+            st = structure.analyze(kl, btc, s)
+        except Exception:
+            st = None
+        if st:
+            st["signals"] = structure.signals(st)
+            struct[sym] = st
+            sc = _struct_score(st["signals"])
+            if sc >= 4 and (s.get("vol24_m") or 0) >= 20:
+                setups.append((sc + min((s.get("vol24_m") or 0) / 500, 2), sym))
 
     spot, swing, fut_l, fut_s, early = [], [], [], [], []
     for sym, s in snaps.items():
@@ -158,9 +189,13 @@ def screen(data: dict, cfg: dict) -> dict:
 
     top = lambda xs, n=per: [s for _, s in sorted(xs, reverse=True)[:n]]
     baskets = {"spot_long": top(spot), "swing": top(swing),
-               "futures": top(fut_l, (per + 1) // 2) + top(fut_s, per // 2), "early_alts": top(early)}
+               "futures": top(fut_l, (per + 1) // 2) + top(fut_s, per // 2), "early_alts": top(early),
+               "structure_setups": top(setups, per + 2)}  # свежие события структуры: слом, вынос, пробой, зона
     chosen = set(u["always_include"]) | {s for b in baskets.values() for s in b}
     coins = {s: {k: v for k, v in snaps[s].items() if k != "_raw"} for s in chosen if s in snaps}
+    for s in coins:
+        if s in struct:
+            coins[s]["structure"] = struct[s]
     for b, syms in baskets.items():
         for s in syms:
             coins[s].setdefault("baskets", []).append(b)

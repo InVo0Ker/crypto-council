@@ -4,6 +4,8 @@
   35% уверенность совета (сглаженная) · 20% консенсус (доля ИИ «за») · 15% R:R
   20% тренд по направлению сделки (1D и 4H) · 10% ликвидность (объём за сутки)
 Минус за лонг альта в режиме risk-off.
+Плюс за совпадение стратегий (до +6 за стратегии ИИ «за», до +4 за подтверждения), минус 4 за каждого ИИ «против» (до −12),
+± до 6 по реальной статистике сетапа (от 5 закрытых сделок).
 
 Лимиты портфеля (config.yaml → portfolio):
   max_open — всего сделок (позиции + заявки), max_same_side — в одну сторону,
@@ -15,11 +17,16 @@ from __future__ import annotations
 TREND = {"up": 100, "range": 55, "down": 15}
 
 
+SETUP_STATS: dict = {}  # заполняет main: {setup: {"n": закрытых, "avg_r": средний R}}
+
+
 def quality(p: dict, coin: dict | None, n_agents: int, regime: str | None) -> int:
     coin = coin or {}
     conf = float(p.get("confidence") or 0)
-    votes = len(p.get("votes_checked") or p.get("votes") or [])
-    cons = 100 * votes / max(n_agents, 1)
+    # консенсус: нашёл сам — 1 голос, согласился в критике — 0.5 (согласиться легче, чем найти)
+    allv = len(p.get("votes_checked") or p.get("votes") or [])
+    auth = len(p.get("votes_authors") or []) if p.get("votes_authors") is not None else allv
+    cons = min(100, 100 * (auth + 0.5 * max(allv - auth, 0)) / max(n_agents, 1))
     rr = min(float(p.get("rr") or 0) / 3, 1) * 100
     d1, h4 = (coin.get("d1") or {}).get("trend"), (coin.get("h4") or {}).get("trend")
     t = [TREND.get(x, 55) for x in (d1, h4)]
@@ -31,6 +38,12 @@ def quality(p: dict, coin: dict | None, n_agents: int, regime: str | None) -> in
     q = 0.35 * conf + 0.20 * cons + 0.15 * rr + 0.20 * trend + 0.10 * liq
     if regime == "risk_off" and p.get("action") == "long" and p.get("symbol") not in ("BTC",):
         q -= 5
+    # совпадение стратегий: каждая независимая стратегия ИИ «за» и каждое подтверждение по данным — плюс
+    q += min(len(p.get("lenses") or []), 4) * 1.5 + min(len(p.get("confluence") or []), 4) * 1
+    q -= min(len(p.get("votes_against") or []), 3) * 4  # обоснованные возражения коллег — минус
+    st = SETUP_STATS.get(p.get("setup"))
+    if st and st["n"] >= 5:  # сетап сам себя показал на наших сделках
+        q += max(-6, min(6, st["avg_r"] * 6))
     return max(0, min(100, round(q)))
 
 

@@ -5,7 +5,7 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import llm
+from . import lenses, llm
 
 PROMPTS = Path(__file__).resolve().parent.parent / "prompts"
 
@@ -44,13 +44,17 @@ def build_lite(ctx: dict, scr: dict, news: list[dict], journal: dict | None) -> 
     head = {"now_kyiv": ctx.get("now_kyiv"), "fear_greed": (ctx.get("fear_greed") or {}).get("now"),
             "btc": {k: b.get(k) for k in ("price", "ch24", "ch7d", "ch30d")}, "btc_d1": b.get("d1"), "btc_h4": b.get("h4"),
             "btc_dominance": round(g.get("btc_dominance") or 0, 1)}
-    rows = ["symbol|price|ch24|ch7d|ch30d|rsi_d1|rsi_h4|trend_d1|trend_h4|atr%_h4|lo20_h4|hi20_h4|ema50_d1|funding8h%"]
+    rows = ["symbol|price|ch7d|ch30d|rsi_d1|rsi_h4|trend_d1|trend_h4|adx_d1|atr%_h4|support|resistance|fib618|funding8h%|oi_ch%|signals"]
     for s in scr["coins"].values():
-        d, h, p = s.get("d1") or {}, s.get("h4") or {}, s.get("perp") or {}
-        rows.append("|".join(str(x) for x in (s["symbol"], s.get("price"), s.get("ch24"), s.get("ch7d"), s.get("ch30d"),
-                    d.get("rsi"), h.get("rsi"), d.get("trend"), h.get("trend"), h.get("atr%"), h.get("lo20"), h.get("hi20"),
-                    d.get("ema50"), p.get("funding8h%"))))
-    parts = ["## РЫНОК\n" + j(head), "## КАНДИДАТЫ\n" + j(scr["baskets"]), "## МОНЕТЫ\n" + "\n".join(rows),
+        d, h, p, st = s.get("d1") or {}, s.get("h4") or {}, s.get("perp") or {}, s.get("structure") or {}
+        z = st.get("zones") or {}
+        lv = lambda xs: "/".join(f"{x['level']}x{x['touches']}" for x in xs or [])
+        rows.append("|".join(str(x) for x in (s["symbol"], s.get("price"), s.get("ch7d"), s.get("ch30d"),
+                    d.get("rsi"), h.get("rsi"), d.get("trend"), h.get("trend"), (st.get("adx_1d") or {}).get("adx"), h.get("atr%"),
+                    lv(z.get("support")), lv(z.get("resistance")), (st.get("fib_4h") or {}).get("r0.618"),
+                    p.get("funding8h%"), p.get("oi_ch%"), ",".join(st.get("signals") or []))))
+    parts = ["## РЫНОК\n" + j(head), "## КАНДИДАТЫ\n" + j(scr["baskets"]),
+             "## МОНЕТЫ (support/resistance: уровень x касаний; signals — свежие события структуры)\n" + "\n".join(rows),
              "## НОВОСТИ\n" + "\n".join(f"- {n['title']}" for n in news[:10])]
     if journal and journal["open_and_pending"]:
         parts.append("## НАШИ СДЕЛКИ\n" + j([{k: x.get(k) for k in ("symbol", "action", "status", "entry", "stop", "targets")}
@@ -86,7 +90,7 @@ def _run(agent: dict, system: str, user: str, log) -> dict | None:
 
 
 def _compact_ideas(ideas: list[dict]) -> list[dict]:
-    keys = ("symbol", "basket", "action", "entry", "stop", "targets", "leverage", "confidence", "thesis")
+    keys = ("symbol", "basket", "action", "setup", "confluence", "entry", "stop", "targets", "leverage", "confidence", "thesis")
     return [{k: i.get(k) for k in keys} for i in ideas or []]
 
 
@@ -95,10 +99,11 @@ def run_council(cfg: dict, package: str, log=print, lite: str | None = None) -> 
     agents = active_agents(cfg)
     if not agents:
         raise RuntimeError("Нет доступных агентов: установи claude CLI или добавь API-ключи в .env")
-    log(f"Раунд 1 — независимый анализ: {', '.join(a['name'] for a in agents)}")
-    sys1 = _prompt("analyst")
+    roles = lenses.assign(agents)
+    log("Раунд 1 — независимый анализ: " + ", ".join(f"{a['name']} [{'+'.join(roles[a['name']]) or 'общий'}]" for a in agents))
+    sys1 = lambda a: _prompt("analyst", setups=lenses.setups_text(), lens_block=lenses.block(roles[a["name"]]))
     with ThreadPoolExecutor(len(agents)) as ex:
-        r1 = dict(zip([a["name"] for a in agents], ex.map(lambda a: _run(a, sys1, pk(a), log), agents)))
+        r1 = dict(zip([a["name"] for a in agents], ex.map(lambda a: _run(a, sys1(a), pk(a), log), agents)))
     r1 = {k: v for k, v in r1.items() if v}
     if not r1:
         raise RuntimeError("Ни один агент не ответил — проверь авторизацию claude/codex и API-ключи")
@@ -113,18 +118,19 @@ def run_council(cfg: dict, package: str, log=print, lite: str | None = None) -> 
                 return None
             mine = {"market_view": r1[a["name"]].get("market_view"), "ideas": _compact_ideas(r1[a["name"]].get("ideas"))}
             small = bool(a.get("lite") and lite)
-            others = {n: ({"ideas": [{k: i.get(k) for k in ("symbol", "action", "entry", "stop", "targets", "confidence")}
+            others = {n: ({"ideas": [{k: i.get(k) for k in ("symbol", "action", "setup", "entry", "stop", "targets", "confidence")}
                                      for i in v.get("ideas") or []]} if small else
                           {"market_view": v.get("market_view"), "ideas": _compact_ideas(v.get("ideas"))})
                       for n, v in r1.items() if n != a["name"]}
             user = (pk(a) + "\n\n## ТВОЙ ОТВЕТ В РАУНДЕ 1\n" + json.dumps(mine, ensure_ascii=False)
                     + "\n\n## ОТВЕТЫ ДРУГИХ АНАЛИТИКОВ\n" + json.dumps(others, ensure_ascii=False))
-            return _run({**a, "web": False}, sys2, user, log)
+            return _run({**a, "web": False}, sys2 + "\n\n" + lenses.block(roles[a["name"]]), user, log)
         with ThreadPoolExecutor(len(agents)) as ex:
             r2 = dict(zip([a["name"] for a in agents], ex.map(crit, agents)))
         r2 = {k: v for k, v in r2.items() if v}
 
     final_ideas = {n: (r2.get(n, {}).get("revised_ideas") or r1[n].get("ideas") or []) for n in r1}
+    support = tally(final_ideas, r1, r2, roles)
     min_votes = min(max(cfg["risk"]["min_votes"], len(r1) // 2), len(r1))  # 4 ИИ → 2 голоса, 6 ИИ → 3
 
     log("Судья — итоговый план")
@@ -132,10 +138,13 @@ def run_council(cfg: dict, package: str, log=print, lite: str | None = None) -> 
         n: {"market_view": r1[n].get("market_view"), "regime": r1[n].get("market_regime"),
             "btc_bias": r1[n].get("btc_bias"), "final_ideas": final_ideas[n],
             "avoid": r1[n].get("avoid"), "watchlist": r1[n].get("watchlist"),
-            "critique": r2.get(n, {}).get("critique"), "endorse": r2.get(n, {}).get("endorse"),
-            "changed_mind": r2.get(n, {}).get("changed_mind")}
+            "specialization": roles.get(n), "changed_mind": r2.get(n, {}).get("changed_mind")}
         for n in r1}
-    user = package + "\n\n## МНЕНИЯ СОВЕТА\n" + json.dumps(council_dump, ensure_ascii=False)
+    votes_view = {k: {"нашли_сами": v["authors"], "за": v["for"], "против": v["against"], "поправить": v["adjust"], "сетапы": v["setups"],
+                      "подтверждения": v["confluence"][:8], "аргументы_против": v["objections"][:4]} for k, v in support.items()}
+    user = (package + "\n\n## МНЕНИЯ СОВЕТА\n" + json.dumps(council_dump, ensure_ascii=False)
+            + "\n\n## ГОЛОСОВАНИЕ СОВЕТА ПО КАЖДОЙ ИДЕЕ (посчитано кодом: автор + согласные в критике)\n"
+            + json.dumps(votes_view, ensure_ascii=False))
     sysj = _prompt("judge", min_votes=min_votes, min_rr=cfg["risk"]["min_rr"])
     judge, judge_name = None, None
     for j in cfg["judge"]:
@@ -148,4 +157,51 @@ def run_council(cfg: dict, package: str, log=print, lite: str | None = None) -> 
     if not judge:
         raise RuntimeError("Судья недоступен")
     return {"agents": list(r1), "round1": r1, "round2": r2, "final_ideas": final_ideas,
-            "judge": judge, "judge_model": judge_name, "min_votes": min_votes}
+            "judge": judge, "judge_model": judge_name, "min_votes": min_votes, "support": support, "roles": roles}
+
+
+def tally(final_ideas: dict, r1: dict, r2: dict, roles: dict) -> dict:
+    """Консенсус по каждой идее «МОНЕТА|направление»: кто предложил, кто согласился/против в критике, какие стратегии подтверждают."""
+    out = {}
+    up = lambda x: str(x or "").upper().strip()
+
+    def slot(sym, act):
+        return out.setdefault(f"{sym}|{act}", {"for": [], "authors": [], "against": [], "adjust": [], "setups": [], "confluence": [],
+                                              "objections": [], "lenses": []})
+    for n, ideas in final_ideas.items():
+        for i in ideas or []:
+            if i.get("action") not in ("long", "short"):
+                continue
+            s = slot(up(i.get("symbol")), i["action"])
+            if n not in s["for"]:
+                s["for"].append(n)
+                s["authors"].append(n)
+                s["lenses"] += [l for l in roles.get(n) or [] if l not in s["lenses"]]
+            if i.get("setup") and i["setup"] not in s["setups"]:
+                s["setups"].append(i["setup"])
+            for c in i.get("confluence") or []:
+                if isinstance(c, str) and c not in s["confluence"]:
+                    s["confluence"].append(c)
+    # авторы идей — чтобы понять направление, если критик его не указал
+    authors = {(n, up(i.get("symbol"))): i.get("action") for n, ideas in final_ideas.items() for i in ideas or []}
+    for critic, v in r2.items():
+        for c in v.get("critique") or []:
+            sym = up(c.get("symbol"))
+            act = c.get("action") or authors.get((c.get("agent"), sym))
+            key = f"{sym}|{act}"
+            if key not in out or critic in out[key]["for"]:
+                continue
+            s, verdict = out[key], c.get("verdict")
+            if verdict in ("agree", "adjust"):
+                s["for"].append(critic)
+                s["lenses"] += [l for l in roles.get(critic) or [] if l not in s["lenses"]]
+                if verdict == "adjust":
+                    s["adjust"].append(critic)
+                if c.get("comment") and verdict == "agree" and "нейтрал" not in str(c["comment"]).lower():
+                    s["confluence"].append(f"{critic}: {str(c['comment'])[:80]}")
+            elif verdict == "disagree" and critic not in s["against"]:
+                s["against"].append(critic)
+                s["objections"].append(f"{critic}: {str(c.get('comment') or '')[:100]}")
+    for s in out.values():  # кто и за, и против — считаем по последнему (финальным идеям автора)
+        s["against"] = [n for n in s["against"] if n not in s["for"]]
+    return out
