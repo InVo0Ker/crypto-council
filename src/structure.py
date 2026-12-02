@@ -185,8 +185,8 @@ def breakout(k, atr):
     w = [bbw(i) for i in range(n - 120, n)]
     pct = round(100 * sum(x < w[-1] for x in w) / len(w))
     rh, rl = max(r[2] for r in k[-21:-1]), min(r[3] for r in k[-21:-1])
-    va = sum(r[5] for r in k[-22:-2]) / 20
-    vx = round(k[-2][5] / va, 2) if va else 1  # последняя ЗАКРЫТАЯ свеча (текущая ещё формируется)
+    va = sum(r[5] for r in k[-21:-1]) / 20
+    vx = round(k[-1][5] / va, 2) if va else 1  # k — уже только закрытые свечи
     out = {"squeeze": pct <= 20, "bb_width_pctile": pct, "range20": [_p(rl), _p(rh)], "range_width%": round((rh / rl - 1) * 100, 1)}
     for i in range(n - 6, n):  # пробой за последние 6 свечей
         if k[i][4] > max(r[2] for r in k[i - 20:i]):
@@ -229,7 +229,8 @@ def adx(k, n=14):
 
 
 def analyze(kl: dict, btc: dict | None = None, snap: dict | None = None) -> dict | None:
-    k4, k1 = kl.get("4h") or [], kl.get("1d") or []
+    # только ЗАКРЫТЫЕ свечи: текущая ещё формируется, и её «слом» или «вынос» может исчезнуть к закрытию
+    k4, k1 = (kl.get("4h") or [])[:-1], (kl.get("1d") or [])[:-1]
     if len(k4) < 60 or len(k1) < 30:
         return None
     a4, a1 = _atr(k4), _atr(k1)
