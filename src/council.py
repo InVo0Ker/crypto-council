@@ -179,15 +179,21 @@ def tally(final_ideas: dict, r1: dict, r2: dict, roles: dict) -> dict:
                 s["lenses"] += [l for l in roles.get(n) or [] if l not in s["lenses"]]
             if i.get("setup") and i["setup"] not in s["setups"]:
                 s["setups"].append(i["setup"])
-            for c in i.get("confluence") or []:
+            conf = i.get("confluence")
+            for c in ([conf] if isinstance(conf, str) else conf if isinstance(conf, list) else []):
                 if isinstance(c, str) and c not in s["confluence"]:
                     s["confluence"].append(c)
     # авторы идей — чтобы понять направление, если критик его не указал
     authors = {(n, up(i.get("symbol"))): i.get("action") for n, ideas in final_ideas.items() for i in ideas or []}
     for critic, v in r2.items():
         for c in v.get("critique") or []:
+            if not isinstance(c, dict):
+                continue
             sym = up(c.get("symbol"))
-            act = c.get("action") or authors.get((c.get("agent"), sym))
+            act = c.get("action") if c.get("action") in ("long", "short") else authors.get((c.get("agent"), sym))
+            if act is None:  # критик не указал направление и имя автора не совпало — если по монете одна идея, она и есть
+                dirs = [a_ for a_ in ("long", "short") if f"{sym}|{a_}" in out]
+                act = dirs[0] if len(dirs) == 1 else None
             key = f"{sym}|{act}"
             if key not in out or critic in out[key]["for"]:
                 continue

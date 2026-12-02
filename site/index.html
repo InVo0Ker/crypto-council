@@ -376,7 +376,7 @@ function renderScreener(){
   const B=r.baskets||{},inB=s=>Object.keys(B).filter(b=>(B[b]||[]).includes(s));
   v.innerHTML=`<div class="trade"><div class="trade-h"><span class="sym" id="scs">BTC</span><span id="scstar"></span><button class="chipf" id="sctv">Мой TradingView ↗</button><span class="muted sm">нажми на монету в таблице</span><span class="sp"></span><div class="tf" id="sctf">${tfButtons("4h")}</div></div><div class="chart" id="scc"></div></div>
   <div class="filters"><input id="q" placeholder="Поиск монеты" value="${esc(flt)}">
-   ${[["","Все"],["spot_long","Спот"],["swing","Свинг"],["futures","Фьючерсы"],["early_alts","Ранние альты"]].map(([k,l])=>`<button class="chipf" data-b="${k}" aria-pressed="${bf===k}">${l}</button>`).join("")}</div>
+   ${[["","Все"],["spot_long","Спот"],["swing","Свинг"],["futures","Фьючерсы"],["early_alts","Ранние альты"],["structure_setups","Структура"]].map(([k,l])=>`<button class="chipf" data-b="${k}" aria-pressed="${bf===k}">${l}</button>`).join("")}</div>
   <div class="tbl"><table><thead><tr>${COLS.map(([k,l])=>`<th data-k="${k}">${l}${sortK===k?(sortD>0?" ↑":" ↓"):""}</th>`).join("")}</tr></thead><tbody id="tb"></tbody></table></div>`;
   const el=$("#scc"),o={sym:"BTC",tf:"4h"};$("#scstar").innerHTML=starBtn("BTC");$("#sctv").onclick=()=>openMyTV(o.sym);drawChart(el,o);tfSwitch($("#sctf"),el,o);
   const val=(s,k)=>({rsi1:s.d1?.rsi,rsi4:s.h4?.rsi,fund:s.perp?.["funding8h%"],tr:s.d1?.trend}[k]??s[k]);

@@ -41,6 +41,17 @@ def timing(items: list[dict], cfg: dict) -> None:
         p["hold_h"], p["hold_text"] = hold, _hold_text(hold)
 
 
+def as_list(x) -> list[str]:
+    """ИИ иногда присылают строку или объекты вместо списка строк."""
+    if not x:
+        return []
+    if isinstance(x, str):
+        return [x]
+    if isinstance(x, list):
+        return [v if isinstance(v, str) else " ".join(str(t) for t in v.values()) if isinstance(v, dict) else str(v) for v in x]
+    return [str(x)]
+
+
 def count_votes(final_ideas: dict, symbol: str, action: str) -> list[str]:
     return [n for n, ideas in final_ideas.items()
             if any(str(i.get("symbol", "")).upper() == symbol and i.get("action") == action for i in ideas)]
@@ -64,6 +75,10 @@ def apply(plan: list[dict], council: dict, coins: dict, cfg: dict, held: set | N
     for p in plan or []:
         sym = str(p.get("symbol", "")).upper()
         act, basket = p.get("action"), p.get("basket", "swing")
+        if basket not in ("spot_long", "swing", "futures", "early_alts"):  # ИИ мог вписать список кандидатов как корзину
+            tt = p.get("trade_type")
+            basket = "spot_long" if tt == "spot" or p.get("market") == "spot" and act == "long" else "futures" if tt in ("scalp", "intraday") or act == "short" else "swing"
+            p = {**p, "basket": basket}
         entry = [_num(x) for x in (p.get("entry") or [])][:2]
         stop, tps = _num(p.get("stop")), [t for t in (_num(x) for x in p.get("targets") or []) if t]
         why = []
@@ -106,8 +121,8 @@ def apply(plan: list[dict], council: dict, coins: dict, cfg: dict, held: set | N
         item = {**p, "symbol": sym, "entry": entry, "stop": stop, "targets": tps, "leverage": lev,
                 "rr": round(rr, 2), "stop_pct": round(stop_pct, 2), "votes_checked": votes,
                 "votes_against": sup.get("against") or [], "votes_authors": sup.get("authors") or votes, "lenses": sup.get("lenses") or [],
-                "setup": p.get("setup") or (sup.get("setups") or [None])[0],
-                "confluence": (p.get("confluence") or sup.get("confluence") or [])[:6],
+                "setup": str(p.get("setup") or (sup.get("setups") or [""])[0] or "").strip() or None,
+                "confluence": (as_list(p.get("confluence")) or as_list(sup.get("confluence")))[:6],
                 "position_pct_of_deposit": round(min(pos_pct, 100 * lev), 1)}
         if why:
             rejected.append({**item, "reject": "; ".join(why)})

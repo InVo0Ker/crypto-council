@@ -34,8 +34,8 @@ def pivots(k, n=3):
     return out
 
 
-def smc(k, piv, atr):
-    px, n = k[-1][4], len(k)
+def smc(k, piv, atr, px=None):
+    px, n = px or k[-1][4], len(k)
     hs = [p for p in piv if p[1] == "H"][-4:]
     ls = [p for p in piv if p[1] == "L"][-4:]
     out = {}
@@ -47,14 +47,12 @@ def smc(k, piv, atr):
         trend = "bull" if hh and hl else "bear" if not hh and not hl else None
         # слом структуры: закрытие за последним свинг-хаем / лоем
         lh, ll = hs[-1], ls[-1]
-        for i in range(max(lh[0], ll[0]) + 1, n):
-            c = k[i][4]
-            if c > lh[2] and i > lh[0]:
-                out["break"] = {"type": "BOS up" if trend == "bull" else "CHoCH up", "level": _p(lh[2]), "bars_ago": n - 1 - i}
-                break
-            if c < ll[2] and i > ll[0]:
-                out["break"] = {"type": "BOS down" if trend == "bear" else "CHoCH down", "level": _p(ll[2]), "bars_ago": n - 1 - i}
-                break
+        up_i = next((i for i in range(lh[0] + 1, n) if k[i][4] > lh[2]), None)
+        dn_i = next((i for i in range(ll[0] + 1, n) if k[i][4] < ll[2]), None)
+        if up_i is not None and (dn_i is None or up_i > dn_i):
+            out["break"] = {"type": "BOS up" if trend == "bull" else "CHoCH up", "level": _p(lh[2]), "bars_ago": n - 1 - up_i}
+        elif dn_i is not None:
+            out["break"] = {"type": "BOS down" if trend == "bear" else "CHoCH down", "level": _p(ll[2]), "bars_ago": n - 1 - dn_i}
     # вынос ликвидности за последние 3 свечи: тень за свинг-экстремумом, закрытие обратно
     for i in range(n - 3, n):
         hi, lo, c = k[i][2], k[i][3], k[i][4]
@@ -74,10 +72,11 @@ def smc(k, piv, atr):
         best = None
         for a in ps:
             cl = [b for b in ps if abs(b - a) <= tol]
-            if len(cl) >= 2 and ((side == "H" and a > px) or (side == "L" and a < px)):
-                d = abs(a - px)
+            m = sum(cl) / len(cl)
+            if len(cl) >= 2 and ((side == "H" and min(cl) > px) or (side == "L" and max(cl) < px)):  # весь кластер с нужной стороны
+                d = abs(m - px)
                 if best is None or d < best[0]:
-                    best = (d, sum(cl) / len(cl), len(cl))
+                    best = (d, m, len(cl))
         return {"level": _p(best[1]), "touches": best[2]} if best else None
     out["equal_highs_above"], out["equal_lows_below"] = eq("H"), eq("L")
     # незакрытые FVG (разрыв между свечой i-2 и i) за последние 40 свечей — ближайшие сверху и снизу
@@ -107,17 +106,18 @@ def smc(k, piv, atr):
     return {k_: v for k_, v in out.items() if v}
 
 
-def zones(k4, k1, piv4, piv1, atr4):
+def zones(k4, k1, piv4, piv1, atr4, px=None):
     """Зоны S/R: кластеры экстремумов 4h+1d ширина ±0.5 ATR(4h), сила = касания."""
-    px = k4[-1][4]
-    lv = sorted([p[2] for p in piv4[-40:]] + [p[2] for p in piv1[-30:]] * 2)  # дневные весят вдвое
+    px = px or k4[-1][4]
+    lv = sorted([(p[2], 1) for p in piv4[-40:]] + [(p[2], 2) for p in piv1[-30:]])  # дневной экстремум весит вдвое
     cl, w = [], 0.5 * atr4
-    for x in lv:
-        if cl and x - cl[-1][-1] <= w:
-            cl[-1].append(x)
+    for x, wt in lv:
+        if cl and x - sum(v for v, _ in cl[-1]) / len(cl[-1]) <= w:  # сравниваем с центром зоны, а не цепочкой
+            cl[-1].append((x, wt))
         else:
-            cl.append([x])
-    zs = [(sum(c) / len(c), len(c)) for c in cl if len(c) >= 2]
+            cl.append([(x, wt)])
+    # зона = минимум 2 касания или один дневной экстремум + касание; touches — реальное число касаний
+    zs = [(sum(v for v, _ in c) / len(c), len(c)) for c in cl if sum(wt for _, wt in c) >= 3 or len(c) >= 2]
     sup = sorted([z for z in zs if z[0] < px], key=lambda z: -z[0])[:2]
     res = sorted([z for z in zs if z[0] > px], key=lambda z: z[0])[:2]
     f = lambda z: {"level": _p(z[0]), "touches": z[1], "dist%": round((z[0] / px - 1) * 100, 1)}
@@ -149,9 +149,9 @@ def volume_profile(k, bars=120, bins=40):
     return {"poc": _p(mid(poc)), "vah": _p(lo + (b + 1) * step), "val": _p(lo + a * step)}
 
 
-def fib(k, piv, atr):
+def fib(k, piv, atr, px=None):
     """Последний крупный импульс (ход ≥ 4 ATR между экстремумами) и уровни Фибоначчи от него."""
-    px = k[-1][4]
+    px = px or k[-1][4]
     for i in range(len(piv) - 1, 0, -1):
         b = piv[i]
         for j in range(i - 1, max(-1, i - 8), -1):
@@ -171,7 +171,7 @@ def fib(k, piv, atr):
     return None
 
 
-def breakout(k, atr):
+def breakout(k, atr, px=None):
     c = [r[4] for r in k]
     n = len(k)
 
@@ -197,7 +197,8 @@ def breakout(k, atr):
     if b:
         lv, after = b["level"], k[n - 1 - b["bars_ago"]:]
         out["break"]["retest"] = any(abs((r[3] if b["dir"] == "up" else r[2]) - lv) <= 0.3 * atr for r in after[1:])
-        out["break"]["holding"] = (c[-1] > lv) if b["dir"] == "up" else (c[-1] < lv)
+        live = px or c[-1]
+        out["break"]["holding"] = (live > lv) if b["dir"] == "up" else (live < lv)
     out["vol_x_last_closed"] = vx
     return out
 
@@ -233,15 +234,16 @@ def analyze(kl: dict, btc: dict | None = None, snap: dict | None = None) -> dict
     k4, k1 = (kl.get("4h") or [])[:-1], (kl.get("1d") or [])[:-1]
     if len(k4) < 60 or len(k1) < 30:
         return None
+    px = kl["4h"][-1][4]  # живая цена: «выше/ниже цены» и расстояния считаем от неё
     a4, a1 = _atr(k4), _atr(k1)
     p4, p1 = pivots(k4, 3), pivots(k1, 3)
     out = {
-        "smc_4h": smc(k4, p4, a4),
-        "smc_1d": {k_: v for k_, v in smc(k1, p1, a1).items() if k_ in ("structure", "break", "sweep")},
-        "zones": zones(k4, k1, p4, p1, a4),
+        "smc_4h": smc(k4, p4, a4, px),
+        "smc_1d": {k_: v for k_, v in smc(k1, p1, a1, px).items() if k_ in ("structure", "break", "sweep")},
+        "zones": zones(k4, k1, p4, p1, a4, px),
         "vprofile_4h": volume_profile(k4),
-        "fib_4h": fib(k4, p4, a4),
-        "breakout_4h": breakout(k4, a4),
+        "fib_4h": fib(k4, p4, a4, px),
+        "breakout_4h": breakout(k4, a4, px),
         "adx_4h": adx(k4), "adx_1d": adx(k1),
     }
     if btc and snap and snap.get("symbol") != "BTC":
