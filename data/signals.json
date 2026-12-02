@@ -3,7 +3,7 @@
   "id": "2026-12-01 13:17-JUP-long",
   "report_id": "2026-12-01 13:17",
   "created_ms": 1796124615512,
-  "checked_ms": 1796234400000,
+  "checked_ms": 1796238000000,
   "symbol": "JUP",
   "pair": "JUPUSDT",
   "basket": "futures",
@@ -40,17 +40,17 @@
     "вход"
    ]
   ],
-  "last_px": 0.2388,
+  "last_px": 0.2374,
   "entry_px": 0.243,
   "entry_ms": 1796130000000,
   "exit_by_ms": 1796994000000,
-  "quality": 50
+  "quality": 57
  },
  {
   "id": "2026-12-01 13:17-NEAR-long",
   "report_id": "2026-12-01 13:17",
   "created_ms": 1796124615512,
-  "checked_ms": 1796234400000,
+  "checked_ms": 1796238000000,
   "symbol": "NEAR",
   "pair": "NEARUSDT",
   "basket": "spot_long",
@@ -86,8 +86,8 @@
     "вход"
    ]
   ],
-  "last_px": 3.098,
-  "quality": 56,
+  "last_px": 3.104,
+  "quality": 71,
   "entry_px": 3.05,
   "entry_ms": 1796176800000,
   "exit_by_ms": 1797040800000
@@ -140,7 +140,7 @@
   "id": "2026-12-01 20:03-JST-long",
   "report_id": "2026-12-01 20:03",
   "created_ms": 1796148180000,
-  "checked_ms": 1796234400000,
+  "checked_ms": 1796238000000,
   "symbol": "JST",
   "pair": "JSTUSDT",
   "basket": "spot_long",
@@ -164,15 +164,15 @@
   ],
   "expires_ms": 1800039606608,
   "valid_until_ms": 1796378400000,
-  "when": "Держать лимитки 0.147–0.153 (здоровый откат к h4 EMA50/lo20 внутри d1 аптренда); цена 0.162 выше зоны — ждать откат; снять, если нет входа к 4 дек 12:00",
+  "when": "Держать лимитки 0.147–0.153 (здоровый откат к фибо 0.618/lo20 внутри d1 аптренда); цена 0.158 выше зоны — ждать откат; снять, если нет входа к 4 дек 12:00",
   "entry_mode": "limit",
   "trade_type": "swing",
   "hold_h": 240,
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.15881,
-  "quality": 64
+  "last_px": 0.1584,
+  "quality": 75
  },
  {
   "id": "2026-12-01 20:03-STX-long",
@@ -349,7 +349,7 @@
   "id": "2026-12-02 08:03-SUI-short",
   "report_id": "2026-12-02 08:03",
   "created_ms": 1796193567788,
-  "checked_ms": 1796234400000,
+  "checked_ms": 1796238000000,
   "symbol": "SUI",
   "pair": "SUIUSDT",
   "basket": "futures",
@@ -372,15 +372,173 @@
    "Qwen"
   ],
   "expires_ms": 1796452767788,
-  "valid_until_ms": 1796236740000,
-  "when": "Выставить sell-лимитки 0.685–0.695 на отскок к h4 hi20 (0.6903); цена 0.669 — НЕ шортить у поддержки в рынок; снять, если нет входа к 3 дек 20:00",
+  "valid_until_ms": 1796277600000,
+  "when": "Держать sell-лимитки 0.685–0.695 на отскок к h4 hi20 0.6903; цена 0.670 у поддержки — НЕ шортить в рынок; снять, если нет входа к 3 дек 08:00",
   "entry_mode": "limit",
   "trade_type": "intraday",
-  "quality": 72,
+  "quality": 74,
   "hold_h": 24,
   "hold_text": "24 ч",
   "status": "pending",
   "events": [],
-  "last_px": 0.6689
+  "last_px": 0.6702
+ },
+ {
+  "id": "2026-12-02 20:03-AVAX-short",
+  "report_id": "2026-12-02 20:03",
+  "created_ms": 1796235445473,
+  "checked_ms": 1796235445473,
+  "symbol": "AVAX",
+  "pair": "AVAXUSDT",
+  "basket": "futures",
+  "action": "short",
+  "entry": [
+   6.58,
+   6.66
+  ],
+  "stop": 6.77,
+  "targets": [
+   6.3,
+   6.16,
+   5.98
+  ],
+  "rr": 2.13,
+  "confidence": 64,
+  "votes": [
+   "Claude",
+   "Gemini",
+   "Nemotron",
+   "GPT-OSS",
+   "ChatGPT"
+  ],
+  "expires_ms": 1796494645473,
+  "valid_until_ms": 1796407200000,
+  "when": "Выставить sell-лимитки 6.58–6.66 на отскок к фибо/EMA/сопротивлению 6.741; цена 6.49 — ждать отскок, не шортить в рынок; снять, если нет входа к 4 дек 20:00",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "quality": 85,
+  "setup": "trend_pullback",
+  "confluence": [
+   "откат к фибо 0.5–0.618 (6.563–6.624) + 0.786 (6.711)",
+   "сопротивление 6.741 (6 касаний)",
+   "h4 EMA20/50 6.52–6.58 как динамич. сопротивление",
+   "d1 ADX 33 / 4h ADX 26 обе -DI",
+   "консенсус 5/5, нет возражений"
+  ],
+  "votes_against": [],
+  "votes_authors": [
+   "Claude",
+   "Gemini",
+   "Nemotron",
+   "GPT-OSS"
+  ],
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": []
+ },
+ {
+  "id": "2026-12-02 20:03-ETH-short",
+  "report_id": "2026-12-02 20:03",
+  "created_ms": 1796235445473,
+  "checked_ms": 1796235445473,
+  "symbol": "ETH",
+  "pair": "ETHUSDT",
+  "basket": "futures",
+  "action": "short",
+  "entry": [
+   1713.0,
+   1725.0
+  ],
+  "stop": 1736.0,
+  "targets": [
+   1654.0,
+   1624.0,
+   1600.0
+  ],
+  "rr": 3.82,
+  "confidence": 69,
+  "votes": [
+   "Nemotron",
+   "Claude",
+   "ChatGPT",
+   "Gemini"
+  ],
+  "expires_ms": 1796494645473,
+  "valid_until_ms": 1796407200000,
+  "when": "Выставить sell-лимитки 1713–1725 на отскок к кластеру сопротивления; цена 1667 — ждать отскок к верху диапазона; снять, если нет входа к 4 дек 20:00",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "quality": 84,
+  "setup": "range_bounce",
+  "confluence": [
+   "сопротивление 1721 (6 касаний) + фибо 0.618 (1703)",
+   "d1 ADX 44.6 -DI, 4ч тренд down",
+   "h4 squeeze у верха диапазона 1603–1726",
+   "RS к BTC нейтральная/слабая",
+   "консенсус 4/4"
+  ],
+  "votes_against": [],
+  "votes_authors": [
+   "Nemotron"
+  ],
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": []
+ },
+ {
+  "id": "2026-12-02 20:03-QNT-long",
+  "report_id": "2026-12-02 20:03",
+  "created_ms": 1796235445473,
+  "checked_ms": 1796235445473,
+  "symbol": "QNT",
+  "pair": "QNTUSDT",
+  "basket": "spot_long",
+  "action": "long",
+  "entry": [
+   142.5,
+   144.5
+  ],
+  "stop": 140.0,
+  "targets": [
+   151.4,
+   158.1,
+   173.1
+  ],
+  "rr": 2.26,
+  "confidence": 72,
+  "votes": [
+   "Claude",
+   "Nemotron",
+   "ChatGPT",
+   "Gemini",
+   "GPT-OSS"
+  ],
+  "expires_ms": 1800123445473,
+  "valid_until_ms": 1796493600000,
+  "when": "Выставить спот-лимитки 142.5–144.5 на откат в зону спроса (OB/POC/фибо 0.618); цена 147 выше зоны — ждать откат, не гнаться; снять, если нет входа к 5 дек 20:00",
+  "entry_mode": "limit",
+  "trade_type": "position",
+  "quality": 68,
+  "setup": "smc_bos",
+  "confluence": [
+   "BOS up 4h (147.6)",
+   "бычий OB 141.7–144.1 + FVG 141.1–143.9",
+   "фибо 0.618 (144.7) + POC 4ч 143.7",
+   "поддержка 143.1 (5 касаний)",
+   "RS к BTC +3.2%/7д, консенсус 5/5"
+  ],
+  "votes_against": [
+   "Qwen"
+  ],
+  "votes_authors": [
+   "Claude",
+   "Nemotron"
+  ],
+  "hold_h": 1008,
+  "hold_text": "42 дн",
+  "status": "pending",
+  "events": []
  }
 ]
