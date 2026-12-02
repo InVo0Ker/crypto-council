@@ -46,7 +46,14 @@ jobs:
           echo "council=${{ (github.event_name == 'workflow_dispatch' && !inputs.site_only && inputs.mode != 'watch') || github.event.schedule == '3 6,18 * * *' || steps.watch.outputs.rerun == 'true' }}" >> "$GITHUB_OUTPUT"
           echo "fresh=${{ (github.event.schedule == '3 6,18 * * *' || inputs.mode == 'scheduled') && '--skip-if-fresh 3' || '' }}" >> "$GITHUB_OUTPUT"
       - if: ${{ steps.need.outputs.council == 'true' }}
-        run: npm i -g @anthropic-ai/claude-code
+        run: npm i -g @anthropic-ai/claude-code @openai/codex
+      - name: Вход в Codex по подписке ChatGPT
+        if: ${{ steps.need.outputs.council == 'true' }}
+        env: { CODEX_AUTH_JSON: "${{ secrets.CODEX_AUTH_JSON }}" }
+        run: |
+          if [ -n "$CODEX_AUTH_JSON" ]; then
+            mkdir -p ~/.codex && printf '%s' "$CODEX_AUTH_JSON" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
+          fi
       - name: Совет ИИ
         if: ${{ steps.need.outputs.council == 'true' }}
         run: python -m src.main ${{ steps.need.outputs.fresh }}
