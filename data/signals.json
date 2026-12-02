@@ -3,7 +3,7 @@
   "id": "2026-12-01 13:17-JUP-long",
   "report_id": "2026-12-01 13:17",
   "created_ms": 1796124615512,
-  "checked_ms": 1796191200000,
+  "checked_ms": 1796194800000,
   "symbol": "JUP",
   "pair": "JUPUSDT",
   "basket": "futures",
@@ -40,17 +40,17 @@
     "вход"
    ]
   ],
-  "last_px": 0.2419,
+  "last_px": 0.2409,
   "entry_px": 0.243,
   "entry_ms": 1796130000000,
   "exit_by_ms": 1796994000000,
-  "quality": 59
+  "quality": 50
  },
  {
   "id": "2026-12-01 13:17-NEAR-long",
   "report_id": "2026-12-01 13:17",
   "created_ms": 1796124615512,
-  "checked_ms": 1796191200000,
+  "checked_ms": 1796194800000,
   "symbol": "NEAR",
   "pair": "NEARUSDT",
   "basket": "spot_long",
@@ -86,8 +86,8 @@
     "вход"
    ]
   ],
-  "last_px": 3.119,
-  "quality": 65,
+  "last_px": 3.108,
+  "quality": 56,
   "entry_px": 3.05,
   "entry_ms": 1796176800000,
   "exit_by_ms": 1797040800000
@@ -140,7 +140,7 @@
   "id": "2026-12-01 20:03-JST-long",
   "report_id": "2026-12-01 20:03",
   "created_ms": 1796148180000,
-  "checked_ms": 1796191200000,
+  "checked_ms": 1796194800000,
   "symbol": "JST",
   "pair": "JSTUSDT",
   "basket": "spot_long",
@@ -164,15 +164,15 @@
   ],
   "expires_ms": 1800039606608,
   "valid_until_ms": 1796378400000,
-  "when": "Держать лимитки 0.147–0.153 (здоровый откат −10.9% к h4 EMA50/lo20 внутри d1 аптренда); цена 0.155 чуть выше зоны; снять, если нет входа к 4 дек 12:00",
+  "when": "Держать лимитки 0.147–0.153 (здоровый откат к h4 EMA50/lo20 внутри d1 аптренда); цена 0.162 выше зоны — ждать откат; снять, если нет входа к 4 дек 12:00",
   "entry_mode": "limit",
   "trade_type": "swing",
   "hold_h": 240,
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.16261,
-  "quality": 70
+  "last_px": 0.16195,
+  "quality": 64
  },
  {
   "id": "2026-12-01 20:03-STX-long",
@@ -222,7 +222,7 @@
   "id": "2026-12-01 20:03-HBAR-short",
   "report_id": "2026-12-01 20:03",
   "created_ms": 1796148180000,
-  "checked_ms": 1796191200000,
+  "checked_ms": 1796194800000,
   "symbol": "HBAR",
   "pair": "HBARUSDT",
   "basket": "futures",
@@ -250,10 +250,17 @@
   "trade_type": "intraday",
   "hold_h": 24,
   "hold_text": "24 ч",
-  "status": "pending",
-  "events": [],
-  "last_px": 0.05105,
-  "quality": 77
+  "status": "cancelled",
+  "events": [
+   [
+    1796193567788,
+    "отменена советом"
+   ]
+  ],
+  "last_px": 0.05073,
+  "quality": 77,
+  "closed_ms": 1796193567788,
+  "cancel_reason": "Срок заявки истекает сегодня 09:00, цена 0.05073 так и не отскочила к зоне 0.0520–0.0526 (отскока к h4 EMA20/50 не было) — снимаем."
  },
  {
   "id": "2026-12-01 21:07-XMR-short",
@@ -292,7 +299,7 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "quality": 74
+  "quality": 65
  },
  {
   "id": "2026-12-01 21:07-INJ-long",
@@ -337,5 +344,42 @@
   "quality": 65,
   "closed_ms": 1796155625322,
   "cancel_reason": "Снимаем ради качества портфеля: портфель полный (5 сделок, у каждой качество ≥ 69); качество заявки 65."
+ },
+ {
+  "id": "2026-12-02 08:03-SUI-short",
+  "report_id": "2026-12-02 08:03",
+  "created_ms": 1796193567788,
+  "checked_ms": 1796193567788,
+  "symbol": "SUI",
+  "pair": "SUIUSDT",
+  "basket": "futures",
+  "action": "short",
+  "entry": [
+   0.685,
+   0.695
+  ],
+  "stop": 0.705,
+  "targets": [
+   0.636,
+   0.6,
+   0.588
+  ],
+  "rr": 3.6,
+  "confidence": 62,
+  "votes": [
+   "Gemini",
+   "Nemotron",
+   "Qwen"
+  ],
+  "expires_ms": 1796452767788,
+  "valid_until_ms": 1796236740000,
+  "when": "Выставить sell-лимитки 0.685–0.695 на отскок к h4 hi20 (0.6903); цена 0.669 — НЕ шортить у поддержки в рынок; снять, если нет входа к 3 дек 20:00",
+  "entry_mode": "limit",
+  "trade_type": "intraday",
+  "quality": 72,
+  "hold_h": 24,
+  "hold_text": "24 ч",
+  "status": "pending",
+  "events": []
  }
 ]
