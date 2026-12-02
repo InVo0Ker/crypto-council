@@ -3,7 +3,7 @@
   "id": "2026-12-01 13:17-JUP-long",
   "report_id": "2026-12-01 13:17",
   "created_ms": 1796124615512,
-  "checked_ms": 1796180400000,
+  "checked_ms": 1796184000000,
   "symbol": "JUP",
   "pair": "JUPUSDT",
   "basket": "futures",
@@ -40,7 +40,7 @@
     "вход"
    ]
   ],
-  "last_px": 0.238,
+  "last_px": 0.2374,
   "entry_px": 0.243,
   "entry_ms": 1796130000000,
   "exit_by_ms": 1796994000000,
@@ -50,7 +50,7 @@
   "id": "2026-12-01 13:17-NEAR-long",
   "report_id": "2026-12-01 13:17",
   "created_ms": 1796124615512,
-  "checked_ms": 1796180400000,
+  "checked_ms": 1796184000000,
   "symbol": "NEAR",
   "pair": "NEARUSDT",
   "basket": "spot_long",
@@ -86,7 +86,7 @@
     "вход"
    ]
   ],
-  "last_px": 3.109,
+  "last_px": 3.097,
   "quality": 65,
   "entry_px": 3.05,
   "entry_ms": 1796176800000,
@@ -140,7 +140,7 @@
   "id": "2026-12-01 20:03-JST-long",
   "report_id": "2026-12-01 20:03",
   "created_ms": 1796148180000,
-  "checked_ms": 1796180400000,
+  "checked_ms": 1796184000000,
   "symbol": "JST",
   "pair": "JSTUSDT",
   "basket": "spot_long",
@@ -171,7 +171,7 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.15898,
+  "last_px": 0.16078,
   "quality": 70
  },
  {
@@ -222,7 +222,7 @@
   "id": "2026-12-01 20:03-HBAR-short",
   "report_id": "2026-12-01 20:03",
   "created_ms": 1796148180000,
-  "checked_ms": 1796180400000,
+  "checked_ms": 1796184000000,
   "symbol": "HBAR",
   "pair": "HBARUSDT",
   "basket": "futures",
@@ -252,7 +252,7 @@
   "hold_text": "24 ч",
   "status": "pending",
   "events": [],
-  "last_px": 0.05115,
+  "last_px": 0.05108,
   "quality": 77
  },
  {
