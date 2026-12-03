@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 from datetime import datetime
 from pathlib import Path
@@ -47,9 +48,9 @@ def render(b: dict, rerun: bool, reasons: list[str]) -> str:
     """b: now / change / closed / skip / plan — списки готовых строк."""
     out = [f"<b>⏰ СТОРОЖ · {datetime.now(TZ):%d.%m %H:%M}</b>"]
     # Сработал триггер: если совет перепроверяет — пока не входим, иначе входим по плану. Одно чёткое действие.
-    now_title = "⏳ ТРИГГЕР СРАБОТАЛ — ПОКА НЕ ВХОДИ" if rerun else "🟢 ЗАХОДИМ СЕЙЧАС"
-    now_note = ("   ⏳ <b>Жди отчёт совета (~10 мин).</b> Монета в «✅ Входим» — заходи по уровням отчёта. Нет её там или «отменена» — не заходи."
-                if rerun else "   ✅ <b>Входи по этим уровням</b> — условие совета выполнено. Стоп ставь сразу.")
+    # Триггер уже проверен кодом (R:R от текущей цены, стоп, фильтр BTC) и записан в журнал — действие одно: входить.
+    now_title = "🟢 ЗАХОДИМ СЕЙЧАС"
+    now_note = "   ✅ <b>Входи по этим уровням</b> — условие выполнено и проверено. Стоп ставь сразу."
     sec = [("now", now_title), ("change", "✏️ МЕНЯЕМ В СДЕЛКАХ"), ("closed", "🏁 ЗАКРЫТО"),
            ("skip", "⛔ НЕ ЗАХОДИМ"), ("plan", "📋 ВСЕ СДЕЛКИ СЕЙЧАС")]
     for k, title in sec:
@@ -59,6 +60,66 @@ def render(b: dict, rerun: bool, reasons: list[str]) -> str:
     if rerun:
         out += ["", f"⚡ <b>Совет пересобирает план</b> ({e('; '.join(reasons))}). Новый отчёт придёт через ~10 минут."]
     return "\n".join(out)
+
+
+def _num(t: str) -> float | None:
+    t = t.strip().rstrip(".,")
+    t = t.replace(",", "") if re.fullmatch(r"\d{1,3}(,\d{3})+(\.\d+)?", t) else t.replace(",", ".")
+    try:
+        return float(t)
+    except ValueError:
+        return None
+
+
+def _levels(w: dict) -> tuple[float | None, list[float]]:
+    """Стоп и цели триггера: из полей stop/targets, иначе из текста «then» («стоп 0.082, цели 0.09/0.093»)."""
+    try:
+        stop = float(w["stop"])
+    except (KeyError, TypeError, ValueError):
+        m = re.search(r"стоп\s*([\d.,]+)", str(w.get("then") or ""))
+        stop = _num(m.group(1)) if m else None
+    tg = []
+    for x in w.get("targets") or []:
+        try:
+            tg.append(float(x))
+        except (TypeError, ValueError):
+            pass
+    if not tg:
+        m = re.search(r"цел[иья]?\s*([\d.,/ →–-]+)", str(w.get("then") or ""))
+        tg = [v for v in (_num(x) for x in re.split(r"[/ →–-]+", m.group(1)) if x.strip(" ,")) if v] if m else []
+    return stop, tg
+
+
+def check_trigger(w: dict, sym: str, px: float, rep: dict, cfg: dict) -> tuple[dict | None, str]:
+    """Проверка сработавшего триггера по фактической цене: те же правила, что для сделок совета.
+    Возвращает (сделка для журнала | None, причина отказа)."""
+    from . import risk
+    act = w.get("action")
+    stop, tg = _levels(w)
+    if act not in ("long", "short") or not stop or not tg:
+        return None, "у триггера нет стопа или целей"
+    sign = 1 if act == "long" else -1
+    tg = [t for t in tg if sign * (t - px) > 0]
+    if sign * (px - stop) <= 0:
+        return None, f"цена {fp(px)} уже за стопом {fp(stop)}"
+    if not tg:
+        return None, f"цена {fp(px)} уже прошла все цели — поздно"
+    r, rr = cfg["risk"], abs(tg[0] - px) / abs(px - stop)
+    if rr < r["min_rr"] - 0.05:
+        return None, f"от текущей цены {fp(px)} прибыль/риск {rr:.1f} < {r['min_rr']} (стоп {fp(stop)}, цель {fp(tg[0])}) — поезд ушёл"
+    stop_pct = abs(px - stop) / px * 100
+    row = next((t for t in rep.get("table") or [] if t.get("symbol") == sym), {})
+    atr4 = (row.get("h4") or {}).get("atr%")
+    k = risk.min_stop_atr({"trade_type": "swing"}, r)
+    off = {k_ for k_, v in (rep.get("filters") or {}).items() if not v.get("on", True)}
+    if atr4 and stop_pct < k * atr4 - 0.05 and "stop_atr" not in off:
+        return None, f"стоп {stop_pct:.1f}% в шуме (меньше {k}×ATR 4h = {k * atr4:.1f}%)"
+    bf = (rep.get("context") or {}).get("btc_filter") or {}
+    if bf.get("block") == act and sym != "BTC":
+        return None, bf.get("why") or "фильтр BTC"
+    if stop_pct > r["max_stop_pct"].get("swing", 12) + 0.1:
+        return None, f"стоп {stop_pct:.1f}% слишком широкий"
+    return {"stop": stop, "targets": tg, "rr": round(rr, 2), "stop_pct": round(stop_pct, 2)}, ""
 
 
 def _state() -> dict:
@@ -74,6 +135,8 @@ def main():
         log("Нет отчётов"); return
     rep = json.loads(files[-1].read_text())
     rep_ms = track.kyiv_ms(rep["id"]) or now
+    import yaml
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text())
     b = {"now": [], "change": [], "closed": [], "skip": [], "plan": []}
     reasons = []
 
@@ -131,10 +194,29 @@ def main():
         hit = next((k for k in ks if (k[4] >= lvl if d == "above" else k[4] <= lvl)), None)
         if hit:
             st["alerted"].append(key)
-            reasons.append(f"триггер {sym}")
-            b["now"].append(f"<b>{e(sym)}</b> {SIDE.get(w.get('action'), '')} — <b>сработал триггер</b>: часовая свеча закрылась "
-                            f"{'выше' if d == 'above' else 'ниже'} {fp(lvl)} (цена {fp(hit[4])}).\n"
-                            f"   👉 {e(cut(w.get('then') or w.get('trigger'), 260))}")
+            px = ks[-1][4]  # проверяем по последней закрытой свече, а не по свече срабатывания
+            act = w.get("action")
+            ok, why = check_trigger(w, sym, px, rep, cfg)
+            cond = f"часовая свеча закрылась {'выше' if d == 'above' else 'ниже'} {fp(lvl)}"
+            if not ok:
+                b["skip"].append(f"<b>{e(sym)}</b> {SIDE.get(act, '')} — триггер сработал ({cond}), но <b>не заходим</b>: {e(why)}.")
+                continue
+            if any(s["symbol"] == sym and s["action"] == act and s["status"] in ("pending", "active") for s in sig):
+                continue
+            hold = (cfg.get("timing") or {}).get("max_hold_h", {}).get("swing", 240)
+            t_in = ks[-1][0] + H
+            sig.append({"id": f"{rep['id']}-{sym}-{act}-trg", "report_id": rep["id"], "created_ms": t_in, "checked_ms": t_in,
+                        "symbol": sym, "pair": track.pair_of(sym, px), "basket": "futures" if act == "short" else "swing",
+                        "action": act, "entry": [px, px], "stop": ok["stop"], "targets": ok["targets"], "rr": ok["rr"],
+                        "confidence": None, "votes": [], "expires_ms": t_in + hold * H, "valid_until_ms": None,
+                        "when": f"Триггер: {w.get('trigger') or cond}", "entry_mode": "trigger", "trade_type": "swing",
+                        "setup": w.get("setup"), "hold_h": hold, "hold_text": f"{round(hold / 24)} дн", "source": "trigger",
+                        "status": "active", "entry_px": px, "entry_ms": t_in, "exit_by_ms": t_in + hold * H,
+                        "events": [[t_in, "вход"]]})
+            track.save(sig)
+            b["now"].append(f"<b>{e(sym)}</b> {SIDE.get(act, '')} — <b>сработал триггер</b>: {cond}. Цена сейчас <b>{fp(px)}</b>.\n"
+                            f"   Вход ~{fp(px)} · стоп <b>{fp(ok['stop'])}</b> ({ok['stop_pct']}%) · цели {_tg(ok)} · R:R {ok['rr']}\n"
+                            f"   Записано в журнал и на сайт.")
 
     # 3) сводка: что запланировано и что открыто (только если есть что сообщить)
     for s in sig:

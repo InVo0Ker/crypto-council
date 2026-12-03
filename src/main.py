@@ -134,6 +134,18 @@ def main():
     log(f"Пакет данных для ИИ: {len(package)} символов")
     lite = council.build_lite(ctx, scr, data["news"], journal_summary(sig))
     c = council.run_council(cfg, package, log, lite)
+    wl_ok = []
+    for w in c["judge"].get("watchlist") or []:  # триггер, уже выполненный на текущей цене, ложный — сработал бы сразу
+        px, d = (scr["coins"].get(str(w.get("symbol", "")).upper()) or {}).get("price"), w.get("direction")
+        try:
+            lvl = float(w.get("level"))
+        except (TypeError, ValueError):
+            lvl = None
+        if px and lvl and (d == "above" and px >= lvl or d == "below" and px <= lvl):
+            log(f"  watchlist {w.get('symbol')}: условие «{d} {lvl}» уже выполнено (цена {px}) — убрано")
+            continue
+        wl_ok.append(w)
+    c["judge"]["watchlist"] = wl_ok
     held = {(s["symbol"], s["action"]) for s in sig if s["status"] in ("pending", "active")}
     plan, rejected = risk.apply(c["judge"].get("plan"), c, scr["coins"], cfg, held, off)
     risk.timing(plan + rejected, cfg)

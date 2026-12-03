@@ -23,6 +23,17 @@ def kyiv_ms(s) -> int | None:
         return None
 
 
+def pair_of(sym: str, px: float | None = None) -> str:
+    """Источник свечей для учёта: живая пара Binance с похожей ценой, иначе Hyperliquid."""
+    try:
+        k = klines(f"{sym}USDT", "1h", 1)
+        if k and time.time() * 1000 - k[-1][0] < 3 * H and (not px or abs(k[-1][4] / px - 1) < 0.15):
+            return f"{sym}USDT"
+    except Exception:
+        pass
+    return f"HL:{sym}"
+
+
 def load() -> list[dict]:
     return json.loads(FILE.read_text()) if FILE.exists() else []
 
