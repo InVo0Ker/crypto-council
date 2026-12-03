@@ -12,7 +12,7 @@ from datetime import datetime
 from pathlib import Path
 
 from . import deliver, track
-from .collect import klines
+from .collect import klines, klines_sym
 from .main import TZ, load_env, log
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -125,7 +125,7 @@ def main():
             b["skip"].append(f"<b>{e(sym)}</b> — условие «{e(cut(w.get('trigger'), 90))}» не выполнилось до {_t(until)}. Не заходим, снято с наблюдения.")
             continue
         try:
-            ks = [k for k in klines(f"{sym}USDT", "1h", 200, start_ms=rep_ms) if k[0] + H <= now]  # только закрытые свечи
+            ks = [k for k in klines_sym(sym, "1h", 200, start_ms=rep_ms, ref=lvl) if k[0] + H <= now]  # только закрытые свечи
         except Exception:
             continue
         hit = next((k for k in ks if (k[4] >= lvl if d == "above" else k[4] <= lvl)), None)

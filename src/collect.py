@@ -86,13 +86,35 @@ def binance_symbols() -> dict[str, float]:
     return {r["symbol"]: float(r["price"]) for r in rows}
 
 
+IV_MS = {"15m": 900_000, "1h": 3600_000, "4h": 14_400_000, "1d": 86_400_000}
+
+
 def klines(pair: str, interval: str, limit: int = 220, start_ms: int | None = None) -> list[list]:
-    """[open_time, open, high, low, close, volume] как float."""
+    """[open_time, open, high, low, close, volume(USD)] как float. pair "HL:XXX" — свечи перпа Hyperliquid
+    (для монет без живой пары на Binance), иначе спот Binance."""
+    if pair.startswith("HL:"):
+        start = start_ms or int(time.time() * 1000) - limit * IV_MS[interval]
+        r = _client.post(HL, json={"type": "candleSnapshot", "req": {"coin": pair[3:], "interval": interval, "startTime": start}})
+        r.raise_for_status()
+        return [[x["t"], float(x["o"]), float(x["h"]), float(x["l"]), float(x["c"]), float(x["v"]) * float(x["c"])]
+                for x in r.json()][-limit:]
     params = {"symbol": pair, "interval": interval, "limit": limit}
     if start_ms:
         params["startTime"] = start_ms
     rows = _get(f"{BINANCE}/klines", params)
     return [[r[0], float(r[1]), float(r[2]), float(r[3]), float(r[4]), float(r[7])] for r in rows]
+
+
+def klines_sym(sym: str, interval: str, limit: int, start_ms: int | None = None, ref: float | None = None) -> list[list]:
+    """Свечи по тикеру: Binance, если пара живая и цена похожа на ref; иначе Hyperliquid."""
+    for pair in (f"{sym}USDT", f"HL:{sym}"):
+        try:
+            ks = klines(pair, interval, limit, start_ms)
+        except Exception:
+            continue
+        if ks and time.time() * 1000 - ks[-1][0] < 3 * IV_MS[interval] and (not ref or abs(ks[-1][4] / ref - 1) < 0.3):
+            return ks
+    return []
 
 
 def klines_many(pairs: list[str]) -> dict[str, dict]:
@@ -175,6 +197,15 @@ def collect_all(cfg: dict) -> dict:
         bp, cp = avail.get(m["symbol"].upper() + "USDT"), m.get("current_price")
         return bool(bp and cp and abs(bp / cp - 1) < 0.15)
     pairs = {m["symbol"].upper(): m["symbol"].upper() + "USDT" for m in markets if same(m)}
+    try:  # нет на Binance → Hyperliquid, если цена совпадает с CoinGecko (под тем же тикером бывает другой актив)
+        mids = _client.post(HL, json={"type": "allMids"}).json()
+        for m in markets:
+            sym, cp = m["symbol"].upper(), m.get("current_price")
+            hp = mids.get(sym)
+            if sym not in pairs and hp and cp and abs(float(hp) / cp - 1) < 0.05:
+                pairs[sym] = "HL:" + sym
+    except Exception:
+        pass
     return {
         "ts": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "global": coingecko_global(),
