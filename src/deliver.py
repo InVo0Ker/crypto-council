@@ -103,6 +103,14 @@ def render(rep: dict) -> list[str]:
         m.append(f"⚡ Внеплановый: {e(rep['reason'])}")
     m += ["", f"🧭 <b>Коротко:</b> {e(_cut(j.get('headline'), 220))}"]
 
+    bf = ctx.get("btc_filter") or {}
+    if bf.get("block"):
+        m += ["", f"🛡 <b>Фильтр BTC:</b> {e(bf['why'])}."]
+        hit = [d for d in jr if d.get("action") == bf["block"] and d.get("symbol") != "BTC"]
+        act = [d for d in hit if d.get("was") == "active"]
+        if act:
+            m.append(f"⚠️ Открыты против BTC: {e(', '.join(d['symbol'] for d in act))} — стоп не двигать дальше; если BTC продолжит {'падать' if bf['block'] == 'long' else 'расти'}, перевести в безубыток или зафиксировать часть.")
+
     if jr:
         WAS = {"pending": "заявка", "active": "в позиции"}
         DEC = {"в силе": "✔️ держим", "изменена": "✏️ меняем", "отменена": "✖️ снять заявку", "закрыть": "🔒 закрыть по рынку"}

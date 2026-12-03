@@ -112,6 +112,7 @@ def main():
     scr = quant.screen(data, cfg)
     ctx = quant.market_context(data, scr)
     ctx["now_kyiv"] = datetime.now(TZ).strftime("%Y-%m-%d %H:%M")
+    ctx["btc_filter"] = risk.btc_filter(scr["coins"])
     log(f"  кандидаты: {json.dumps(scr['baskets'], ensure_ascii=False)}")
 
     changes = track.update(sig)

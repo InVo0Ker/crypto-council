@@ -52,6 +52,25 @@ def as_list(x) -> list[str]:
     return [str(x)]
 
 
+def btc_filter(coins: dict) -> dict:
+    """Фильтр рынка по BTC: альты ходят за биткоином, поэтому против его тренда новые сделки по альтам не открываем.
+    Медвежий BTC: 4h тренд вниз ИЛИ (дневка вниз и 4h не вверх) → блок новых лонгов альтов. Бычий — зеркально для шортов."""
+    b = coins.get("BTC") or {}
+    d, h = (b.get("d1") or {}).get("trend"), (b.get("h4") or {}).get("trend")
+    if not d or not h:
+        return {"block": None, "why": "нет данных BTC"}
+    if h == "down" or (d == "down" and h != "up"):
+        return {"block": "long", "why": f"BTC против лонгов (дневка {d}, 4h {h}) — новые лонги альтов не открываем"}
+    if h == "up" or (d == "up" and h != "down"):
+        return {"block": "short", "why": f"BTC против шортов (дневка {d}, 4h {h}) — новые шорты альтов не открываем"}
+    return {"block": None, "why": f"BTC нейтрален (дневка {d}, 4h {h})"}
+
+
+def min_stop_atr(p: dict, r: dict) -> float:
+    from .deliver import trade_type
+    return (r.get("min_stop_atr") or {}).get(trade_type(p), 1.2)
+
+
 def count_votes(final_ideas: dict, symbol: str, action: str) -> list[str]:
     return [n for n, ideas in final_ideas.items()
             if any(str(i.get("symbol", "")).upper() == symbol and i.get("action") == action for i in ideas)]
@@ -72,6 +91,7 @@ def apply(plan: list[dict], council: dict, coins: dict, cfg: dict, held: set | N
     """held — (symbol, action) уже одобренных сделок из журнала: для них мягкие пороги удержания."""
     r, held = cfg["risk"], held or set()
     ok, rejected = [], []
+    bf = btc_filter(coins)
     for p in plan or []:
         sym = str(p.get("symbol", "")).upper()
         act, basket = p.get("action"), p.get("basket", "swing")
@@ -100,6 +120,12 @@ def apply(plan: list[dict], council: dict, coins: dict, cfg: dict, held: set | N
             why.append(f"R:R {rr:.1f} < {min_rr}")
         if stop_pct > r["max_stop_pct"].get(basket, 15) + 0.1:
             why.append(f"стоп {stop_pct:.1f}% слишком широкий для {basket}")
+        atr4 = _num(((coins.get(sym) or {}).get("h4") or {}).get("atr%"))
+        k_atr = min_stop_atr(p, r)
+        if atr4 and not is_held and stop_pct < k_atr * atr4 - 0.05:
+            why.append(f"стоп {stop_pct:.1f}% в шуме: меньше {k_atr}×ATR 4h ({k_atr * atr4:.1f}%)")
+        if bf["block"] == act and sym != "BTC" and not is_held:
+            why.append(bf["why"])
         sup = (council.get("support") or {}).get(f"{sym}|{act}") or {}
         votes = sup.get("for") or count_votes(council["final_ideas"], sym, act)
         judge_conf = _num(p.get("confidence")) or 0

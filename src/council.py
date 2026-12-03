@@ -43,7 +43,7 @@ def build_lite(ctx: dict, scr: dict, news: list[dict], journal: dict | None) -> 
     b, g = ctx.get("btc") or {}, ctx.get("global") or {}
     head = {"now_kyiv": ctx.get("now_kyiv"), "fear_greed": (ctx.get("fear_greed") or {}).get("now"),
             "btc": {k: b.get(k) for k in ("price", "ch24", "ch7d", "ch30d")}, "btc_d1": b.get("d1"), "btc_h4": b.get("h4"),
-            "btc_dominance": round(g.get("btc_dominance") or 0, 1)}
+            "btc_dominance": round(g.get("btc_dominance") or 0, 1), "btc_filter": (ctx.get("btc_filter") or {}).get("why")}
     rows = ["symbol|price|ch7d|ch30d|rsi_d1|rsi_h4|trend_d1|trend_h4|adx_d1|atr%_h4|support|resistance|fib618|funding8h%|oi_ch%|signals"]
     for s in scr["coins"].values():
         d, h, p, st = s.get("d1") or {}, s.get("h4") or {}, s.get("perp") or {}, s.get("structure") or {}

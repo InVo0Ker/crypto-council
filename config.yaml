@@ -19,6 +19,7 @@ risk:
   max_stop_pct: {spot_long: 25, swing: 12, futures: 6, early_alts: 30}
   min_votes: 2
   hold_min_confidence: 50    # уже одобренная сделка остаётся, пока уверенность не ниже (вход — от min_confidence)
+  min_stop_atr: {scalp: 0.7, intraday: 1.0, swing: 1.2, position: 1.5, spot: 1.5}  # стоп не уже N×ATR 4h (иначе выбьет шумом)
   hold_min_rr: 1.8           # и R:R не ниже (вход — от min_rr)               # сколько агентов должно поддержать идею (уменьшается, если агентов меньше)
 
 # Агенты совета. Используются только доступные (есть ключ / установлен CLI).
