@@ -1,0 +1,14 @@
+{
+ "btc": {
+  "on": true,
+  "n": 0,
+  "avg_R": null,
+  "ts": 1796301436
+ },
+ "stop_atr": {
+  "on": true,
+  "n": 0,
+  "avg_R": null,
+  "ts": 1796301436
+ }
+}
