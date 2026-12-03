@@ -47,7 +47,7 @@ def _candles(sym: str) -> list | None:
     """4h свечи ~80 дней: Binance, иначе Hyperliquid. [t, o, h, l, c]."""
     try:
         ks = klines(f"{sym}USDT", "4h", 480)
-        if ks:
+        if ks and datetime.now().timestamp() * 1000 - ks[-1][0] < 12 * 3600_000:  # снятая с торгов пара отдаёт старые свечи
             return [k[:5] for k in ks]
     except Exception:
         pass

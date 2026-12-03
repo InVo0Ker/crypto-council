@@ -80,9 +80,10 @@ def fear_greed() -> dict:
         return {}
 
 
-def binance_symbols() -> set[str]:
+def binance_symbols() -> dict[str, float]:
+    """Пара → цена. В списке есть и снятые с торгов пары с замороженной ценой — их отсекаем сверкой с CoinGecko."""
     rows = _get(f"{BINANCE}/ticker/price")
-    return {r["symbol"] for r in rows}
+    return {r["symbol"]: float(r["price"]) for r in rows}
 
 
 def klines(pair: str, interval: str, limit: int = 220, start_ms: int | None = None) -> list[list]:
@@ -97,7 +98,10 @@ def klines(pair: str, interval: str, limit: int = 220, start_ms: int | None = No
 def klines_many(pairs: list[str]) -> dict[str, dict]:
     def one(p):
         try:
-            return p, {"1d": klines(p, "1d", 220), "4h": klines(p, "4h", 200)}
+            k = {"1d": klines(p, "1d", 220), "4h": klines(p, "4h", 200)}
+            if not k["4h"] or time.time() * 1000 - k["4h"][-1][0] > 12 * 3600_000:
+                return p, None  # свечи не обновляются — пара снята с торгов
+            return p, k
         except Exception:
             return p, None
     with ThreadPoolExecutor(8) as ex:
@@ -167,8 +171,10 @@ def collect_all(cfg: dict) -> dict:
     excl = set(u["exclude"])
     markets = [m for m in coingecko_markets(u["top_n"]) if m["symbol"].upper() not in excl]
     avail = binance_symbols()
-    pairs = {m["symbol"].upper(): m["symbol"].upper() + "USDT" for m in markets
-             if m["symbol"].upper() + "USDT" in avail}
+    def same(m):  # пара торгуется и это тот же актив: цена Binance в пределах 15% от CoinGecko
+        bp, cp = avail.get(m["symbol"].upper() + "USDT"), m.get("current_price")
+        return bool(bp and cp and abs(bp / cp - 1) < 0.15)
+    pairs = {m["symbol"].upper(): m["symbol"].upper() + "USDT" for m in markets if same(m)}
     return {
         "ts": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "global": coingecko_global(),

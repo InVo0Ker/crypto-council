@@ -70,6 +70,9 @@ main{padding:20px 0 40px}
 .trade-b{display:grid;grid-template-columns:minmax(0,1fr) 300px}
 .chart{height:380px;position:relative;background:var(--chart-bg)}
 .chart .src{position:absolute;left:10px;top:8px;z-index:3;font-size:11px;color:var(--chart-text);pointer-events:none}
+.chart .pos{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.chart .pos i{position:absolute;display:block}
+.chart .pos b{position:absolute;font:600 11px/16px Inter,sans-serif;color:#fff;padding:1px 6px;border-radius:3px;white-space:nowrap}
 .chart .nod{height:100%;display:grid;place-items:center;color:var(--muted)}
 .side{border-left:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:14px}
 .lv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin:0}
@@ -192,22 +195,23 @@ let R=null,SIG=[],META={},charts=[];
 /* ---------- Графики: TradingView Lightweight Charts ---------- */
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const TZO=-new Date().getTimezoneOffset()*60, TFMS={"15m":9e5,"1h":36e5,"4h":144e5,"1d":864e5}, cache={};
-async function candles(sym,tf){
+async function candles(sym,tf,ref){ // ref — ожидаемая цена: источник с чужим активом под тем же тикером отбрасываем
   const k=sym+tf; if(cache[k])return cache[k];
+  const sane=d=>!ref||Math.abs(d.rows.at(-1)[4]/ref-1)<0.5;
   const live=async()=>{const r=await fetch(`https://data-api.binance.vision/api/v3/klines?symbol=${sym}USDT&interval=${tf}&limit=500`,{signal:AbortSignal.timeout(6000)});
-    if(!r.ok)throw 0;const j=await r.json();if(!j.length)throw 0;return {src:"Binance · live",rows:j.map(x=>[x[0],+x[1],+x[2],+x[3],+x[4]])}};
+    if(!r.ok)throw 0;const j=await r.json();if(!j.length||Date.now()-j.at(-1)[0]>3*TFMS[tf])throw 0;return {src:"Binance · live",rows:j.map(x=>[x[0],+x[1],+x[2],+x[3],+x[4]])}};
   const hl=async()=>{const r=await fetch("https://api.hyperliquid.xyz/info",{method:"POST",headers:{"content-type":"application/json"},signal:AbortSignal.timeout(6000),
       body:JSON.stringify({type:"candleSnapshot",req:{coin:sym,interval:tf,startTime:Date.now()-500*TFMS[tf]}})});
     const j=await r.json();if(!Array.isArray(j)||!j.length)throw 0;return {src:"Hyperliquid · live",rows:j.map(x=>[x.t,+x.o,+x.h,+x.l,+x.c])}};
   const snap=async()=>{const r=await fetch(`data/candles/${sym}.json`);if(!r.ok)throw 0;return {src:"снимок · 4h",rows:await r.json()}};
-  for(const f of [live,hl,snap]){try{return cache[k]=await f()}catch(e){}}
+  for(const f of [live,hl,snap]){try{const d=await f();if(sane(d))return cache[k]=d}catch(e){}}
   return null;
 }
 const prec=p=>p>=1000?1:p>=100?2:p>=1?3:p>=0.01?5:7;
 async function drawChart(el,o){ // o: {sym,tf,entry,stop,targets,markers:[{t,text,kind}],from,to}
   if(el._ch){try{el._ch.remove()}catch(e){};charts=charts.filter(c=>c!==el._ch);el._ch=null}
   el.innerHTML='<div class="src">загрузка…</div>';
-  const d=await candles(o.sym,o.tf);
+  const d=await candles(o.sym,o.tf,o.entry?(lo(o.entry)+hi(o.entry))/2:null);
   if(!d||!window.LightweightCharts){el.innerHTML=`<div class="nod">Нет свечей для ${esc(o.sym)}</div>`;return}
   el.innerHTML=`<div class="src">${esc(o.sym)}/USDT · ${o.tf.toUpperCase()} · ${d.src}</div>`;
   const ch=LightweightCharts.createChart(el,{autoSize:true,
@@ -221,10 +225,12 @@ async function drawChart(el,o){ // o: {sym,tf,entry,stop,targets,markers:[{t,tex
   s.setData(rows);
   const p=prec(rows.at(-1).close);s.applyOptions({priceFormat:{type:"price",precision:p,minMove:+(10**-p).toFixed(p)}});
   const L=(price,color,title,style=0,w=1)=>price!=null&&s.createPriceLine({price:+price,color,lineWidth:w,lineStyle:style,axisLabelVisible:true,title});
-  if(o.entry){L(hi(o.entry),ac,"вход",2);L(lo(o.entry),ac,"вход",2)}
-  L(o.stop,dn,"стоп",0,2);
-  (o.targets||[]).forEach((t,i)=>L(t,up,"цель "+(i+1),i?2:0,i?1:2));
+  const bx=!!(o.entry&&o.stop&&o.targets?.length); // с блоком позиции подписи на линиях не нужны — они в блоке
+  if(o.entry){L(hi(o.entry),ac,bx?"":"вход",2);L(lo(o.entry),ac,bx?"":"вход",2)}
+  L(o.stop,dn,bx?"":"стоп",0,bx?1:2);
+  (o.targets||[]).forEach((t,i)=>L(t,up,bx?"":"цель "+(i+1),2,1));
   const tsec=ms=>Math.floor(ms/1000)+TZO;
+  if(o.entry&&o.stop&&o.targets?.length)posBox(el,ch,s,rows,o,tsec);
   if(o.markers?.length){
     const snapT=t=>{let b=null;for(const r of rows){if(r.time<=t)b=r.time;else break}return b};
     const K={signal:["belowBar",ac,"arrowUp"],sigS:["aboveBar",ac,"arrowDown"],in:["belowBar",ac,"circle"],tp:["aboveBar",up,"circle"],stop:["belowBar",dn,"circle"]};
@@ -232,6 +238,44 @@ async function drawChart(el,o){ // o: {sym,tf,entry,stop,targets,markers:[{t,tex
   }
   if(o.from&&tsec(o.from)>rows[0].time)ch.timeScale().setVisibleRange({from:tsec(o.from),to:o.to?Math.min(tsec(o.to),rows.at(-1).time):rows.at(-1).time});
   else ch.timeScale().setVisibleLogicalRange({from:rows.length-130,to:rows.length+5});
+  if(bx&&!o.to){const r=ch.timeScale().getVisibleLogicalRange();if(r)ch.timeScale().setVisibleLogicalRange({from:r.from,to:Math.max(r.to,rows.length-1)+14})}
+}
+/* Блок позиции как в TradingView: зелёный — от входа до целей, красный — до стопа, тёмная заливка — пройденный путь */
+function posBox(el,ch,s,rows,o,tsec){
+  const T=o.targets.map(Number),S=+o.stop,E=o.entryPx!=null?+o.entryPx:(lo(o.entry)+hi(o.entry))/2;
+  const long=o.long!=null?o.long:T[0]>E,up=css("--up"),dn=css("--down");
+  const lv=[S,E,T[0],T[1]].filter(x=>x!=null&&isFinite(x));
+  s.applyOptions({autoscaleInfoProvider:f=>{const r=f();if(!r)return r;
+    return {...r,priceRange:{minValue:Math.min(r.priceRange.minValue,...lv),maxValue:Math.max(r.priceRange.maxValue,...lv)}}}});
+  const n=rows.length-1,bar=n?rows[n].time-rows[n-1].time:3600;
+  const idx=t=>{if(t<=rows[0].time)return 0;if(t>=rows[n].time)return n+(t-rows[n].time)/bar;
+    const i=rows.findIndex(r=>r.time>t);return i-1+(t-rows[i-1].time)/(rows[i].time-rows[i-1].time)};
+  const i0=o.boxFrom?idx(tsec(o.boxFrom)):n,i1=o.boxTo?idx(tsec(o.boxTo)):Math.max(n+20,i0+30);
+  const ia=o.entryAt?idx(tsec(o.entryAt)):null,ib=o.exitAt?idx(tsec(o.exitAt)):n,P=o.exitPx!=null?+o.exitPx:o.live?rows[n].close:null;
+  const pct=x=>((x/E-1)*100*(long?1:-1)).toFixed(1),rr=x=>(Math.abs(x-E)/Math.abs(E-S)).toFixed(1);
+  const box=document.createElement("div");box.className="pos";el.appendChild(box);
+  const draw=()=>{const ts=ch.timeScale(),W=ch.paneSize().width,y=p=>s.priceToCoordinate(p),X=i=>{const a=Math.floor(i),xa=ts.logicalToCoordinate(a);return xa==null?null:xa+(i-a)*ts.options().barSpacing};
+    let x0=X(i0),x1=X(i1);if(x0==null||x1==null){box.innerHTML="";return}
+    x0=Math.max(0,x0);x1=Math.min(W,x1);if(x1-x0<2){box.innerHTML="";return}
+    const r=(a,b,c,al,xa=x0,xb=x1)=>{const ya=y(a),yb=y(b);if(ya==null||yb==null)return"";
+      return `<i style="left:${xa}px;width:${xb-xa}px;top:${Math.min(ya,yb)}px;height:${Math.max(1,Math.abs(ya-yb))}px;background:${c}${al}"></i>`};
+    const H=ch.paneSize().height,cl=v=>Math.max(2,Math.min(H-20,v));
+    const nar=x1-x0<260,ew=el.clientWidth,at=()=>nar?`right:${ew-x1+3}px`:`left:${x0+4}px`;
+    const lab=(p,c,t,top)=>{const v=y(p);return v==null?"":`<b style="${at()};top:${cl(top?v-19:v+3)}px;background:${c}">${t}</b>`};
+    const TN=i=>nar?`Ц${i}`:`Цель ${i}:`;
+    let h=r(E,T[0],up,"38")+(T.length>1?r(T[0],T.at(-1),up,"1c"):"")+r(E,S,dn,"38");
+    if(ia!=null&&P!=null){const xa=Math.max(x0,X(ia)??x0),xb=Math.min(x1,X(ib)??x1);if(xb>xa)h+=r(E,P,(P-E)*(long?1:-1)>=0?up:dn,"66",xa,xb)}
+    T.slice(1).forEach(t=>{const v=y(t);if(v!=null)h+=`<i style="left:${x0}px;width:${x1-x0}px;top:${v}px;height:1px;background:${up}"></i>`});
+    const ye=y(E);if(ye!=null)h+=`<i style="left:${x0}px;width:${x1-x0}px;top:${ye}px;height:1px;background:var(--chart-text)"></i>`;
+    const tUp=long,ft=T.at(-1);
+    h+=lab(T[0],up,`${TN(1)} ${fmt(T[0])} (+${pct(T[0])}%) · ${rr(T[0])}R`,tUp);
+    if(T.length>1)h+=lab(ft,up,`${TN(T.length)} ${fmt(ft)} (+${pct(ft)}%) · ${rr(ft)}R`,tUp);
+    h+=lab(S,dn,`${nar?"Стоп":"Стоп:"} ${fmt(S)} (${pct(S)}%)`,!tUp);
+    const near=v=>Math.abs(y(P)-y(v))<20;
+    if(P!=null&&ia!=null&&!(o.exitPx!=null&&(near(S)||near(T[0]))))h+=`<b style="${nar?at():`left:${Math.max(x0,Math.min(x1,X(ib)??x1)-150)}px`};top:${cl(y(P)-9)}px;background:${(P-E)*(long?1:-1)>=0?up:dn}">${o.exitPx!=null?"Выход":"Сейчас"}: ${pct(P)>0?"+":""}${pct(P)}% · ${((P-E)/(E-S)).toFixed(2)}R</b>`;
+    box.innerHTML=h};
+  draw();requestAnimationFrame(draw);setTimeout(draw,300);
+  ch.timeScale().subscribeVisibleLogicalRangeChange(draw);ch.subscribeCrosshairMove(draw);new ResizeObserver(draw).observe(el);
 }
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);drawChart(e.target,e.target._o)}}),{rootMargin:"200px"});
 const lazyChart=(el,o)=>{el._o=o;io.observe(el)};
@@ -279,7 +323,7 @@ function tradeCard(p,{rejected=false,agents=[],ts}={}){
   </article>`;
   return {html,mount:root=>{
     const el=$("#"+id,root),o={sym:p.symbol,tf,entry:p.entry,stop:p.stop,targets:p.targets,
-      markers:ts?[{t:ts,text:"сигнал",kind:long?"signal":"sigS"}]:[]};
+      markers:ts?[{t:ts,text:"сигнал",kind:long?"signal":"sigS"}]:[],long,boxFrom:ts||null};
     lazyChart(el,o);tfSwitch($(`.tf[data-for="${id}"]`,root),el,o);
   }};
 }
@@ -341,7 +385,10 @@ function renderToday(){
       slot.innerHTML=`<div class="trade"><div class="trade-h"><b>${esc(s.symbol)}</b>${starBtn(s.symbol)}<button class="chipf" data-open="${esc(s.symbol)}">Мой TradingView ↗</button><span class="muted sm">стрелка — сигнал, кружки — вход и выход</span><span class="sp"></span><div class="tf">${tfButtons("4h")}</div></div><div class="chart"></div>${s.when?`<p class="how" style="padding:10px 16px;margin:0">⏰ ${esc(s.when)}</p>`:""}</div>`;
       const el=$(".chart",slot),o={sym:s.symbol,tf:"4h",entry:s.entry,stop:s.stop,targets:s.targets,
         markers:[{t:s.created_ms,text:"сигнал",kind:s.action!=="short"?"signal":"sigS"},...(s.events||[]).map(e=>({t:e[0],text:e[1],kind:K[e[1]]||"in"}))],
-        from:s.created_ms-30*TFMS["4h"],to:s.closed_ms?s.closed_ms+20*TFMS["4h"]:null};
+        from:s.created_ms-30*TFMS["4h"],to:s.closed_ms?s.closed_ms+20*TFMS["4h"]:null,
+        long:s.action!=="short",entryPx:s.entry_px,entryAt:s.entry_ms,live:s.status==="active",
+        exitPx:s.closed_ms&&s.entry_px?exitPx(s):null,exitAt:s.closed_ms&&s.entry_px?s.closed_ms:null,
+        boxFrom:s.entry_ms||s.created_ms,boxTo:s.closed_ms||(s.status==="pending"?s.valid_until_ms:s.exit_by_ms)};
       drawChart(el,o);tfSwitch($(".tf",slot),el,o);
     }});
 }
