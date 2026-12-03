@@ -52,13 +52,15 @@ def as_list(x) -> list[str]:
     return [str(x)]
 
 
-def btc_filter(coins: dict) -> dict:
+def btc_filter(coins: dict, off: bool = False) -> dict:
     """Фильтр рынка по BTC: альты ходят за биткоином, поэтому против его тренда новые сделки по альтам не открываем.
     Медвежий BTC: 4h тренд вниз ИЛИ (дневка вниз и 4h не вверх) → блок новых лонгов альтов. Бычий — зеркально для шортов."""
     b = coins.get("BTC") or {}
     d, h = (b.get("d1") or {}).get("trend"), (b.get("h4") or {}).get("trend")
     if not d or not h:
         return {"block": None, "why": "нет данных BTC"}
+    if off:
+        return {"block": None, "why": f"фильтр BTC выключен автоматически: по теневому учёту отсеянные сделки были в плюсе (дневка {d}, 4h {h})"}
     if h == "down" or (d == "down" and h != "up"):
         return {"block": "long", "why": f"BTC против лонгов (дневка {d}, 4h {h}) — новые лонги альтов не открываем"}
     if h == "up" or (d == "up" and h != "down"):
@@ -87,11 +89,14 @@ def smooth_conf(judge_conf, council: dict, voters: list[str], symbol: str, actio
     return round((judge_conf + med) / 2)
 
 
-def apply(plan: list[dict], council: dict, coins: dict, cfg: dict, held: set | None = None) -> tuple[list[dict], list[dict]]:
-    """held — (symbol, action) уже одобренных сделок из журнала: для них мягкие пороги удержания."""
+def apply(plan: list[dict], council: dict, coins: dict, cfg: dict, held: set | None = None,
+          off: set | None = None) -> tuple[list[dict], list[dict]]:
+    """held — (symbol, action) уже одобренных сделок из журнала: для них мягкие пороги удержания.
+    off — фильтры, выключенные теневым учётом ("btc", "stop_atr"): сделку берём, но помечаем filter_bypass."""
+    off = off or set()
     r, held = cfg["risk"], held or set()
     ok, rejected = [], []
-    bf = btc_filter(coins)
+    bf = btc_filter(coins)  # всегда считаем: при выключенном фильтре помечаем обход
     for p in plan or []:
         sym = str(p.get("symbol", "")).upper()
         act, basket = p.get("action"), p.get("basket", "swing")
@@ -101,7 +106,7 @@ def apply(plan: list[dict], council: dict, coins: dict, cfg: dict, held: set | N
             p = {**p, "basket": basket}
         entry = [_num(x) for x in (p.get("entry") or [])][:2]
         stop, tps = _num(p.get("stop")), [t for t in (_num(x) for x in p.get("targets") or []) if t]
-        why = []
+        why, flt = [], []  # flt — отсевы жёсткими фильтрами (код, текст): их ведём в теневом учёте
         if act not in ("long", "short") or not entry or None in entry or not stop or not tps:
             rejected.append({**p, "reject": "неполные уровни"}); continue
         mid = sum(entry) / len(entry)
@@ -123,9 +128,9 @@ def apply(plan: list[dict], council: dict, coins: dict, cfg: dict, held: set | N
         atr4 = _num(((coins.get(sym) or {}).get("h4") or {}).get("atr%"))
         k_atr = min_stop_atr(p, r)
         if atr4 and not is_held and stop_pct < k_atr * atr4 - 0.05:
-            why.append(f"стоп {stop_pct:.1f}% в шуме: меньше {k_atr}×ATR 4h ({k_atr * atr4:.1f}%)")
+            flt.append(("stop_atr", f"стоп {stop_pct:.1f}% в шуме: меньше {k_atr}×ATR 4h ({k_atr * atr4:.1f}%)"))
         if bf["block"] == act and sym != "BTC" and not is_held:
-            why.append(bf["why"])
+            flt.append(("btc", bf["why"]))
         sup = (council.get("support") or {}).get(f"{sym}|{act}") or {}
         votes = sup.get("for") or count_votes(council["final_ideas"], sym, act)
         judge_conf = _num(p.get("confidence")) or 0
@@ -150,8 +155,14 @@ def apply(plan: list[dict], council: dict, coins: dict, cfg: dict, held: set | N
                 "setup": str(p.get("setup") or (sup.get("setups") or [""])[0] or "").strip() or None,
                 "confluence": (as_list(p.get("confluence")) or as_list(sup.get("confluence")))[:6],
                 "position_pct_of_deposit": round(min(pos_pct, 100 * lev), 1)}
-        if why:
-            rejected.append({**item, "reject": "; ".join(why)})
+        hard = [(c, t) for c, t in flt if c not in off]
+        bypass = [c for c, _ in flt if c in off]
+        if bypass:
+            item["filter_bypass"] = bypass
+        if why or hard:
+            # теневая сделка: всё остальное в порядке, отсеял только фильтр
+            rejected.append({**item, "reject": "; ".join(why + [t for _, t in hard]),
+                             "filtered_by": [c for c, _ in hard] or None, "shadow": bool(hard) and not why})
         else:
             ok.append(item)
     ok.sort(key=lambda x: (-(len(x["votes_checked"])), -(_num(x.get("confidence")) or 0)))

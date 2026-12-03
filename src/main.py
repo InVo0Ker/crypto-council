@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
-from . import collect, council, deliver, portfolio, quant, risk, track
+from . import collect, council, deliver, portfolio, quant, risk, shadow, track
 
 ROOT = Path(__file__).resolve().parent.parent
 TZ = ZoneInfo("Europe/Kyiv")
@@ -112,7 +112,12 @@ def main():
     scr = quant.screen(data, cfg)
     ctx = quant.market_context(data, scr)
     ctx["now_kyiv"] = datetime.now(TZ).strftime("%Y-%m-%d %H:%M")
-    ctx["btc_filter"] = risk.btc_filter(scr["coins"])
+    sh = shadow.load()
+    track.update(sh)
+    filters = shadow.evaluate(sig, sh, cfg)
+    off = {k for k, v in filters.items() if not v["on"]}
+    ctx["btc_filter"] = risk.btc_filter(scr["coins"], "btc" in off)
+    ctx["filters"] = {k: ("выключен" if k in off else "включён") for k in filters}
     log(f"  кандидаты: {json.dumps(scr['baskets'], ensure_ascii=False)}")
 
     changes = track.update(sig)
@@ -130,7 +135,7 @@ def main():
     lite = council.build_lite(ctx, scr, data["news"], journal_summary(sig))
     c = council.run_council(cfg, package, log, lite)
     held = {(s["symbol"], s["action"]) for s in sig if s["status"] in ("pending", "active")}
-    plan, rejected = risk.apply(c["judge"].get("plan"), c, scr["coins"], cfg, held)
+    plan, rejected = risk.apply(c["judge"].get("plan"), c, scr["coins"], cfg, held, off)
     risk.timing(plan + rejected, cfg)
     regime, n_ag = c["judge"].get("market_regime"), len(c["round1"])
     plan, rej_more, cancels = portfolio.select(plan, sig, scr["coins"], n_ag, regime, cfg)
@@ -147,11 +152,15 @@ def main():
     rep = {"id": rid, "context": ctx, "baskets": scr["baskets"], "table": scr["table"], "news": data["news"], "council": c, "plan": plan,
            "rejected": rejected, "changes": changes, "stats": st, "risk_pct": cfg["risk"]["deposit_risk_pct"],
            "reason": os.getenv("RERUN_REASON") or None, "prev_id": prev and prev["id"], "journal": journal,
-           "portfolio": None,
+           "portfolio": None, "filters": filters,
            "deposit": track.balance(sig, cfg["risk"].get("deposit_usd", 1000), cfg["risk"]["deposit_risk_pct"])}
 
     if not args.dry_run:
         track.add(sig, new_plan, data["pairs"], cfg["tracking"]["horizon_days"], rid)
+        n_sh = shadow.add(sh, rejected, data["pairs"], cfg, rid)
+        shadow.save(sh)
+        shadow.save_state(filters)
+        log(f"Теневой учёт: +{n_sh} сделок, отсеянных фильтрами")
     rep["portfolio"] = portfolio.summary(sig, cfg)
     msgs = deliver.render(rep)
     track.save(sig)

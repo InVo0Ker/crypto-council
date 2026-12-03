@@ -111,6 +111,11 @@ def render(rep: dict) -> list[str]:
         if act:
             m.append(f"⚠️ Открыты против BTC: {e(', '.join(d['symbol'] for d in act))} — стоп не двигать дальше; если BTC продолжит {'падать' if bf['block'] == 'long' else 'расти'}, перевести в безубыток или зафиксировать часть.")
 
+    for f in (rep.get("filters") or {}).values():
+        if f.get("changed"):
+            m.append(f"{'🔒' if f['on'] else '🔓'} <b>{e(f['name'].capitalize())} {'снова включён' if f['on'] else 'выключен автоматически'}</b>: "
+                     f"последние {f['n']} сделок этого типа — средний R {f['avg_R']:+}.")
+
     if jr:
         WAS = {"pending": "заявка", "active": "в позиции"}
         DEC = {"в силе": "✔️ держим", "изменена": "✏️ меняем", "отменена": "✖️ снять заявку", "закрыть": "🔒 закрыть по рынку"}
@@ -156,6 +161,12 @@ def render(rep: dict) -> list[str]:
     dep = rep.get("deposit") or {}
     if dep:
         m += ["", f"💰 <b>Депозит:</b> ${dep['balance']:,.2f} ({dep['pnl']:+,.2f}$) · закрыто {dep['closed']} · риск на сделку ${dep['risk_usd']:,.2f}"]
+    fl = [f for f in (rep.get("filters") or {}).values() if f.get("total")]
+    if fl:
+        m += ["", "🧪 <b>Теневой учёт фильтров</b> (что было бы без них):"]
+        for f in fl:
+            res = f"закрыто {f['n']}, в плюсе {f['wins']}, средний R {f['avg_R']:+}" if f["n"] else "закрытых пока нет"
+            m.append(f"• {e(f['name'])} ({'вкл' if f['on'] else 'выкл'}): отсеял {f['total']}, ведём {f['open']} · {res}")
     m += ["", f'🌐 <a href="{SITE}">Графики, причины и мнения ИИ — на сайте</a>',
           "<i>Аналитика ИИ, не финансовый совет.</i>"]
     return _split("\n".join(m))

@@ -44,7 +44,7 @@ def add(sig: list[dict], plan: list[dict], pairs: dict, horizons: dict, report_i
             "valid_until_ms": kyiv_ms(p.get("valid_until")), "when": p.get("when"), "entry_mode": p.get("entry_mode"),
             "trade_type": p.get("trade_type"), "quality": p.get("quality"),
             "setup": p.get("setup"), "confluence": p.get("confluence"), "votes_against": p.get("votes_against"),
-            "votes_authors": p.get("votes_authors"), "hold_h": p.get("hold_h"), "hold_text": p.get("hold_text"),
+            "votes_authors": p.get("votes_authors"), "filter_bypass": p.get("filter_bypass"), "hold_h": p.get("hold_h"), "hold_text": p.get("hold_text"),
             "status": "pending" if pairs.get(p["symbol"]) else "untracked", "events": []})
 
 
