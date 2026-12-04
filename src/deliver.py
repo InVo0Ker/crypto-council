@@ -93,7 +93,9 @@ def render(rep: dict) -> list[str]:
     n_ag = len(c["agents"])
     new = [p for p in rep["plan"] if not p.get("held")]
     jr = rep.get("journal") or []
+    ours = {(d["symbol"], d["action"]) for d in jr}  # наши открытые сделки и заявки — не «не взяли»
     near = [r for r in rep["rejected"] if len(r.get("votes_checked") or []) >= c["min_votes"] and r.get("entry")
+            and (r.get("symbol"), r.get("action")) not in ours
             and "неправильной" not in r["reject"] and "неполные" not in r["reject"]]
     near.sort(key=lambda r: -(float(r.get("confidence") or 0)))
 
