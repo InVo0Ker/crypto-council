@@ -56,7 +56,7 @@
   "id": "2026-12-01 13:17-NEAR-long",
   "report_id": "2026-12-01 13:17",
   "created_ms": 1796124615512,
-  "checked_ms": 1796346000000,
+  "checked_ms": 1796349600000,
   "symbol": "NEAR",
   "pair": "NEARUSDT",
   "basket": "spot_long",
@@ -92,7 +92,7 @@
     "вход"
    ]
   ],
-  "last_px": 3.478,
+  "last_px": 3.475,
   "quality": 56,
   "entry_px": 3.05,
   "entry_ms": 1796176800000,
@@ -146,7 +146,7 @@
   "id": "2026-12-01 20:03-JST-long",
   "report_id": "2026-12-01 20:03",
   "created_ms": 1796148180000,
-  "checked_ms": 1796346000000,
+  "checked_ms": 1796349600000,
   "symbol": "JST",
   "pair": "JSTUSDT",
   "basket": "spot_long",
@@ -182,7 +182,7 @@
     "вход"
    ]
   ],
-  "last_px": 0.15105,
+  "last_px": 0.14959,
   "quality": 58,
   "entry_px": 0.15,
   "entry_ms": 1796263200000,
@@ -415,7 +415,7 @@
   "id": "2026-12-02 20:03-AVAX-short",
   "report_id": "2026-12-02 20:03",
   "created_ms": 1796235445473,
-  "checked_ms": 1796346000000,
+  "checked_ms": 1796349600000,
   "symbol": "AVAX",
   "pair": "AVAXUSDT",
   "basket": "futures",
@@ -477,7 +477,7 @@
     "вход"
    ]
   ],
-  "last_px": 6.241,
+  "last_px": 6.287,
   "entry_px": 6.3149999999999995,
   "entry_ms": 1796313600000,
   "exit_by_ms": 1797177600000
@@ -486,7 +486,7 @@
   "id": "2026-12-02 20:03-ETH-short",
   "report_id": "2026-12-02 20:03",
   "created_ms": 1796235445473,
-  "checked_ms": 1796346000000,
+  "checked_ms": 1796349600000,
   "symbol": "ETH",
   "pair": "ETHUSDT",
   "basket": "futures",
@@ -536,7 +536,7 @@
     "изменена: стоп 1736.0 → 1702.0; цели 1654.0/1624.0/1600.0 → 1618.0/1580.0/1538.0; вход 1713.0–1725.0 → 1665.0–1685.0"
    ]
   ],
-  "last_px": 1614.44
+  "last_px": 1610.86
  },
  {
   "id": "2026-12-02 20:03-QNT-long",
@@ -611,7 +611,7 @@
   "id": "2026-12-03 02:17-LTC-short",
   "report_id": "2026-12-03 02:17",
   "created_ms": 1796258082970,
-  "checked_ms": 1796346000000,
+  "checked_ms": 1796349600000,
   "symbol": "LTC",
   "pair": "LTCUSDT",
   "basket": "futures",
@@ -657,13 +657,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 40.18
+  "last_px": 40.37
  },
  {
   "id": "2026-12-03 02:17-BTC-short",
   "report_id": "2026-12-03 02:17",
   "created_ms": 1796258082970,
-  "checked_ms": 1796346000000,
+  "checked_ms": 1796349600000,
   "symbol": "BTC",
   "pair": "BTCUSDT",
   "basket": "swing",
@@ -716,7 +716,7 @@
     "изменена: стоп 58850.0 → 57700.0; цели 55130.0/54000.0/50000.0 → 50855.0/48800.0/47115.0; вход 57800.0–58050.0 → 55400.0–55900.0"
    ]
   ],
-  "last_px": 52642.5
+  "last_px": 53034.11
  },
  {
   "id": "2026-12-03 02:17-ETC-short",
