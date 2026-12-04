@@ -1,1 +1,58 @@
-[]
+[
+ {
+  "id": "2026-12-04 20:03-ARB-short",
+  "report_id": "2026-12-04 20:03",
+  "created_ms": 1796408307845,
+  "checked_ms": 1796408307845,
+  "symbol": "ARB",
+  "pair": "ARBUSDT",
+  "basket": "futures",
+  "action": "short",
+  "entry": [
+   0.121,
+   0.1225
+  ],
+  "stop": 0.1255,
+  "targets": [
+   0.114,
+   0.11,
+   0.1046
+  ],
+  "rr": 2.07,
+  "confidence": 64,
+  "votes": [
+   "Claude",
+   "Nemotron",
+   "ChatGPT",
+   "Gemini"
+  ],
+  "expires_ms": 1796667507845,
+  "valid_until_ms": 1796450400000,
+  "when": "Выставить sell-лимитки 0.121-0.1225 у 10-касательного сопротивления после sweep high; снять, если нет входа к 5 дек 08:00",
+  "entry_mode": "limit",
+  "trade_type": "intraday",
+  "quality": 77,
+  "setup": "range_bounce",
+  "confluence": [
+   "sweep high 0.123 (ликвидность хаёв снята, закрытие ниже)",
+   "BB squeeze 12-й перцентиль",
+   "сопротивление 0.1217 (10 касаний) = VAH 0.1222",
+   "Фибо золотая зона 0.1198-0.1234",
+   "разлок ~$10M ~16 дек"
+  ],
+  "votes_against": [],
+  "votes_authors": [
+   "Claude",
+   "Nemotron"
+  ],
+  "filter_bypass": null,
+  "hold_h": 24,
+  "hold_text": "24 ч",
+  "status": "pending",
+  "events": [],
+  "filtered_by": [
+   "stop_atr"
+  ],
+  "reject": "стоп 3.1% в шуме: меньше 1.0×ATR 4h (4.1%)"
+ }
+]
