@@ -57,7 +57,7 @@
   "id": "2026-12-01 13:17-NEAR-long",
   "report_id": "2026-12-01 13:17",
   "created_ms": 1796124615512,
-  "checked_ms": 1796425200000,
+  "checked_ms": 1796428800000,
   "symbol": "NEAR",
   "pair": "NEARUSDT",
   "basket": "spot_long",
@@ -86,11 +86,15 @@
   "trade_type": "swing",
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "active",
+  "status": "stopped",
   "events": [
    [
     1796176800000,
     "вход"
+   ],
+   [
+    1796425200000,
+    "стоп"
    ]
   ],
   "last_px": 3.173,
@@ -98,7 +102,9 @@
   "entry_px": 3.05,
   "entry_ms": 1796176800000,
   "exit_by_ms": 1797040800000,
-  "stop0": 2.8
+  "stop0": 2.8,
+  "r": -1.0,
+  "closed_ms": 1796425200000
  },
  {
   "id": "2026-12-01 13:17-HYPE-long",
@@ -148,7 +154,7 @@
   "id": "2026-12-01 20:03-JST-long",
   "report_id": "2026-12-01 20:03",
   "created_ms": 1796148180000,
-  "checked_ms": 1796425200000,
+  "checked_ms": 1796428800000,
   "symbol": "JST",
   "pair": "JSTUSDT",
   "basket": "spot_long",
@@ -177,11 +183,15 @@
   "trade_type": "swing",
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "active",
+  "status": "stopped",
   "events": [
    [
     1796263200000,
     "вход"
+   ],
+   [
+    1796425200000,
+    "стоп"
    ]
   ],
   "last_px": 0.14453,
@@ -189,7 +199,9 @@
   "entry_px": 0.15,
   "entry_ms": 1796263200000,
   "exit_by_ms": 1797127200000,
-  "stop0": 0.14
+  "stop0": 0.14,
+  "r": -1.0,
+  "closed_ms": 1796425200000
  },
  {
   "id": "2026-12-01 20:03-STX-long",
@@ -418,7 +430,7 @@
   "id": "2026-12-02 20:03-AVAX-short",
   "report_id": "2026-12-02 20:03",
   "created_ms": 1796235445473,
-  "checked_ms": 1796425200000,
+  "checked_ms": 1796428800000,
   "symbol": "AVAX",
   "pair": "AVAXUSDT",
   "basket": "futures",
@@ -465,7 +477,7 @@
   ],
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "active",
+  "status": "tp",
   "events": [
    [
     1796278721425,
@@ -482,19 +494,25 @@
    [
     1796377925877,
     "изменена: стоп 6.6 → 6.45"
+   ],
+   [
+    1796425200000,
+    "цель 1"
    ]
   ],
   "last_px": 5.861,
   "entry_px": 6.3149999999999995,
   "entry_ms": 1796313600000,
   "exit_by_ms": 1797177600000,
-  "stop0": 6.6
+  "stop0": 6.6,
+  "r": 1.81,
+  "closed_ms": 1796425200000
  },
  {
   "id": "2026-12-02 20:03-ETH-short",
   "report_id": "2026-12-02 20:03",
   "created_ms": 1796235445473,
-  "checked_ms": 1796425200000,
+  "checked_ms": 1796428800000,
   "symbol": "ETH",
   "pair": "ETHUSDT",
   "basket": "futures",
@@ -548,7 +566,7 @@
     "изменена: стоп 1702.0 → 1676.0; цели 1618.0/1580.0/1538.0 → 1470.0/1413.0/1328.0; вход 1665.0–1685.0 → 1600.0–1625.0"
    ]
   ],
-  "last_px": 1500.19
+  "last_px": 1411.3
  },
  {
   "id": "2026-12-02 20:03-QNT-long",
@@ -624,7 +642,7 @@
   "id": "2026-12-03 02:17-LTC-short",
   "report_id": "2026-12-03 02:17",
   "created_ms": 1796258082970,
-  "checked_ms": 1796425200000,
+  "checked_ms": 1796428800000,
   "symbol": "LTC",
   "pair": "LTCUSDT",
   "basket": "futures",
@@ -675,13 +693,13 @@
     "изменена: цели 40.9/39.5/37.42 → 38.31/36.66/34.56; вход 42.5–42.85 → 41.4–42.1"
    ]
   ],
-  "last_px": 37.08
+  "last_px": 33.26
  },
  {
   "id": "2026-12-03 02:17-BTC-short",
   "report_id": "2026-12-03 02:17",
   "created_ms": 1796258082970,
-  "checked_ms": 1796425200000,
+  "checked_ms": 1796428800000,
   "symbol": "BTC",
   "pair": "BTCUSDT",
   "basket": "swing",
@@ -738,7 +756,7 @@
     "изменена: цели 50855.0/48800.0/47115.0 → 48800.0/47319.0/44739.0; вход 55400.0–55900.0 → 54300.0–55100.0"
    ]
   ],
-  "last_px": 48046.35
+  "last_px": 45065.15
  },
  {
   "id": "2026-12-03 02:17-ETC-short",
@@ -933,7 +951,7 @@
   "id": "2026-12-04 11:36-CRV-short",
   "report_id": "2026-12-04 11:36",
   "created_ms": 1796377925877,
-  "checked_ms": 1796425200000,
+  "checked_ms": 1796428800000,
   "symbol": "CRV",
   "pair": "CRVUSDT",
   "basket": "swing",
@@ -982,13 +1000,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.1449
+  "last_px": 0.1259
  },
  {
   "id": "2026-12-05 00:17-BNB-short",
   "report_id": "2026-12-05 00:17",
   "created_ms": 1796423439109,
-  "checked_ms": 1796423439109,
+  "checked_ms": 1796428800000,
   "symbol": "BNB",
   "pair": "BNBUSDT",
   "basket": "swing",
@@ -1034,6 +1052,7 @@
   "hold_h": 240,
   "hold_text": "10 дн",
   "status": "pending",
-  "events": []
+  "events": [],
+  "last_px": 428.68
  }
 ]
