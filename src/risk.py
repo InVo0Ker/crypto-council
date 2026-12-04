@@ -68,6 +68,19 @@ def btc_filter(coins: dict, off: bool = False) -> dict:
     return {"block": None, "why": f"BTC нейтрален (дневка {d}, 4h {h})"}
 
 
+def filter_watchlist(wl: list | None, coins: dict, log=print) -> list[dict]:
+    """Триггер, уже выполненный на текущей цене, ложный: сработал бы на первой же свече (случай ALGO)."""
+    out = []
+    for w in wl or []:
+        px, d = (coins.get(str(w.get("symbol", "")).upper()) or {}).get("price"), w.get("direction")
+        lvl = _num(w.get("level"))
+        if px and lvl and (d == "above" and px >= lvl or d == "below" and px <= lvl):
+            log(f"  watchlist {w.get('symbol')}: условие «{d} {lvl}» уже выполнено (цена {px}) — убрано")
+            continue
+        out.append(w)
+    return out
+
+
 def min_stop_atr(p: dict, r: dict) -> float:
     from .deliver import trade_type
     return (r.get("min_stop_atr") or {}).get(trade_type(p), 1.2)

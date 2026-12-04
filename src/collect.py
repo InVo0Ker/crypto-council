@@ -188,21 +188,27 @@ def defillama_chains() -> list[dict]:
         return []
 
 
+def same_asset(exchange_px, cg_px, tol: float = 0.15) -> bool:
+    """Пара на бирже — тот же актив и живая: цена близка к CoinGecko (снятые пары замирают, тикеры совпадают у разных монет)."""
+    try:
+        return bool(exchange_px and cg_px and abs(float(exchange_px) / float(cg_px) - 1) < tol)
+    except (TypeError, ValueError, ZeroDivisionError):
+        return False
+
+
 def collect_all(cfg: dict) -> dict:
     u = cfg["universe"]
     excl = set(u["exclude"])
     markets = [m for m in coingecko_markets(u["top_n"]) if m["symbol"].upper() not in excl]
     avail = binance_symbols()
-    def same(m):  # пара торгуется и это тот же актив: цена Binance в пределах 15% от CoinGecko
-        bp, cp = avail.get(m["symbol"].upper() + "USDT"), m.get("current_price")
-        return bool(bp and cp and abs(bp / cp - 1) < 0.15)
-    pairs = {m["symbol"].upper(): m["symbol"].upper() + "USDT" for m in markets if same(m)}
+    pairs = {m["symbol"].upper(): m["symbol"].upper() + "USDT" for m in markets
+             if same_asset(avail.get(m["symbol"].upper() + "USDT"), m.get("current_price"))}
     try:  # нет на Binance → Hyperliquid, если цена совпадает с CoinGecko (под тем же тикером бывает другой актив)
         mids = _client.post(HL, json={"type": "allMids"}).json()
         for m in markets:
             sym, cp = m["symbol"].upper(), m.get("current_price")
             hp = mids.get(sym)
-            if sym not in pairs and hp and cp and abs(float(hp) / cp - 1) < 0.05:
+            if sym not in pairs and same_asset(hp, cp, 0.05):
                 pairs[sym] = "HL:" + sym
     except Exception:
         pass

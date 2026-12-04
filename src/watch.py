@@ -12,7 +12,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from . import deliver, track
+from . import audit, deliver, track
 from .collect import klines, klines_sym
 from .main import TZ, load_env, log
 
@@ -240,9 +240,16 @@ def main():
     st["alerted"] = st["alerted"][-300:]
     STATE.write_text(json.dumps(st, ensure_ascii=False))
 
+    try:
+        am = audit.run(sig, "watch")
+        track.save(sig)  # самопроверка могла исправить учёт
+    except Exception as ex:
+        am = f"<b>🛠 САМОПРОВЕРКА</b>\nсама проверка упала: {e(str(ex))}"
     news = any(b[k] for k in ("now", "change", "closed", "skip")) or rerun
     if news:
         deliver.send([render(b, rerun, reasons)])
+    if am:
+        deliver.send([am])
     log(f"Сторож: событий {sum(len(b[k]) for k in ('now', 'change', 'closed', 'skip'))}, причины: {reasons or '—'}, перезапуск: {rerun}")
     out = os.getenv("GITHUB_OUTPUT")
     if out:

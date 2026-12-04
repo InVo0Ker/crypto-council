@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
-from . import collect, council, deliver, portfolio, quant, risk, shadow, track
+from . import audit, collect, council, deliver, portfolio, quant, risk, shadow, track
 
 ROOT = Path(__file__).resolve().parent.parent
 TZ = ZoneInfo("Europe/Kyiv")
@@ -134,18 +134,7 @@ def main():
     log(f"Пакет данных для ИИ: {len(package)} символов")
     lite = council.build_lite(ctx, scr, data["news"], journal_summary(sig))
     c = council.run_council(cfg, package, log, lite)
-    wl_ok = []
-    for w in c["judge"].get("watchlist") or []:  # триггер, уже выполненный на текущей цене, ложный — сработал бы сразу
-        px, d = (scr["coins"].get(str(w.get("symbol", "")).upper()) or {}).get("price"), w.get("direction")
-        try:
-            lvl = float(w.get("level"))
-        except (TypeError, ValueError):
-            lvl = None
-        if px and lvl and (d == "above" and px >= lvl or d == "below" and px <= lvl):
-            log(f"  watchlist {w.get('symbol')}: условие «{d} {lvl}» уже выполнено (цена {px}) — убрано")
-            continue
-        wl_ok.append(w)
-    c["judge"]["watchlist"] = wl_ok
+    c["judge"]["watchlist"] = risk.filter_watchlist(c["judge"].get("watchlist"), scr["coins"], log)
     held = {(s["symbol"], s["action"]) for s in sig if s["status"] in ("pending", "active")}
     plan, rejected = risk.apply(c["judge"].get("plan"), c, scr["coins"], cfg, held, off)
     risk.timing(plan + rejected, cfg)
@@ -173,8 +162,12 @@ def main():
         shadow.save(sh)
         shadow.save_state(filters)
         log(f"Теневой учёт: +{n_sh} сделок, отсеянных фильтрами")
+    try:  # самопроверка: данные, план и журнал не противоречат друг другу
+        am = audit.run(sig, rep["id"], audit.market(data, scr) + audit.plan(plan, scr["coins"], cfg))
+    except Exception as ex:
+        am = f"<b>🛠 САМОПРОВЕРКА</b>\nсама проверка упала: {deliver.e(str(ex))}"
     rep["portfolio"] = portfolio.summary(sig, cfg)
-    msgs = deliver.render(rep)
+    msgs = deliver.render(rep) + ([am] if am else [])
     track.save(sig)
     out = ROOT / "data" / "reports" / f"{rid.replace(' ', '_').replace(':', '')}.json"
     out.parent.mkdir(parents=True, exist_ok=True)

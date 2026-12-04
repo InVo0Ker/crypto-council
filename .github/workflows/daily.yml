@@ -33,6 +33,15 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: pip install -r requirements.txt
+      - name: Тесты (известные ошибки не должны вернуться)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if ! python -m unittest discover -s tests 2> test.log; then
+            tail -5 test.log
+            python -m src.audit notify "Тесты кода упали — в коде ошибка, проверь отчёт осторожно. $(grep -m3 -E '^(FAIL|ERROR)' test.log | tr '\n' ' ')"
+          fi
       - name: Сторож
         id: watch
         if: ${{ github.event.schedule == '17 * * * *' || inputs.mode == 'watch' }}
