@@ -156,7 +156,7 @@ def main():
                                    f"   Закрой 30–50% позиции, стоп перенеси в безубыток <b>{fp(s['entry_px'])}</b>."
                                    + (f" Остаток держим до {_tg({'targets': s['targets'][1:]})}." if len(s["targets"]) > 1 else ""))
             elif ev == "стоп":
-                b["closed"].append(f"{_name(s)} — <b>закрыта по стопу</b> {fp(s['stop'])} (−1R). Новых действий не нужно.")
+                b["closed"].append(f"{_name(s)} — <b>закрыта по стопу</b> {fp(s['stop'])} ({s.get('r', -1):+}R). Новых действий не нужно.")
             elif ev == "время вышло":
                 b["closed"].append(f"{_name(s)} — <b>вход не случился</b> до {_t(s.get('valid_until_ms'))}. <b>Сними лимитные ордера.</b>")
             elif ev == "время сделки вышло":
@@ -211,7 +211,7 @@ def main():
                         "confidence": None, "votes": [], "expires_ms": t_in + hold * H, "valid_until_ms": None,
                         "when": f"Триггер: {w.get('trigger') or cond}", "entry_mode": "trigger", "trade_type": "swing",
                         "setup": w.get("setup"), "hold_h": hold, "hold_text": f"{round(hold / 24)} дн", "source": "trigger",
-                        "status": "active", "entry_px": px, "entry_ms": t_in, "exit_by_ms": t_in + hold * H,
+                        "status": "active", "entry_px": px, "entry_ms": t_in, "stop0": ok["stop"], "exit_by_ms": t_in + hold * H,
                         "events": [[t_in, "вход"]]})
             track.save(sig)
             b["now"].append(f"<b>{e(sym)}</b> {SIDE.get(act, '')} — <b>сработал триггер</b>: {cond}. Цена сейчас <b>{fp(px)}</b>.\n"

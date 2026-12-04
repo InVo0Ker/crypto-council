@@ -266,6 +266,7 @@ function posBox(el,ch,s,rows,o,tsec){
     let h=r(E,T[0],up,"38")+(T.length>1?r(T[0],T.at(-1),up,"1c"):"")+r(E,S,dn,"38");
     if(ia!=null&&P!=null){const xa=Math.max(x0,X(ia)??x0),xb=Math.min(x1,X(ib)??x1);if(xb>xa)h+=r(E,P,(P-E)*(long?1:-1)>=0?up:dn,"66",xa,xb)}
     T.slice(1).forEach(t=>{const v=y(t);if(v!=null)h+=`<i style="left:${x0}px;width:${x1-x0}px;top:${v}px;height:1px;background:${up}"></i>`});
+    if(o.stopNow!=null){const v=y(+o.stopNow);if(v!=null)h+=`<i style="left:${x0}px;width:${x1-x0}px;top:${v}px;height:0;border-top:2px dashed ${dn}"></i><b style="${nar?at():`left:${x0+4}px`};top:${cl(v+(long?-19:3))}px;background:${dn}">Стоп перенесён: ${fmt(o.stopNow)}</b>`}
     const ye=y(E);if(ye!=null)h+=`<i style="left:${x0}px;width:${x1-x0}px;top:${ye}px;height:1px;background:var(--chart-text)"></i>`;
     const tUp=long,ft=T.at(-1);
     h+=lab(T[0],up,`${TN(1)} ${fmt(T[0])} (+${pct(T[0])}%) · ${rr(T[0])}R`,tUp);
@@ -338,7 +339,9 @@ function expander(list,mk){ // строки-аккордеоны с график
 /* ---------- Сегодня: депозит, сделки, результат ---------- */
 const usd=x=>(x<0?"−":"")+"$"+Math.abs(x).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const exitPx=s=>s.status==="tp"?s.targets[0]:s.status==="stopped"?s.stop:s.last_px;
-const curR=s=>s.entry_px&&s.last_px?((s.action==="short"?-1:1)*(s.last_px-s.entry_px)/Math.abs(s.entry_px-s.stop)):null;
+const st0=s=>s.stop0??s.stop; // стоп на момент входа: от него считается 1R
+const curR=s=>s.entry_px&&s.last_px?((s.action==="short"?-1:1)*(s.last_px-s.entry_px)/Math.abs(s.entry_px-st0(s))):null;
+const stopTxt=s=>s.stop0!=null&&s.stop0!==s.stop?`стоп ${fmt(s.stop)} <span class="muted">(был ${fmt(s.stop0)})</span>`:`стоп ${fmt(s.stop)}`;
 const Rtxt=x=>x==null?"—":(x>0?"+":"")+(+x).toFixed(2)+"R";
 const lbl=s=>`${TT[ttype(s)]} · ${mkt(s)==="futures"?"фьючерсы":"спот"}`;
 function renderToday(){
@@ -362,7 +365,7 @@ function renderToday(){
   if(r)h+=`<div class="box" style="margin-top:14px"><b>Последний анализ ${esc(r.id)}:</b> ${r.plan.filter(p=>!p.held).length?`новые входы: ${r.plan.filter(p=>!p.held).map(p=>esc(p.symbol)).join(", ")}`:"новых сделок нет"}${(r.journal||[]).filter(d=>d.decision!=="в силе").map(d=>` · ${esc(d.symbol)}: ${esc(d.decision)}`).join("")} — ${esc(j.headline)}</div>`;
   const row=s=>{const l=s.action!=="short",cr=curR(s);let mid,right,tag;
     if(s.status==="pending"){tag=["ЖДЁМ ВХОД","a-lim"];mid=`Лимитка ${fmt(lo(s.entry))}–${fmt(hi(s.entry))} · стоп ${fmt(s.stop)} · цель ${fmt(s.targets[0])} · <b>заявка до ${dt(s.valid_until_ms||s.expires_ms)}</b>`;right=`<span class="muted sm">риск ${usd(D*RP)}</span>`}
-    else if(s.status==="active"){tag=["ОТКРЫТА","a-in"];mid=`Вход ~${fmt(s.entry_px)} (${dt(s.entry_ms||s.created_ms)}) · стоп ${fmt(s.stop)} · цель ${fmt(s.targets[0])} · <b>закрыть до ${dt(s.exit_by_ms||s.expires_ms)}</b>`;right=`<span class="mono ${cr>0?"up":cr<0?"down":""}">сейчас ${Rtxt(cr)}</span>`}
+    else if(s.status==="active"){tag=["ОТКРЫТА","a-in"];mid=`Вход ~${fmt(s.entry_px)} (${dt(s.entry_ms||s.created_ms)}) · ${stopTxt(s)} · цель ${fmt(s.targets[0])} · <b>закрыть до ${dt(s.exit_by_ms||s.expires_ms)}</b>`;right=`<span class="mono ${cr>0?"up":cr<0?"down":""}">сейчас ${Rtxt(cr)}</span>`}
     else if(s.status==="cancelled"){tag=["ОТМЕНЕНА","a-out"];mid=`Заявку ${fmt(lo(s.entry))}–${fmt(hi(s.entry))} сняли ${dt(s.closed_ms)}: ${esc(s.cancel_reason||"")}`;right=`<span class="muted">—</span>`}
     else if(s.status==="expired"||s.status==="untracked"){tag=["НЕ ВОШЛИ","a-out"];mid=`Цена не дошла до ${fmt(lo(s.entry))}–${fmt(hi(s.entry))} до ${dt(s.valid_until_ms||s.expires_ms)} — заявку сняли`;right=`<span class="muted">—</span>`}
     else{tag=s.r>0?["ПЛЮС","a-in"]:["МИНУС","a-out"];const why={tp:"цель 1",stopped:"стоп",timeout:"по времени",closed:"закрыли по решению совета"}[s.status]||s.status;
@@ -383,7 +386,7 @@ function renderToday(){
     slot.hidden=!open;b.classList.toggle("open",open);b.setAttribute("aria-expanded",open);
     if(open&&!slot.innerHTML){
       slot.innerHTML=`<div class="trade"><div class="trade-h"><b>${esc(s.symbol)}</b>${starBtn(s.symbol)}<button class="chipf" data-open="${esc(s.symbol)}">Мой TradingView ↗</button><span class="muted sm">стрелка — сигнал, кружки — вход и выход</span><span class="sp"></span><div class="tf">${tfButtons("4h")}</div></div><div class="chart"></div>${s.when?`<p class="how" style="padding:10px 16px;margin:0">⏰ ${esc(s.when)}</p>`:""}</div>`;
-      const el=$(".chart",slot),o={sym:s.symbol,tf:"4h",entry:s.entry,stop:s.stop,targets:s.targets,
+      const el=$(".chart",slot),o={sym:s.symbol,tf:"4h",entry:s.entry,stop:st0(s),stopNow:s.stop!==st0(s)?s.stop:null,targets:s.targets,
         markers:[{t:s.created_ms,text:"сигнал",kind:s.action!=="short"?"signal":"sigS"},...(s.events||[]).map(e=>({t:e[0],text:e[1],kind:K[e[1]]||"in"}))],
         from:s.created_ms-30*TFMS["4h"],to:s.closed_ms?s.closed_ms+20*TFMS["4h"]:null,
         long:s.action!=="short",entryPx:s.entry_px,entryAt:s.entry_ms,live:s.status==="active",

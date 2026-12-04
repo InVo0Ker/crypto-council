@@ -59,6 +59,12 @@ def add(sig: list[dict], plan: list[dict], pairs: dict, horizons: dict, report_i
             "status": "pending" if pairs.get(p["symbol"]) else "untracked", "events": []})
 
 
+def risk0(s: dict) -> float:
+    """Риск сделки (1R) — от стопа НА МОМЕНТ ВХОДА. Перенос стопа потом R не пересчитывает:
+    иначе подтянутый стоп раздувает результат (+7R вместо +2R)."""
+    return abs(s["entry_px"] - s.get("stop0", s["stop"])) or 1e-12
+
+
 LEVEL_TOL = 0.015  # уровни меняем, только если сдвиг больше 1.5% — мелкий шум ИИ не дёргает ордера
 
 
@@ -96,7 +102,7 @@ def reconcile(sig: list[dict], plan: list[dict], review: list[dict], prices: dic
                 d["decision"] = "отменена"
             elif px:
                 sign = 1 if act == "long" else -1
-                risk_ = abs(s["entry_px"] - s["stop"])
+                risk_ = risk0(s)
                 s.update(status="closed", closed_ms=now, last_px=px, cancel_reason=reason,
                          r=round(sign * (px - s["entry_px"]) / risk_, 2))
                 s["events"].append([now, "закрыта советом"])
@@ -144,17 +150,17 @@ def update(sig: list[dict]) -> list[dict]:
                 s["status"] = "expired"; s["events"].append([t, "время вышло"]); break
             if s["status"] == "pending" and lo <= hi_e and hi >= lo_e:
                 s["status"], s["entry_px"] = "active", (lo_e + hi_e) / 2
-                s["entry_ms"] = t
+                s["entry_ms"], s["stop0"] = t, s["stop"]
                 s["exit_by_ms"] = t + (s.get("hold_h") or 240) * H
                 s["events"].append([t, "вход"])
             if s["status"] == "active" and t > s.get("exit_by_ms", s["expires_ms"]):
-                risk = abs(s["entry_px"] - s["stop"])
+                risk = risk0(s)
                 s.update(status="timeout", r=round(sign * (s.get("last_px", s["entry_px"]) - s["entry_px"]) / risk, 2), closed_ms=t)
                 s["events"].append([t, "время сделки вышло"]); break
             if s["status"] == "active":
-                risk = abs(s["entry_px"] - s["stop"])
+                risk = risk0(s)
                 if (sign == 1 and lo <= s["stop"]) or (sign == -1 and hi >= s["stop"]):
-                    s.update(status="stopped", r=-1.0, closed_ms=t); s["events"].append([t, "стоп"]); break
+                    s.update(status="stopped", r=round(sign * (s["stop"] - s["entry_px"]) / risk, 2), closed_ms=t); s["events"].append([t, "стоп"]); break
                 if (sign == 1 and hi >= s["targets"][0]) or (sign == -1 and lo <= s["targets"][0]):
                     s.update(status="tp", r=round(abs(s["targets"][0] - s["entry_px"]) / risk, 2), closed_ms=t)
                     s["events"].append([t, "цель 1"]); break
@@ -164,7 +170,7 @@ def update(sig: list[dict]) -> list[dict]:
         if s["status"] == "pending" and now > (s.get("valid_until_ms") or s["expires_ms"]):
             s["status"] = "expired"; s["events"].append([now, "время вышло"])
         if s["status"] == "active" and now > s.get("exit_by_ms", s["expires_ms"]):
-            risk = abs(s["entry_px"] - s["stop"])
+            risk = risk0(s)
             s.update(status="timeout", r=round(sign * (s.get("last_px", s["entry_px"]) - s["entry_px"]) / risk, 2), closed_ms=now)
             s["events"].append([now, "время сделки вышло"])
         if s["events"] and s["events"][-1][0] >= now - 13 * H or s["status"] in ("expired", "timeout"):
