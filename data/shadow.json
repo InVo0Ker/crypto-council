@@ -3,7 +3,7 @@
   "id": "2026-12-04 20:03-ARB-short",
   "report_id": "2026-12-04 20:03",
   "created_ms": 1796408307845,
-  "checked_ms": 1796425200000,
+  "checked_ms": 1796443200000,
   "symbol": "ARB",
   "pair": "ARBUSDT",
   "basket": "futures",
@@ -48,11 +48,15 @@
   "filter_bypass": null,
   "hold_h": 24,
   "hold_text": "24 ч",
-  "status": "active",
+  "status": "tp",
   "events": [
    [
     1796410800000,
     "вход"
+   ],
+   [
+    1796425200000,
+    "цель 1"
    ]
   ],
   "filtered_by": [
@@ -63,6 +67,8 @@
   "entry_ms": 1796410800000,
   "stop0": 0.1255,
   "exit_by_ms": 1796497200000,
-  "last_px": 0.1188
+  "last_px": 0.1188,
+  "r": 2.07,
+  "closed_ms": 1796425200000
  }
 ]
