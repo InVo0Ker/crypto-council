@@ -512,7 +512,7 @@
   "id": "2026-12-02 20:03-ETH-short",
   "report_id": "2026-12-02 20:03",
   "created_ms": 1796235445473,
-  "checked_ms": 1796612400000,
+  "checked_ms": 1796616000000,
   "symbol": "ETH",
   "pair": "ETHUSDT",
   "basket": "futures",
@@ -582,7 +582,7 @@
     "вход"
    ]
   ],
-  "last_px": 1452.69,
+  "last_px": 1468.16,
   "entry_px": 1427.5,
   "entry_ms": 1796544000000,
   "stop0": 1560.0,
@@ -725,7 +725,7 @@
   "id": "2026-12-03 02:17-BTC-short",
   "report_id": "2026-12-03 02:17",
   "created_ms": 1796258082970,
-  "checked_ms": 1796612400000,
+  "checked_ms": 1796616000000,
   "symbol": "BTC",
   "pair": "BTCUSDT",
   "basket": "swing",
@@ -790,7 +790,7 @@
     "изменена: цели 42000.0/38000.0/33075.0 → 38000.0/36900.0/30411.0; вход 49000.0–50750.0 → 48000.0–49200.0"
    ]
   ],
-  "last_px": 46837.09
+  "last_px": 47059.18
  },
  {
   "id": "2026-12-03 02:17-ETC-short",
@@ -1051,7 +1051,7 @@
   "id": "2026-12-05 00:17-BNB-short",
   "report_id": "2026-12-05 00:17",
   "created_ms": 1796423439109,
-  "checked_ms": 1796612400000,
+  "checked_ms": 1796616000000,
   "symbol": "BNB",
   "pair": "BNBUSDT",
   "basket": "swing",
@@ -1103,13 +1103,13 @@
     "изменена: стоп 526.0 → 518.0; цели 454.9/432.0/422.4 → 398.6/344.0/274.6; вход 500.0–505.0 → 480.0–492.0"
    ]
   ],
-  "last_px": 462.03
+  "last_px": 461.3
  },
  {
   "id": "2026-12-06 08:03-TRX-short",
   "report_id": "2026-12-06 08:03",
   "created_ms": 1796537833503,
-  "checked_ms": 1796612400000,
+  "checked_ms": 1796616000000,
   "symbol": "TRX",
   "pair": "TRXUSDT",
   "basket": "futures",
@@ -1161,13 +1161,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.2637
+  "last_px": 0.2638
  },
  {
   "id": "2026-12-06 08:03-SOL-short",
   "report_id": "2026-12-06 08:03",
   "created_ms": 1796537833503,
-  "checked_ms": 1796612400000,
+  "checked_ms": 1796616000000,
   "symbol": "SOL",
   "pair": "SOLUSDT",
   "basket": "futures",
@@ -1224,7 +1224,7 @@
     "вход"
    ]
   ],
-  "last_px": 61.51,
+  "last_px": 61.53,
   "entry_px": 63.25,
   "entry_ms": 1796576400000,
   "stop0": 67.0,
@@ -1234,7 +1234,7 @@
   "id": "2026-12-06 20:03-ADA-short",
   "report_id": "2026-12-06 20:03",
   "created_ms": 1796581161899,
-  "checked_ms": 1796612400000,
+  "checked_ms": 1796616000000,
   "symbol": "ADA",
   "pair": "ADAUSDT",
   "basket": "futures",
@@ -1289,13 +1289,13 @@
   "entry_ms": 1796583600000,
   "stop0": 0.138,
   "exit_by_ms": 1797447600000,
-  "last_px": 0.1294
+  "last_px": 0.1293
  },
  {
   "id": "2026-12-07 02:05-AAVE-short",
   "report_id": "2026-12-07 02:05",
   "created_ms": 1796602922485,
-  "checked_ms": 1796612400000,
+  "checked_ms": 1796616000000,
   "symbol": "AAVE",
   "pair": "AAVEUSDT",
   "basket": "futures",
@@ -1350,6 +1350,6 @@
   "entry_ms": 1796605200000,
   "stop0": 90.5,
   "exit_by_ms": 1797469200000,
-  "last_px": 86.6
+  "last_px": 87.42
  }
 ]
