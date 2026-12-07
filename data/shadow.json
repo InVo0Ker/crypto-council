@@ -70,5 +70,62 @@
   "last_px": 0.1188,
   "r": 2.07,
   "closed_ms": 1796425200000
+ },
+ {
+  "id": "2026-12-07 08:03-XLM-short",
+  "report_id": "2026-12-07 08:03",
+  "created_ms": 1796624302240,
+  "checked_ms": 1796624302240,
+  "symbol": "XLM",
+  "pair": "XLMUSDT",
+  "basket": "futures",
+  "action": "short",
+  "entry": [
+   0.12,
+   0.1221
+  ],
+  "stop": 0.1262,
+  "targets": [
+   0.1107,
+   0.1004,
+   0.0953
+  ],
+  "rr": 2.01,
+  "confidence": 64,
+  "votes": [
+   "Claude",
+   "Gemini",
+   "Nemotron",
+   "ChatGPT",
+   "Qwen"
+  ],
+  "expires_ms": 1796883502240,
+  "valid_until_ms": 1796796000000,
+  "when": "Выставить sell-лимитки 0.1200–0.1221 (резист 8 касаний + FVG + фибо 0.786); цена 0.1196 чуть ниже — ждать заход в зону, не шортить в рынок; снять, если нет входа к 9 дек 08:00",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "quality": 80,
+  "setup": "trend_pullback",
+  "confluence": [
+   "резист 0.12 (8 касаний)",
+   "незакрытый FVG 0.1216–0.1221",
+   "фибо 0.786 (0.1215) глубокий ретрейс",
+   "ADX 1d 50.1 −DI"
+  ],
+  "votes_against": [],
+  "votes_authors": [
+   "Claude",
+   "Gemini",
+   "Nemotron"
+  ],
+  "filter_bypass": null,
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": [],
+  "filtered_by": [
+   "stop_atr"
+  ],
+  "reject": "стоп 4.3% в шуме: меньше 1.2×ATR 4h (4.4%)"
  }
 ]
