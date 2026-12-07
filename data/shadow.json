@@ -75,7 +75,7 @@
   "id": "2026-12-07 08:03-XLM-short",
   "report_id": "2026-12-07 08:03",
   "created_ms": 1796624302240,
-  "checked_ms": 1796624302240,
+  "checked_ms": 1796670000000,
   "symbol": "XLM",
   "pair": "XLMUSDT",
   "basket": "futures",
@@ -121,11 +121,21 @@
   "filter_bypass": null,
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "pending",
-  "events": [],
+  "status": "active",
+  "events": [
+   [
+    1796630400000,
+    "вход"
+   ]
+  ],
   "filtered_by": [
    "stop_atr"
   ],
-  "reject": "стоп 4.3% в шуме: меньше 1.2×ATR 4h (4.4%)"
+  "reject": "стоп 4.3% в шуме: меньше 1.2×ATR 4h (4.4%)",
+  "last_px": 0.1226,
+  "entry_px": 0.12104999999999999,
+  "entry_ms": 1796630400000,
+  "stop0": 0.1262,
+  "exit_by_ms": 1797494400000
  }
 ]
