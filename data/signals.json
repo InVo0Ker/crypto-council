@@ -1479,7 +1479,7 @@
   "id": "2026-12-08 08:03-XMR-short",
   "report_id": "2026-12-08 08:03",
   "created_ms": 1796710701050,
-  "checked_ms": 1796710701050,
+  "checked_ms": 1796713200000,
   "symbol": "XMR",
   "pair": "HL:XMR",
   "basket": "futures",
@@ -1527,8 +1527,18 @@
   "filter_bypass": null,
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "pending",
-  "events": []
+  "status": "active",
+  "events": [
+   [
+    1796709600000,
+    "вход"
+   ]
+  ],
+  "entry_px": 333.0,
+  "entry_ms": 1796709600000,
+  "stop0": 353.0,
+  "exit_by_ms": 1797573600000,
+  "last_px": 332.0
  },
  {
   "id": "2026-12-08 08:03-WLD-short",
