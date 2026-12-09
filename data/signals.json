@@ -512,7 +512,7 @@
   "id": "2026-12-02 20:03-ETH-short",
   "report_id": "2026-12-02 20:03",
   "created_ms": 1796235445473,
-  "checked_ms": 1796781600000,
+  "checked_ms": 1796785200000,
   "symbol": "ETH",
   "pair": "ETHUSDT",
   "basket": "futures",
@@ -582,7 +582,7 @@
     "вход"
    ]
   ],
-  "last_px": 1430.13,
+  "last_px": 1426.36,
   "entry_px": 1427.5,
   "entry_ms": 1796544000000,
   "stop0": 1560.0,
@@ -725,7 +725,7 @@
   "id": "2026-12-03 02:17-BTC-short",
   "report_id": "2026-12-03 02:17",
   "created_ms": 1796258082970,
-  "checked_ms": 1796781600000,
+  "checked_ms": 1796785200000,
   "symbol": "BTC",
   "pair": "BTCUSDT",
   "basket": "swing",
@@ -794,7 +794,7 @@
     "вход"
    ]
   ],
-  "last_px": 47527.4,
+  "last_px": 47414.39,
   "entry_px": 48600.0,
   "entry_ms": 1796626800000,
   "stop0": 53500.0,
@@ -1059,7 +1059,7 @@
   "id": "2026-12-05 00:17-BNB-short",
   "report_id": "2026-12-05 00:17",
   "created_ms": 1796423439109,
-  "checked_ms": 1796781600000,
+  "checked_ms": 1796785200000,
   "symbol": "BNB",
   "pair": "BNBUSDT",
   "basket": "swing",
@@ -1111,7 +1111,7 @@
     "изменена: стоп 526.0 → 518.0; цели 454.9/432.0/422.4 → 398.6/344.0/274.6; вход 500.0–505.0 → 480.0–492.0"
    ]
   ],
-  "last_px": 446.91
+  "last_px": 445.31
  },
  {
   "id": "2026-12-06 08:03-TRX-short",
@@ -1182,7 +1182,7 @@
   "id": "2026-12-06 08:03-SOL-short",
   "report_id": "2026-12-06 08:03",
   "created_ms": 1796537833503,
-  "checked_ms": 1796781600000,
+  "checked_ms": 1796785200000,
   "symbol": "SOL",
   "pair": "SOLUSDT",
   "basket": "futures",
@@ -1239,7 +1239,7 @@
     "вход"
    ]
   ],
-  "last_px": 59.97,
+  "last_px": 59.63,
   "entry_px": 63.25,
   "entry_ms": 1796576400000,
   "stop0": 67.0,
@@ -1249,7 +1249,7 @@
   "id": "2026-12-06 20:03-ADA-short",
   "report_id": "2026-12-06 20:03",
   "created_ms": 1796581161899,
-  "checked_ms": 1796781600000,
+  "checked_ms": 1796785200000,
   "symbol": "ADA",
   "pair": "ADAUSDT",
   "basket": "futures",
@@ -1304,7 +1304,7 @@
   "entry_ms": 1796583600000,
   "stop0": 0.138,
   "exit_by_ms": 1797447600000,
-  "last_px": 0.128
+  "last_px": 0.1275
  },
  {
   "id": "2026-12-07 02:05-AAVE-short",
@@ -1377,7 +1377,7 @@
   "id": "2026-12-07 08:03-SUI-short",
   "report_id": "2026-12-07 08:03",
   "created_ms": 1796624302240,
-  "checked_ms": 1796781600000,
+  "checked_ms": 1796785200000,
   "symbol": "SUI",
   "pair": "SUIUSDT",
   "basket": "futures",
@@ -1431,13 +1431,13 @@
   "entry_ms": 1796626800000,
   "stop0": 0.639,
   "exit_by_ms": 1797490800000,
-  "last_px": 0.5892
+  "last_px": 0.5875
  },
  {
   "id": "2026-12-07 20:03-FIL-short",
   "report_id": "2026-12-07 20:03",
   "created_ms": 1796667803148,
-  "checked_ms": 1796781600000,
+  "checked_ms": 1796785200000,
   "symbol": "FIL",
   "pair": "FILUSDT",
   "basket": "swing",
@@ -1486,7 +1486,7 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.3925
+  "last_px": 0.3889
  },
  {
   "id": "2026-12-08 08:03-XMR-short",
@@ -1564,7 +1564,7 @@
   "id": "2026-12-08 08:03-WLD-short",
   "report_id": "2026-12-08 08:03",
   "created_ms": 1796710701050,
-  "checked_ms": 1796781600000,
+  "checked_ms": 1796785200000,
   "symbol": "WLD",
   "pair": "WLDUSDT",
   "basket": "futures",
@@ -1611,13 +1611,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.206
+  "last_px": 0.2034
  },
  {
   "id": "2026-12-08 20:03-ZRO-short",
   "report_id": "2026-12-08 20:03",
   "created_ms": 1796754372077,
-  "checked_ms": 1796781600000,
+  "checked_ms": 1796785200000,
   "symbol": "ZRO",
   "pair": "ZROUSDT",
   "basket": "swing",
@@ -1677,13 +1677,13 @@
   "entry_ms": 1796756400000,
   "stop0": 0.72,
   "exit_by_ms": 1797620400000,
-  "last_px": 0.637
+  "last_px": 0.628
  },
  {
   "id": "2026-12-08 20:03-PENGU-short",
   "report_id": "2026-12-08 20:03",
   "created_ms": 1796754372077,
-  "checked_ms": 1796781600000,
+  "checked_ms": 1796785200000,
   "symbol": "PENGU",
   "pair": "PENGUUSDT",
   "basket": "swing",
@@ -1727,6 +1727,6 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.003369
+  "last_px": 0.003352
  }
 ]
