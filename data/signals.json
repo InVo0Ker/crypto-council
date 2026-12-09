@@ -512,7 +512,7 @@
   "id": "2026-12-02 20:03-ETH-short",
   "report_id": "2026-12-02 20:03",
   "created_ms": 1796235445473,
-  "checked_ms": 1796817600000,
+  "checked_ms": 1796821200000,
   "symbol": "ETH",
   "pair": "ETHUSDT",
   "basket": "futures",
@@ -582,7 +582,7 @@
     "вход"
    ]
   ],
-  "last_px": 1446.03,
+  "last_px": 1445.76,
   "entry_px": 1427.5,
   "entry_ms": 1796544000000,
   "stop0": 1560.0,
@@ -725,7 +725,7 @@
   "id": "2026-12-03 02:17-BTC-short",
   "report_id": "2026-12-03 02:17",
   "created_ms": 1796258082970,
-  "checked_ms": 1796817600000,
+  "checked_ms": 1796821200000,
   "symbol": "BTC",
   "pair": "BTCUSDT",
   "basket": "swing",
@@ -794,7 +794,7 @@
     "вход"
    ]
   ],
-  "last_px": 48624.49,
+  "last_px": 48700.83,
   "entry_px": 48600.0,
   "entry_ms": 1796626800000,
   "stop0": 53500.0,
@@ -1059,7 +1059,7 @@
   "id": "2026-12-05 00:17-BNB-short",
   "report_id": "2026-12-05 00:17",
   "created_ms": 1796423439109,
-  "checked_ms": 1796817600000,
+  "checked_ms": 1796821200000,
   "symbol": "BNB",
   "pair": "BNBUSDT",
   "basket": "swing",
@@ -1111,7 +1111,7 @@
     "изменена: стоп 526.0 → 518.0; цели 454.9/432.0/422.4 → 398.6/344.0/274.6; вход 500.0–505.0 → 480.0–492.0"
    ]
   ],
-  "last_px": 449.17
+  "last_px": 451.33
  },
  {
   "id": "2026-12-06 08:03-TRX-short",
@@ -1182,7 +1182,7 @@
   "id": "2026-12-06 08:03-SOL-short",
   "report_id": "2026-12-06 08:03",
   "created_ms": 1796537833503,
-  "checked_ms": 1796817600000,
+  "checked_ms": 1796821200000,
   "symbol": "SOL",
   "pair": "SOLUSDT",
   "basket": "futures",
@@ -1239,7 +1239,7 @@
     "вход"
    ]
   ],
-  "last_px": 60.57,
+  "last_px": 61.01,
   "entry_px": 63.25,
   "entry_ms": 1796576400000,
   "stop0": 67.0,
@@ -1249,7 +1249,7 @@
   "id": "2026-12-06 20:03-ADA-short",
   "report_id": "2026-12-06 20:03",
   "created_ms": 1796581161899,
-  "checked_ms": 1796817600000,
+  "checked_ms": 1796821200000,
   "symbol": "ADA",
   "pair": "ADAUSDT",
   "basket": "futures",
@@ -1304,7 +1304,7 @@
   "entry_ms": 1796583600000,
   "stop0": 0.138,
   "exit_by_ms": 1797447600000,
-  "last_px": 0.1286
+  "last_px": 0.1285
  },
  {
   "id": "2026-12-07 02:05-AAVE-short",
@@ -1377,7 +1377,7 @@
   "id": "2026-12-07 08:03-SUI-short",
   "report_id": "2026-12-07 08:03",
   "created_ms": 1796624302240,
-  "checked_ms": 1796817600000,
+  "checked_ms": 1796821200000,
   "symbol": "SUI",
   "pair": "SUIUSDT",
   "basket": "futures",
@@ -1631,7 +1631,7 @@
   "id": "2026-12-08 20:03-ZRO-short",
   "report_id": "2026-12-08 20:03",
   "created_ms": 1796754372077,
-  "checked_ms": 1796817600000,
+  "checked_ms": 1796821200000,
   "symbol": "ZRO",
   "pair": "ZROUSDT",
   "basket": "swing",
@@ -1691,13 +1691,13 @@
   "entry_ms": 1796756400000,
   "stop0": 0.72,
   "exit_by_ms": 1797620400000,
-  "last_px": 0.659
+  "last_px": 0.647
  },
  {
   "id": "2026-12-08 20:03-PENGU-short",
   "report_id": "2026-12-08 20:03",
   "created_ms": 1796754372077,
-  "checked_ms": 1796817600000,
+  "checked_ms": 1796821200000,
   "symbol": "PENGU",
   "pair": "PENGUUSDT",
   "basket": "swing",
@@ -1741,13 +1741,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.003317
+  "last_px": 0.003281
  },
  {
   "id": "2026-12-09 08:03-UNI-short",
   "report_id": "2026-12-09 08:03",
   "created_ms": 1796797188879,
-  "checked_ms": 1796817600000,
+  "checked_ms": 1796821200000,
   "symbol": "UNI",
   "pair": "UNIUSDT",
   "basket": "futures",
@@ -1794,13 +1794,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 3.838
+  "last_px": 3.839
  },
  {
   "id": "2026-12-09 08:03-GRAM-short",
   "report_id": "2026-12-09 08:03",
   "created_ms": 1796797188879,
-  "checked_ms": 1796817600000,
+  "checked_ms": 1796821200000,
   "symbol": "GRAM",
   "pair": "GRAMUSDT",
   "basket": "futures",
@@ -1846,13 +1846,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.763
+  "last_px": 0.761
  },
  {
   "id": "2026-12-09 08:03-CRV-short",
   "report_id": "2026-12-09 08:03",
   "created_ms": 1796797188879,
-  "checked_ms": 1796817600000,
+  "checked_ms": 1796821200000,
   "symbol": "CRV",
   "pair": "CRVUSDT",
   "basket": "swing",
@@ -1899,13 +1899,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.1278
+  "last_px": 0.1276
  },
  {
   "id": "2026-12-09 08:03-CAKE-short",
   "report_id": "2026-12-09 08:03",
   "created_ms": 1796797188879,
-  "checked_ms": 1796817600000,
+  "checked_ms": 1796821200000,
   "symbol": "CAKE",
   "pair": "CAKEUSDT",
   "basket": "futures",
@@ -1958,6 +1958,6 @@
   "entry_ms": 1796799600000,
   "stop0": 1.383,
   "exit_by_ms": 1797663600000,
-  "last_px": 1.336
+  "last_px": 1.333
  }
 ]
