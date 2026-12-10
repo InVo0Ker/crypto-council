@@ -512,7 +512,7 @@
   "id": "2026-12-02 20:03-ETH-short",
   "report_id": "2026-12-02 20:03",
   "created_ms": 1796235445473,
-  "checked_ms": 1796932800000,
+  "checked_ms": 1796936400000,
   "symbol": "ETH",
   "pair": "ETHUSDT",
   "basket": "futures",
@@ -582,7 +582,7 @@
     "вход"
    ]
   ],
-  "last_px": 1467.48,
+  "last_px": 1472.58,
   "entry_px": 1427.5,
   "entry_ms": 1796544000000,
   "stop0": 1560.0,
@@ -725,7 +725,7 @@
   "id": "2026-12-03 02:17-BTC-short",
   "report_id": "2026-12-03 02:17",
   "created_ms": 1796258082970,
-  "checked_ms": 1796932800000,
+  "checked_ms": 1796936400000,
   "symbol": "BTC",
   "pair": "BTCUSDT",
   "basket": "swing",
@@ -794,7 +794,7 @@
     "вход"
    ]
   ],
-  "last_px": 47468.41,
+  "last_px": 47554.06,
   "entry_px": 48600.0,
   "entry_ms": 1796626800000,
   "stop0": 53500.0,
@@ -1192,7 +1192,7 @@
   "id": "2026-12-06 08:03-SOL-short",
   "report_id": "2026-12-06 08:03",
   "created_ms": 1796537833503,
-  "checked_ms": 1796932800000,
+  "checked_ms": 1796936400000,
   "symbol": "SOL",
   "pair": "SOLUSDT",
   "basket": "futures",
@@ -1249,7 +1249,7 @@
     "вход"
    ]
   ],
-  "last_px": 59.09,
+  "last_px": 59.35,
   "entry_px": 63.25,
   "entry_ms": 1796576400000,
   "stop0": 67.0,
@@ -1259,7 +1259,7 @@
   "id": "2026-12-06 20:03-ADA-short",
   "report_id": "2026-12-06 20:03",
   "created_ms": 1796581161899,
-  "checked_ms": 1796932800000,
+  "checked_ms": 1796936400000,
   "symbol": "ADA",
   "pair": "ADAUSDT",
   "basket": "futures",
@@ -1314,7 +1314,7 @@
   "entry_ms": 1796583600000,
   "stop0": 0.138,
   "exit_by_ms": 1797447600000,
-  "last_px": 0.1276
+  "last_px": 0.1273
  },
  {
   "id": "2026-12-07 02:05-AAVE-short",
@@ -1387,7 +1387,7 @@
   "id": "2026-12-07 08:03-SUI-short",
   "report_id": "2026-12-07 08:03",
   "created_ms": 1796624302240,
-  "checked_ms": 1796932800000,
+  "checked_ms": 1796936400000,
   "symbol": "SUI",
   "pair": "SUIUSDT",
   "basket": "futures",
@@ -1441,7 +1441,7 @@
   "entry_ms": 1796626800000,
   "stop0": 0.639,
   "exit_by_ms": 1797490800000,
-  "last_px": 0.5859
+  "last_px": 0.5871
  },
  {
   "id": "2026-12-07 20:03-FIL-short",
@@ -1771,7 +1771,7 @@
   "id": "2026-12-09 08:03-UNI-short",
   "report_id": "2026-12-09 08:03",
   "created_ms": 1796797188879,
-  "checked_ms": 1796932800000,
+  "checked_ms": 1796936400000,
   "symbol": "UNI",
   "pair": "UNIUSDT",
   "basket": "futures",
@@ -1823,7 +1823,7 @@
     "вход"
    ]
   ],
-  "last_px": 3.825,
+  "last_px": 3.823,
   "entry_px": 3.9699999999999998,
   "entry_ms": 1796821200000,
   "stop0": 4.16,
@@ -1833,7 +1833,7 @@
   "id": "2026-12-09 08:03-GRAM-short",
   "report_id": "2026-12-09 08:03",
   "created_ms": 1796797188879,
-  "checked_ms": 1796932800000,
+  "checked_ms": 1796936400000,
   "symbol": "GRAM",
   "pair": "GRAMUSDT",
   "basket": "futures",
@@ -1884,7 +1884,7 @@
     "вход"
    ]
   ],
-  "last_px": 0.757,
+  "last_px": 0.755,
   "entry_px": 0.7915000000000001,
   "entry_ms": 1796824800000,
   "stop0": 0.822,
@@ -1894,7 +1894,7 @@
   "id": "2026-12-09 08:03-CRV-short",
   "report_id": "2026-12-09 08:03",
   "created_ms": 1796797188879,
-  "checked_ms": 1796932800000,
+  "checked_ms": 1796936400000,
   "symbol": "CRV",
   "pair": "CRVUSDT",
   "basket": "swing",
@@ -1946,7 +1946,7 @@
     "вход"
    ]
   ],
-  "last_px": 0.1286,
+  "last_px": 0.1285,
   "entry_px": 0.134,
   "entry_ms": 1796835600000,
   "stop0": 0.142,
@@ -1956,7 +1956,7 @@
   "id": "2026-12-09 08:03-CAKE-short",
   "report_id": "2026-12-09 08:03",
   "created_ms": 1796797188879,
-  "checked_ms": 1796932800000,
+  "checked_ms": 1796936400000,
   "symbol": "CAKE",
   "pair": "CAKEUSDT",
   "basket": "futures",
@@ -2009,13 +2009,13 @@
   "entry_ms": 1796799600000,
   "stop0": 1.383,
   "exit_by_ms": 1797663600000,
-  "last_px": 1.351
+  "last_px": 1.356
  },
  {
   "id": "2026-12-10 20:03-RENDER-short",
   "report_id": "2026-12-10 20:03",
   "created_ms": 1796926928465,
-  "checked_ms": 1796932800000,
+  "checked_ms": 1796936400000,
   "symbol": "RENDER",
   "pair": "RENDERUSDT",
   "basket": "futures",
@@ -2062,13 +2062,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 1.088
+  "last_px": 1.087
  },
  {
   "id": "2026-12-10 20:03-MNT-short",
   "report_id": "2026-12-10 20:03",
   "created_ms": 1796926928465,
-  "checked_ms": 1796932800000,
+  "checked_ms": 1796936400000,
   "symbol": "MNT",
   "pair": "HL:MNT",
   "basket": "swing",
@@ -2116,13 +2116,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.24275
+  "last_px": 0.2445
  },
  {
   "id": "2026-12-10 20:03-NEAR-short",
   "report_id": "2026-12-10 20:03",
   "created_ms": 1796926928465,
-  "checked_ms": 1796932800000,
+  "checked_ms": 1796936400000,
   "symbol": "NEAR",
   "pair": "NEARUSDT",
   "basket": "futures",
@@ -2169,8 +2169,17 @@
   "filter_bypass": null,
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "pending",
-  "events": [],
-  "last_px": 2.692
+  "status": "active",
+  "events": [
+   [
+    1796932800000,
+    "вход"
+   ]
+  ],
+  "last_px": 2.687,
+  "entry_px": 2.72,
+  "entry_ms": 1796932800000,
+  "stop0": 2.87,
+  "exit_by_ms": 1797796800000
  }
 ]
