@@ -512,7 +512,7 @@
   "id": "2026-12-02 20:03-ETH-short",
   "report_id": "2026-12-02 20:03",
   "created_ms": 1796235445473,
-  "checked_ms": 1796925600000,
+  "checked_ms": 1796929200000,
   "symbol": "ETH",
   "pair": "ETHUSDT",
   "basket": "futures",
@@ -540,7 +540,7 @@
   "when": "Держать sell-лимитки 1400-1455 на откат к фибо/FVG/EMA20; цена 1389 чуть ниже зоны — ждать отскок; снять, если нет входа к 8 дек 14:00",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 68,
+  "quality": 62,
   "setup": "range_bounce",
   "confluence": [
    "сопротивление 1721 (6 касаний) + фибо 0.618 (1703)",
@@ -582,7 +582,7 @@
     "вход"
    ]
   ],
-  "last_px": 1474.38,
+  "last_px": 1469.2,
   "entry_px": 1427.5,
   "entry_ms": 1796544000000,
   "stop0": 1560.0,
@@ -725,7 +725,7 @@
   "id": "2026-12-03 02:17-BTC-short",
   "report_id": "2026-12-03 02:17",
   "created_ms": 1796258082970,
-  "checked_ms": 1796925600000,
+  "checked_ms": 1796929200000,
   "symbol": "BTC",
   "pair": "BTCUSDT",
   "basket": "swing",
@@ -794,7 +794,7 @@
     "вход"
    ]
   ],
-  "last_px": 47709.51,
+  "last_px": 47523.29,
   "entry_px": 48600.0,
   "entry_ms": 1796626800000,
   "stop0": 53500.0,
@@ -1059,7 +1059,7 @@
   "id": "2026-12-05 00:17-BNB-short",
   "report_id": "2026-12-05 00:17",
   "created_ms": 1796423439109,
-  "checked_ms": 1796925600000,
+  "checked_ms": 1796929200000,
   "symbol": "BNB",
   "pair": "BNBUSDT",
   "basket": "swing",
@@ -1088,7 +1088,7 @@
   "when": "Держать sell-лимитки 488-505; цена 450 сильно ниже зоны — ждать восстановительный отскок к Фибо/резисту 502.5",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 83,
+  "quality": 70,
   "setup": "trend_pullback",
   "confluence": [
    "VAL 4h 504.3 + резистанс 502.5 (3 касания)",
@@ -1104,7 +1104,7 @@
   "filter_bypass": null,
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "pending",
+  "status": "cancelled",
   "events": [
    [
     1796441503303,
@@ -1113,9 +1113,15 @@
    [
     1796840259339,
     "изменена: цели 398.6/344.0/274.6 → 436.8/399.3/351.7; вход 480.0–492.0 → 488.0–505.0"
+   ],
+   [
+    1796926928465,
+    "отменена советом"
    ]
   ],
-  "last_px": 445.69
+  "last_px": 444.06,
+  "closed_ms": 1796926928465,
+  "cancel_reason": "Снимаем ради качества портфеля: лимит 12 сделок в шорт; качество заявки 70."
  },
  {
   "id": "2026-12-06 08:03-TRX-short",
@@ -1186,7 +1192,7 @@
   "id": "2026-12-06 08:03-SOL-short",
   "report_id": "2026-12-06 08:03",
   "created_ms": 1796537833503,
-  "checked_ms": 1796925600000,
+  "checked_ms": 1796929200000,
   "symbol": "SOL",
   "pair": "SOLUSDT",
   "basket": "futures",
@@ -1216,7 +1222,7 @@
   "when": "Держать sell-лимитки 62.5–64.0 на отскок в golden pocket/FVG; цена 61.28 ниже — ждать отскок, не шортить в рынок; снять, если нет входа к 9 дек 00:00",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 70,
+  "quality": 83,
   "setup": "trend_pullback",
   "confluence": [
    "fib 0.5-0.618 (61.96-64.07)",
@@ -1243,7 +1249,7 @@
     "вход"
    ]
   ],
-  "last_px": 59.28,
+  "last_px": 59.22,
   "entry_px": 63.25,
   "entry_ms": 1796576400000,
   "stop0": 67.0,
@@ -1253,7 +1259,7 @@
   "id": "2026-12-06 20:03-ADA-short",
   "report_id": "2026-12-06 20:03",
   "created_ms": 1796581161899,
-  "checked_ms": 1796925600000,
+  "checked_ms": 1796929200000,
   "symbol": "ADA",
   "pair": "ADAUSDT",
   "basket": "futures",
@@ -1281,7 +1287,7 @@
   "when": "Выставить sell-лимитки 0.129–0.132 (golden pocket под резистом 0.134); цена 0.1293 уже в зоне — можно входить частями сейчас; снять, если нет входа к 9 дек 00:00",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 66,
+  "quality": 69,
   "setup": "trend_pullback",
   "confluence": [
    "golden pocket 0.5–0.618 = 0.1285–0.1323",
@@ -1308,7 +1314,7 @@
   "entry_ms": 1796583600000,
   "stop0": 0.138,
   "exit_by_ms": 1797447600000,
-  "last_px": 0.1284
+  "last_px": 0.1281
  },
  {
   "id": "2026-12-07 02:05-AAVE-short",
@@ -1381,7 +1387,7 @@
   "id": "2026-12-07 08:03-SUI-short",
   "report_id": "2026-12-07 08:03",
   "created_ms": 1796624302240,
-  "checked_ms": 1796925600000,
+  "checked_ms": 1796929200000,
   "symbol": "SUI",
   "pair": "SUIUSDT",
   "basket": "futures",
@@ -1409,7 +1415,7 @@
   "when": "Выставить sell-лимитки 0.600–0.612 на отскок в golden zone/EMA50; цена 0.5935 на поддержке 0.5928 — НЕ шортить в рынок, ждать возврат в зону; снять, если нет входа к 10 дек 00:00",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 79,
+  "quality": 70,
   "setup": "trend_pullback",
   "confluence": [
    "откат в фибо 0.5–0.618 (0.5896–0.6074)",
@@ -1435,7 +1441,7 @@
   "entry_ms": 1796626800000,
   "stop0": 0.639,
   "exit_by_ms": 1797490800000,
-  "last_px": 0.5921
+  "last_px": 0.5892
  },
  {
   "id": "2026-12-07 20:03-FIL-short",
@@ -1708,7 +1714,7 @@
   "id": "2026-12-08 20:03-PENGU-short",
   "report_id": "2026-12-08 20:03",
   "created_ms": 1796754372077,
-  "checked_ms": 1796925600000,
+  "checked_ms": 1796929200000,
   "symbol": "PENGU",
   "pair": "PENGUUSDT",
   "basket": "swing",
@@ -1735,7 +1741,7 @@
   "when": "Держать sell-лимитки 0.00352-0.00366 на отскок в OB/EMA; цена 0.00339 ниже — ждать возврат, не шортить в рынок",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 84,
+  "quality": 64,
   "setup": "trend_pullback",
   "confluence": [
    "ADX 4h 41.6 / 1d 50 -DI — сильный down",
@@ -1750,15 +1756,22 @@
   "filter_bypass": null,
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "pending",
-  "events": [],
-  "last_px": 0.003296
+  "status": "cancelled",
+  "events": [
+   [
+    1796926928465,
+    "отменена советом"
+   ]
+  ],
+  "last_px": 0.003304,
+  "closed_ms": 1796926928465,
+  "cancel_reason": "Снимаем ради качества портфеля: лимит 12 сделок в шорт; качество заявки 64."
  },
  {
   "id": "2026-12-09 08:03-UNI-short",
   "report_id": "2026-12-09 08:03",
   "created_ms": 1796797188879,
-  "checked_ms": 1796925600000,
+  "checked_ms": 1796929200000,
   "symbol": "UNI",
   "pair": "UNIUSDT",
   "basket": "futures",
@@ -1810,7 +1823,7 @@
     "вход"
    ]
   ],
-  "last_px": 3.855,
+  "last_px": 3.849,
   "entry_px": 3.9699999999999998,
   "entry_ms": 1796821200000,
   "stop0": 4.16,
@@ -1820,7 +1833,7 @@
   "id": "2026-12-09 08:03-GRAM-short",
   "report_id": "2026-12-09 08:03",
   "created_ms": 1796797188879,
-  "checked_ms": 1796925600000,
+  "checked_ms": 1796929200000,
   "symbol": "GRAM",
   "pair": "GRAMUSDT",
   "basket": "futures",
@@ -1848,7 +1861,7 @@
   "when": "Выставить sell-лимитки 0.785–0.798 на откат в OB/FVG/EMA20; цена 0.752 ниже — ждать возврат в зону",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 64,
+  "quality": 76,
   "setup": "smc_bos",
   "confluence": [
    "4h CHoCH down 0.774, D1 даунтренд ADX 37 (−DI)",
@@ -1871,7 +1884,7 @@
     "вход"
    ]
   ],
-  "last_px": 0.755,
+  "last_px": 0.759,
   "entry_px": 0.7915000000000001,
   "entry_ms": 1796824800000,
   "stop0": 0.822,
@@ -1881,7 +1894,7 @@
   "id": "2026-12-09 08:03-CRV-short",
   "report_id": "2026-12-09 08:03",
   "created_ms": 1796797188879,
-  "checked_ms": 1796925600000,
+  "checked_ms": 1796929200000,
   "symbol": "CRV",
   "pair": "CRVUSDT",
   "basket": "swing",
@@ -1910,7 +1923,7 @@
   "when": "Выставить sell-лимитки 0.133–0.135 на отскок к резисту; цена 0.1286 ниже — НЕ шортить в рынок, ждать возврат",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 80,
+  "quality": 73,
   "setup": "reversal",
   "confluence": [
    "ADX 1d 55.4 (−DI) — экстремально сильный тренд",
@@ -1943,7 +1956,7 @@
   "id": "2026-12-09 08:03-CAKE-short",
   "report_id": "2026-12-09 08:03",
   "created_ms": 1796797188879,
-  "checked_ms": 1796925600000,
+  "checked_ms": 1796929200000,
   "symbol": "CAKE",
   "pair": "CAKEUSDT",
   "basket": "futures",
@@ -1971,7 +1984,7 @@
   "when": "Цена 1.326 внутри OB — шортить частями сейчас, добор у 1.337; стоп 1.383 над 7-касательным резистом",
   "entry_mode": "now",
   "trade_type": "swing",
-  "quality": 63,
+  "quality": 58,
   "setup": "smc_bos",
   "confluence": [
    "CHoCH down 1.304, цена внутри медвежьего OB 1.323–1.337",
@@ -1996,6 +2009,165 @@
   "entry_ms": 1796799600000,
   "stop0": 1.383,
   "exit_by_ms": 1797663600000,
-  "last_px": 1.351
+  "last_px": 1.348
+ },
+ {
+  "id": "2026-12-10 20:03-RENDER-short",
+  "report_id": "2026-12-10 20:03",
+  "created_ms": 1796926928465,
+  "checked_ms": 1796926928465,
+  "symbol": "RENDER",
+  "pair": "RENDERUSDT",
+  "basket": "futures",
+  "action": "short",
+  "entry": [
+   1.11,
+   1.13
+  ],
+  "stop": 1.165,
+  "targets": [
+   1.0,
+   0.95,
+   0.9
+  ],
+  "rr": 2.67,
+  "confidence": 64,
+  "votes": [
+   "Claude",
+   "GPT-OSS",
+   "ChatGPT",
+   "Gemini",
+   "Nemotron"
+  ],
+  "expires_ms": 1797186128465,
+  "valid_until_ms": 1797184800000,
+  "when": "Выставить sell-лимитки 1.11-1.13 на отскок к FVG/резисту; цена 1.093 ниже — ждать возврат в зону",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "quality": 82,
+  "setup": "smc_sweep",
+  "confluence": [
+   "sweep high 1.116 на 4h (fakeout) + BOS up не удержан",
+   "дневная структура LH+LL, ADX 1d 30.3 -DI",
+   "squeeze bb 17-й перцентиль",
+   "FVG выше 1.119-1.121 как зона отказа"
+  ],
+  "votes_against": [],
+  "votes_authors": [
+   "Claude",
+   "GPT-OSS"
+  ],
+  "filter_bypass": null,
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": []
+ },
+ {
+  "id": "2026-12-10 20:03-MNT-short",
+  "report_id": "2026-12-10 20:03",
+  "created_ms": 1796926928465,
+  "checked_ms": 1796926928465,
+  "symbol": "MNT",
+  "pair": "HL:MNT",
+  "basket": "swing",
+  "action": "short",
+  "entry": [
+   0.247,
+   0.26
+  ],
+  "stop": 0.27,
+  "targets": [
+   0.2115,
+   0.19,
+   0.17
+  ],
+  "rr": 2.55,
+  "confidence": 66,
+  "votes": [
+   "ChatGPT",
+   "Gemini",
+   "Qwen",
+   "Claude",
+   "Nemotron"
+  ],
+  "expires_ms": 1797790928465,
+  "valid_until_ms": 1797184800000,
+  "when": "Выставить sell-лимитки 0.247-0.26 на отскок в сломанный уровень/OB; цена 0.241 ниже — ждать возврат, не шортить в рынок",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "quality": 81,
+  "setup": "trend_pullback",
+  "confluence": [
+   "BOS down 4h на 0.2451 + LH+LL на 4h и 1d",
+   "худшая RS к BTC -21.1% за 7д",
+   "медвежий OB 0.2509-0.254 + FVG 0.266-0.2706 + POC 0.2698",
+   "ADX 4h 40.4 / 1d 38.2 (-DI)"
+  ],
+  "votes_against": [],
+  "votes_authors": [
+   "ChatGPT",
+   "Gemini",
+   "Qwen"
+  ],
+  "filter_bypass": null,
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": []
+ },
+ {
+  "id": "2026-12-10 20:03-NEAR-short",
+  "report_id": "2026-12-10 20:03",
+  "created_ms": 1796926928465,
+  "checked_ms": 1796926928465,
+  "symbol": "NEAR",
+  "pair": "NEARUSDT",
+  "basket": "futures",
+  "action": "short",
+  "entry": [
+   2.7,
+   2.74
+  ],
+  "stop": 2.87,
+  "targets": [
+   2.42,
+   2.25,
+   2.0
+  ],
+  "rr": 2.0,
+  "confidence": 68,
+  "votes": [
+   "Claude",
+   "Gemini",
+   "Nemotron",
+   "ChatGPT"
+  ],
+  "expires_ms": 1797186128465,
+  "valid_until_ms": 1797184800000,
+  "when": "Выставить sell-лимитки 2.70-2.74 на ретест сломанного уровня; цена 2.684 ниже — ждать возврат в зону",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "quality": 78,
+  "setup": "breakout_retest",
+  "confluence": [
+   "BOS down 4h на 2.706, удержан",
+   "резист 5 касаний 2.715 = ретест сломанной границы",
+   "медвежий OB 2.761-2.838",
+   "RS к BTC -8.9% за 7д, funding -0.063%"
+  ],
+  "votes_against": [
+   "GPT-OSS"
+  ],
+  "votes_authors": [
+   "Claude",
+   "Gemini",
+   "Nemotron"
+  ],
+  "filter_bypass": null,
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": []
  }
 ]
