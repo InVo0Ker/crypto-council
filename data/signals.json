@@ -540,7 +540,7 @@
   "when": "Держать sell-лимитки 1400-1455 на откат к фибо/FVG/EMA20; цена 1389 чуть ниже зоны — ждать отскок; снять, если нет входа к 8 дек 14:00",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 62,
+  "quality": 61,
   "setup": "range_bounce",
   "confluence": [
    "сопротивление 1721 (6 касаний) + фибо 0.618 (1703)",
@@ -1222,7 +1222,7 @@
   "when": "Держать sell-лимитки 62.5–64.0 на отскок в golden pocket/FVG; цена 61.28 ниже — ждать отскок, не шортить в рынок; снять, если нет входа к 9 дек 00:00",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 83,
+  "quality": 67,
   "setup": "trend_pullback",
   "confluence": [
    "fib 0.5-0.618 (61.96-64.07)",
@@ -1287,7 +1287,7 @@
   "when": "Выставить sell-лимитки 0.129–0.132 (golden pocket под резистом 0.134); цена 0.1293 уже в зоне — можно входить частями сейчас; снять, если нет входа к 9 дек 00:00",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 69,
+  "quality": 64,
   "setup": "trend_pullback",
   "confluence": [
    "golden pocket 0.5–0.618 = 0.1285–0.1323",
@@ -1415,7 +1415,7 @@
   "when": "Выставить sell-лимитки 0.600–0.612 на отскок в golden zone/EMA50; цена 0.5935 на поддержке 0.5928 — НЕ шортить в рынок, ждать возврат в зону; снять, если нет входа к 10 дек 00:00",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 70,
+  "quality": 65,
   "setup": "trend_pullback",
   "confluence": [
    "откат в фибо 0.5–0.618 (0.5896–0.6074)",
@@ -1799,7 +1799,7 @@
   "when": "Выставить sell-лимитки 3.92–4.02 на откат к OB/EMA20; цена 3.80 ниже — ждать возврат в зону",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 70,
+  "quality": 64,
   "setup": "smc_bos",
   "confluence": [
    "4h CHoCH down 3.873, D1 структура LH+LL",
@@ -1861,7 +1861,7 @@
   "when": "Выставить sell-лимитки 0.785–0.798 на откат в OB/FVG/EMA20; цена 0.752 ниже — ждать возврат в зону",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 76,
+  "quality": 57,
   "setup": "smc_bos",
   "confluence": [
    "4h CHoCH down 0.774, D1 даунтренд ADX 37 (−DI)",
@@ -1923,7 +1923,7 @@
   "when": "Выставить sell-лимитки 0.133–0.135 на отскок к резисту; цена 0.1286 ниже — НЕ шортить в рынок, ждать возврат",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 73,
+  "quality": 55,
   "setup": "reversal",
   "confluence": [
    "ADX 1d 55.4 (−DI) — экстремально сильный тренд",
@@ -1984,7 +1984,7 @@
   "when": "Цена 1.326 внутри OB — шортить частями сейчас, добор у 1.337; стоп 1.383 над 7-касательным резистом",
   "entry_mode": "now",
   "trade_type": "swing",
-  "quality": 58,
+  "quality": 52,
   "setup": "smc_bos",
   "confluence": [
    "CHoCH down 1.304, цена внутри медвежьего OB 1.323–1.337",
@@ -2044,7 +2044,7 @@
   "when": "Выставить sell-лимитки 1.11-1.13 на отскок к FVG/резисту; цена 1.093 ниже — ждать возврат в зону",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 82,
+  "quality": 59,
   "setup": "smc_sweep",
   "confluence": [
    "sweep high 1.116 на 4h (fakeout) + BOS up не удержан",
@@ -2060,9 +2060,16 @@
   "filter_bypass": null,
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "pending",
-  "events": [],
-  "last_px": 1.073
+  "status": "cancelled",
+  "events": [
+   [
+    1796942244772,
+    "отменена советом"
+   ]
+  ],
+  "last_px": 1.073,
+  "closed_ms": 1796942244772,
+  "cancel_reason": "Снимаем ради качества портфеля: качество упало до 59 (держим заявки от 60); качество заявки 59."
  },
  {
   "id": "2026-12-10 20:03-MNT-short",
@@ -2094,10 +2101,10 @@
   ],
   "expires_ms": 1797790928465,
   "valid_until_ms": 1797184800000,
-  "when": "Выставить sell-лимитки 0.247-0.26 на отскок в сломанный уровень/OB; цена 0.241 ниже — ждать возврат, не шортить в рынок",
+  "when": "Держать sell-лимитки 0.247–0.26 (цена 0.2439); основной объём в OB 0.251–0.256; снять, если нет входа к 13 дек 20:00",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 81,
+  "quality": 80,
   "setup": "trend_pullback",
   "confluence": [
    "BOS down 4h на 0.2451 + LH+LL на 4h и 1d",
@@ -2150,7 +2157,7 @@
   "when": "Выставить sell-лимитки 2.70-2.74 на ретест сломанного уровня; цена 2.684 ниже — ждать возврат в зону",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 78,
+  "quality": 64,
   "setup": "breakout_retest",
   "confluence": [
    "BOS down 4h на 2.706, удержан",
@@ -2181,5 +2188,59 @@
   "entry_ms": 1796932800000,
   "stop0": 2.87,
   "exit_by_ms": 1797796800000
+ },
+ {
+  "id": "2026-12-11 00:25-XLM-short",
+  "report_id": "2026-12-11 00:25",
+  "created_ms": 1796942244773,
+  "checked_ms": 1796942244773,
+  "symbol": "XLM",
+  "pair": "XLMUSDT",
+  "basket": "futures",
+  "action": "short",
+  "entry": [
+   0.12,
+   0.1225
+  ],
+  "stop": 0.1252,
+  "targets": [
+   0.1125,
+   0.1103,
+   0.0953
+  ],
+  "rr": 2.22,
+  "confidence": 64,
+  "votes": [
+   "ChatGPT",
+   "Gemini",
+   "Nemotron",
+   "Qwen",
+   "Claude"
+  ],
+  "expires_ms": 1797201444773,
+  "valid_until_ms": 1797184800000,
+  "when": "Сейчас выставить sell-лимитки 0.1200–0.1225 (цена 0.1177, нужен отскок +2–4%); в рынок не шортить; снять, если нет входа к 13 дек 20:00",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "quality": 80,
+  "setup": "breakout_retest",
+  "confluence": [
+   "сопротивление 0.1201 (10 касаний) = EMA20/50 4h 0.1205/0.1201",
+   "CHoCH down 0.1202 + пробой сжатия вниз 0.1184 удерживается",
+   "медвежий OB 0.122–0.1236, ADX 1d 48.9 −DI",
+   "4 стратегии независимо (SMC, тренд, уровни, развороты)"
+  ],
+  "votes_against": [],
+  "votes_authors": [
+   "ChatGPT",
+   "Gemini",
+   "Nemotron",
+   "Qwen"
+  ],
+  "filter_bypass": null,
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": []
  }
 ]
