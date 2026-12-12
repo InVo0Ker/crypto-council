@@ -83,6 +83,35 @@ def log(msg: str):
     print(f"[{datetime.now(TZ):%H:%M:%S}] {msg}", flush=True)
 
 
+def btc_shadow(c: dict, ctx: dict, scr: dict, cfg: dict, off: set, n_ag: int, regime) -> list[dict]:
+    """Фильтр BTC отсекает идеи ещё у судьи (он знает правило), поэтому в тень ничего не попадало.
+    Берём идеи самих аналитиков в запрещённую сторону и прогоняем через те же проверки: что отсеял
+    только фильтр BTC — ведём на бумаге. В отчёт и план они не попадают."""
+    bf = ctx.get("btc_filter") or {}
+    if not bf.get("block"):
+        return []
+    planned = {(str(p.get("symbol", "")).upper(), p.get("action")) for p in c["judge"].get("plan") or []}
+    ideas = {}
+    for lst in (c.get("final_ideas") or {}).values():
+        for i in lst or []:
+            if not isinstance(i, dict):
+                continue
+            k = (str(i.get("symbol", "")).upper(), i.get("action"))
+            if k[1] == bf["block"] and k[0] != "BTC" and k not in planned:
+                ideas.setdefault(k, {**i, "symbol": k[0]})
+    if not ideas:
+        return []
+    _, rej = risk.apply(list(ideas.values()), c, scr["coins"], cfg, set(), off)
+    risk.timing(rej, cfg)
+    out = []
+    for x in rej:
+        if x.get("shadow") and "btc" in (x.get("filtered_by") or []):
+            x["quality"] = portfolio.quality(x, scr["coins"].get(x["symbol"]), n_ag, regime)
+            out.append(x)
+    log(f"  тень фильтра BTC: идей аналитиков {len(ideas)}, прошли остальные проверки {len(out)}")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -158,7 +187,7 @@ def main():
 
     if not args.dry_run:
         track.add(sig, new_plan, data["pairs"], cfg["tracking"]["horizon_days"], rid)
-        n_sh = shadow.add(sh, rejected, data["pairs"], cfg, rid)
+        n_sh = shadow.add(sh, rejected + btc_shadow(c, ctx, scr, cfg, off, n_ag, regime), data["pairs"], cfg, rid)
         shadow.save(sh)
         shadow.save_state(filters)
         log(f"Теневой учёт: +{n_sh} сделок, отсеянных фильтрами")

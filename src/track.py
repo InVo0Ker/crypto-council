@@ -65,6 +65,20 @@ def risk0(s: dict) -> float:
     return abs(s["entry_px"] - s.get("stop0", s["stop"])) or 1e-12
 
 
+BE_AT_R = 1.0  # прошли +1R в нашу сторону → стоп в точку входа: прибыльная сделка больше не может стать убыточной
+
+
+def breakeven(s: dict, best_px: float, t: int) -> bool:
+    """Перенос стопа в безубыток, когда цена прошла BE_AT_R риска в нашу сторону (стоп только приближаем)."""
+    sign = 1 if s["action"] == "long" else -1
+    e = s["entry_px"]
+    if sign * (best_px - e) >= BE_AT_R * risk0(s) and sign * (e - s["stop"]) > 0:
+        s["events"].append([t, f"безубыток: стоп {s['stop']} → {e:.6g}"])
+        s["stop"] = float(f"{e:.6g}")
+        return True
+    return False
+
+
 LEVEL_TOL = 0.015  # уровни меняем, только если сдвиг больше 1.5% — мелкий шум ИИ не дёргает ордера
 
 
@@ -164,6 +178,7 @@ def update(sig: list[dict]) -> list[dict]:
                 if (sign == 1 and hi >= s["targets"][0]) or (sign == -1 and lo <= s["targets"][0]):
                     s.update(status="tp", r=round(abs(s["targets"][0] - s["entry_px"]) / risk, 2), closed_ms=t)
                     s["events"].append([t, "цель 1"]); break
+                breakeven(s, hi if sign == 1 else lo, t)
             s["last_px"] = close
         if ks:
             s["checked_ms"] = ks[-1][0] + H

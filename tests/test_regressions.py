@@ -99,6 +99,17 @@ class Accounting(unittest.TestCase):
         self.assertEqual(s["status"], "stopped")
         self.assertEqual(s["r"], -0.29)
 
+    def test_breakeven_after_one_r(self):
+        # +1R в нашу сторону → стоп в точку входа; возврат к входу = 0R, а не −1R
+        s, t0 = self._nexo()
+        self._run(s, [candle(t0, 0.57, 0.579, 0.569, 0.575)])
+        self._run(s, [candle(s["checked_ms"], 0.575, 0.576, 0.560, 0.562)])   # 0.577−0.0155 = 0.5615 → +1R
+        self.assertEqual(s["stop"], 0.577)
+        self.assertTrue(any(ev.startswith("безубыток") for _, ev in s["events"]))
+        self._run(s, [candle(s["checked_ms"], 0.565, 0.578, 0.564, 0.576)])
+        self.assertEqual(s["status"], "stopped")
+        self.assertEqual(s["r"], 0.0)
+
     def test_audit_fixes_wrong_r_and_flags_bad_levels(self):
         s, _ = self._nexo()
         s.update(status="tp", entry_px=0.577, stop=0.5815, r=7.33, closed_ms=1)  # старый учёт без stop0
