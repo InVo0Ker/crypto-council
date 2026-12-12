@@ -44,9 +44,9 @@ agents:
     provider: openrouter
     models: ["nvidia/nemotron-3-ultra-550b-a55b:free", "nvidia/nemotron-3.5-super-vl:free"]
     lens: levels
-  - name: ERNIE                # Baidu ERNIE 5.5
+  - name: Muse                 # Meta Muse Ember 1.1 (ERNIE убрали с бесплатного тарифа OpenRouter, дек 2026)
     provider: openrouter
-    models: ["baidu/ernie-5.5-flash-preview:free", "google/gemma-4-31b-it:free"]
+    models: ["meta/muse-ember-1.1:free", "nvidia/nemotron-3.5-super-vl:free", "google/gemma-4-31b-it:free"]
     lens: breakout
   - name: GPT-OSS              # открытая модель OpenAI
     provider: groq

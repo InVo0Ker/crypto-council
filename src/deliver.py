@@ -101,6 +101,10 @@ def render(rep: dict) -> list[str]:
 
     m = [f"<b>📊 CRYPTO COUNCIL · {_dt(rep['id'])}</b>",
          f"{REGIME.get(j.get('market_regime'), '')} · BTC ${fmt_px(btc.get('price'))} ({btc.get('ch24', 0):+}%) · Страх {fg.get('now', '?')}"]
+    fl = c.get("failed") or {}
+    if fl:
+        m.append(f"⚠️ Не ответили ИИ ({len(c['agents'])} из {len(c['agents']) + len(fl)}): "
+                 + "; ".join(f"{e(k)} — {e(v)}" for k, v in fl.items()))
     if rep.get("reason"):
         m.append(f"⚡ Внеплановый: {e(rep['reason'])}")
     m += ["", f"🧭 <b>Коротко:</b> {e(_cut(j.get('headline'), 220))}"]

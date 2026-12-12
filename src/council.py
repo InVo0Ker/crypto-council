@@ -73,6 +73,20 @@ def active_agents(cfg: dict) -> list[dict]:
     return out
 
 
+FAILED: dict[str, str] = {}  # кто из ИИ не ответил в этом прогоне и почему — показываем в отчёте
+
+
+def _why(errs: list[str]) -> str:
+    t = " ".join(errs).lower()
+    if "sign in again" in t or "log out" in t or "unauthorized" in t or "401" in t:
+        return "истёк вход по подписке — нужно войти заново"
+    if "404" in t or "unavailable" in t or "not found" in t:
+        return "модель убрали у провайдера — нужна замена"
+    if "429" in t or "rate" in t or "quota" in t:
+        return "лимит бесплатного тарифа"
+    return "ошибка ответа"
+
+
 def _run(agent: dict, system: str, user: str, log) -> dict | None:
     """Пробует модели по очереди: ошибка API или сломанный JSON → следующая модель."""
     errs = []
@@ -86,6 +100,7 @@ def _run(agent: dict, system: str, user: str, log) -> dict | None:
         except Exception as e:
             errs.append(f"{m}: {str(e)[:120]}")
     log(f"  ✗ {agent['name']}: {' | '.join(errs)[:300]}")
+    FAILED.setdefault(agent["name"], _why(errs))
     return None
 
 
@@ -156,7 +171,7 @@ def run_council(cfg: dict, package: str, log=print, lite: str | None = None) -> 
             break
     if not judge:
         raise RuntimeError("Судья недоступен")
-    return {"agents": list(r1), "round1": r1, "round2": r2, "final_ideas": final_ideas,
+    return {"agents": list(r1), "failed": dict(FAILED), "round1": r1, "round2": r2, "final_ideas": final_ideas,
             "judge": judge, "judge_model": judge_name, "min_votes": min_votes, "support": support, "roles": roles}
 
 
