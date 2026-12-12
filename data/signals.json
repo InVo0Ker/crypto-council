@@ -753,7 +753,7 @@
   "when": "Держать sell-лимитки 48 000–49 200 на восстановительный отскок; цена 46 585 ниже — НЕ шортить в рынок на RSI 22.9; снять, если нет входа к 8 дек 14:00",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 60,
+  "quality": 74,
   "setup": "trend_pullback",
   "confluence": [
    "9 дек FOMC ~94.5% на хайк 25 б.п. + отток из BTC-ETF + CryptoQuant целит $50K",
@@ -1811,7 +1811,7 @@
   "when": "Выставить sell-лимитки 3.92–4.02 на откат к OB/EMA20; цена 3.80 ниже — ждать возврат в зону",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 64,
+  "quality": 62,
   "setup": "smc_bos",
   "confluence": [
    "4h CHoCH down 3.873, D1 структура LH+LL",
@@ -2335,7 +2335,7 @@
   "when": "Сейчас выставить sell-лимитки 147–151 (цена 142.9, нужен отскок +3–6%). В рынок не шортить. Снять, если нет входа к 13 дек 20:00.",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 60,
+  "quality": 56,
   "setup": "breakout_retest",
   "confluence": [
    "BOS down 4h 145.6, ретест держится",
@@ -2393,10 +2393,10 @@
   ],
   "expires_ms": 1797963353176,
   "valid_until_ms": 1797271200000,
-  "when": "Сейчас выставить sell-лимитки 0.2485–0.2535 (цена 0.239, нужен отскок +4–6%). В рынок не шортить. Снять, если нет входа к 14 дек 20:00.",
+  "when": "Держать выставленные sell-лимитки 0.2485–0.2535. Цена 0.2388, до зоны нужен отскок +4–6%. В рынок не шортить. Снять, если входа не будет к 14 дек 20:00.",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 78,
+  "quality": 84,
   "setup": "trend_pullback",
   "confluence": [
    "фибо 0.5–0.618 импульса вниз 0.2472–0.2513",
@@ -2416,5 +2416,58 @@
   "status": "pending",
   "events": [],
   "last_px": 0.2381
+ },
+ {
+  "id": "2026-12-12 23:58-ONDO-short",
+  "report_id": "2026-12-12 23:58",
+  "created_ms": 1797113257172,
+  "checked_ms": 1797113257172,
+  "symbol": "ONDO",
+  "pair": "ONDOUSDT",
+  "basket": "swing",
+  "action": "short",
+  "entry": [
+   0.225,
+   0.2285
+  ],
+  "stop": 0.2355,
+  "targets": [
+   0.2042,
+   0.194,
+   0.1835
+  ],
+  "rr": 2.58,
+  "confidence": 68,
+  "votes": [
+   "Gemini",
+   "Nemotron",
+   "Claude",
+   "Muse",
+   "Qwen"
+  ],
+  "expires_ms": 1797977257172,
+  "valid_until_ms": 1797357600000,
+  "when": "Сейчас выставить sell-лимитки 0.225–0.2285. Цена 0.2154, до зоны нужен отскок +4.5–6%. В рынок не шортить. Снять, если входа не будет к 15 дек 20:00.",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "quality": 83,
+  "setup": "trend_pullback",
+  "confluence": [
+   "Фибо 0.5–0.618 импульса 0.2391→0.2112 = 0.2252–0.2284",
+   "4h FVG 0.2227–0.2247 под зоной",
+   "EMA50 4h 0.2301 над зоной",
+   "ADX 4h 37.4 / 1d 38.6 (-DI), структура 1d LH+LL",
+   "RS vs BTC 7d -12.3%, funding 0.01% (шорты не перегреты)"
+  ],
+  "votes_against": [],
+  "votes_authors": [
+   "Gemini",
+   "Nemotron"
+  ],
+  "filter_bypass": null,
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": []
  }
 ]

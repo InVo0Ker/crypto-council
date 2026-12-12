@@ -143,5 +143,67 @@
   "exit_by_ms": 1797494400000,
   "r": -1.0,
   "closed_ms": 1796680800000
+ },
+ {
+  "id": "2026-12-12 23:58-JST-long",
+  "report_id": "2026-12-12 23:58",
+  "created_ms": 1797113257172,
+  "checked_ms": 1797113257172,
+  "symbol": "JST",
+  "pair": "JSTUSDT",
+  "basket": "spot_long",
+  "action": "long",
+  "entry": [
+   0.1496,
+   0.1504
+  ],
+  "stop": 0.1458,
+  "targets": [
+   0.1605,
+   0.1659,
+   0.1763
+  ],
+  "rr": 2.5,
+  "confidence": 66,
+  "votes": [
+   "Nemotron",
+   "Muse",
+   "GPT-OSS",
+   "Qwen",
+   "Claude"
+  ],
+  "expires_ms": 1801001257172,
+  "valid_until_ms": 1797718020000,
+  "when": null,
+  "entry_mode": null,
+  "trade_type": "spot",
+  "quality": 76,
+  "setup": "spot_accumulation",
+  "confluence": [
+   "поддержка 7 касаний 0.1481",
+   "VAL 4h 0.1416",
+   "POC 4h 0.1465",
+   "RS vs BTC +37% за 30д",
+   "CHoCH up на 4h",
+   "пробой 0.1501 с ретестом"
+  ],
+  "votes_against": [
+   "Gemini"
+  ],
+  "votes_authors": [
+   "Nemotron",
+   "Muse",
+   "GPT-OSS",
+   "Qwen"
+  ],
+  "filter_bypass": null,
+  "hold_h": 1440,
+  "hold_text": "60 дн",
+  "status": "pending",
+  "events": [],
+  "filtered_by": [
+   "btc"
+  ],
+  "reject": "BTC против лонгов (дневка down, 4h range) — новые лонги альтов не открываем"
  }
 ]
