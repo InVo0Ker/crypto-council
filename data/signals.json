@@ -753,7 +753,7 @@
   "when": "Держать sell-лимитки 48 000–49 200 на восстановительный отскок; цена 46 585 ниже — НЕ шортить в рынок на RSI 22.9; снять, если нет входа к 8 дек 14:00",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 84,
+  "quality": 82,
   "setup": "trend_pullback",
   "confluence": [
    "9 дек FOMC ~94.5% на хайк 25 б.п. + отток из BTC-ETF + CryptoQuant целит $50K",
@@ -2349,7 +2349,7 @@
   "when": "Сейчас выставить sell-лимитки 147–151 (цена 142.9, нужен отскок +3–6%). В рынок не шортить. Снять, если нет входа к 13 дек 20:00.",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 70,
+  "quality": 55,
   "setup": "breakout_retest",
   "confluence": [
    "BOS down 4h 145.6, ретест держится",
@@ -2468,10 +2468,10 @@
   ],
   "expires_ms": 1797977257172,
   "valid_until_ms": 1797444000000,
-  "when": "Держать sell-лимитки 0.2250–0.2285. Ждать отскок от текущей цены 0.2157.",
+  "when": "Держать sell-лимитки 0.2250–0.2285. Цена 0.2138, нужен отскок на 5–7%. В рынок не шортить.",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 89,
+  "quality": 81,
   "setup": "trend_pullback",
   "confluence": [
    "Фибо 0.5–0.618 импульса 0.2391→0.2112 = 0.2252–0.2284",
@@ -2524,7 +2524,7 @@
   "when": "Держать sell-лимитки 0.1035–0.1049. Ждать откат к 9-касательному сопротивлению.",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 77,
+  "quality": 61,
   "setup": "trend_pullback",
   "confluence": [
    "сопротивление 0.1044 (8 касаний) и equal highs 0.1047 (3 касания)",
@@ -2541,9 +2541,16 @@
   "filter_bypass": null,
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "pending",
-  "events": [],
-  "last_px": 0.099
+  "status": "cancelled",
+  "events": [
+   [
+    1797204976198,
+    "отменена советом"
+   ]
+  ],
+  "last_px": 0.099,
+  "closed_ms": 1797204976198,
+  "cancel_reason": "Снимаем ради качества портфеля: лимит 12 сделок в шорт; качество заявки 61."
  },
  {
   "id": "2026-12-13 20:03-WLD-short",
@@ -2577,7 +2584,7 @@
   "when": "Сейчас выставить sell-лимитки 0.2070–0.2090. Текущая цена 0.2063 у границы зоны входа.",
   "entry_mode": "limit",
   "trade_type": "intraday",
-  "quality": 88,
+  "quality": 76,
   "setup": "trend_pullback",
   "confluence": [
    "Фибо 0.618-0.66 (0.2063-0.2070)",
@@ -2605,5 +2612,58 @@
   "entry_ms": 1797202800000,
   "stop0": 0.214,
   "exit_by_ms": 1797289200000
+ },
+ {
+  "id": "2026-12-14 01:24-ENA-short",
+  "report_id": "2026-12-14 01:24",
+  "created_ms": 1797204976198,
+  "checked_ms": 1797204976198,
+  "symbol": "ENA",
+  "pair": "ENAUSDT",
+  "basket": "futures",
+  "action": "short",
+  "entry": [
+   0.1048,
+   0.1068
+  ],
+  "stop": 0.1102,
+  "targets": [
+   0.0963,
+   0.0926,
+   0.0866
+  ],
+  "rr": 2.16,
+  "confidence": 62,
+  "votes": [
+   "Claude",
+   "Gemini",
+   "Nemotron",
+   "ChatGPT",
+   "Muse"
+  ],
+  "expires_ms": 1797464176198,
+  "valid_until_ms": 1797444000000,
+  "when": "Сейчас выставить sell-лимитки 0.1048–0.1068 (цена 0.1007, нужен отскок на 4–6%). В рынок не шортить. Снять, если нет входа к 16 дек 20:00.",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "quality": 78,
+  "setup": "range_bounce",
+  "confluence": [
+   "резист 0.1047 (6 касаний)",
+   "фибо 0.5–0.618 = 0.1046–0.1065",
+   "VAH 4H 0.1076 + FVG 0.1072–0.1088",
+   "4H LH+LL, D1 down"
+  ],
+  "votes_against": [],
+  "votes_authors": [
+   "Claude",
+   "Gemini",
+   "Nemotron"
+  ],
+  "filter_bypass": null,
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": []
  }
 ]
