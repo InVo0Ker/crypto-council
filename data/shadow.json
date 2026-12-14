@@ -148,7 +148,7 @@
   "id": "2026-12-12 23:58-JST-long",
   "report_id": "2026-12-12 23:58",
   "created_ms": 1797113257172,
-  "checked_ms": 1797206400000,
+  "checked_ms": 1797231600000,
   "symbol": "JST",
   "pair": "JSTUSDT",
   "basket": "spot_long",
@@ -205,6 +205,6 @@
    "btc"
   ],
   "reject": "BTC против лонгов (дневка down, 4h range) — новые лонги альтов не открываем",
-  "last_px": 0.15483
+  "last_px": 0.15348
  }
 ]
