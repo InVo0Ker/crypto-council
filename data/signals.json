@@ -512,7 +512,7 @@
   "id": "2026-12-02 20:03-ETH-short",
   "report_id": "2026-12-02 20:03",
   "created_ms": 1796235445473,
-  "checked_ms": 1797314400000,
+  "checked_ms": 1797386400000,
   "symbol": "ETH",
   "pair": "ETHUSDT",
   "basket": "futures",
@@ -582,7 +582,7 @@
     "вход"
    ]
   ],
-  "last_px": 1382.76,
+  "last_px": 1386.05,
   "entry_px": 1427.5,
   "entry_ms": 1796544000000,
   "stop0": 1560.0,
@@ -1206,7 +1206,7 @@
   "id": "2026-12-06 08:03-SOL-short",
   "report_id": "2026-12-06 08:03",
   "created_ms": 1796537833503,
-  "checked_ms": 1797314400000,
+  "checked_ms": 1797386400000,
   "symbol": "SOL",
   "pair": "SOLUSDT",
   "basket": "futures",
@@ -1267,7 +1267,7 @@
     "безубыток: стоп 67.0 → 63.25"
    ]
   ],
-  "last_px": 55.57,
+  "last_px": 54.94,
   "entry_px": 63.25,
   "entry_ms": 1796576400000,
   "stop0": 67.0,
@@ -1277,7 +1277,7 @@
   "id": "2026-12-06 20:03-ADA-short",
   "report_id": "2026-12-06 20:03",
   "created_ms": 1796581161899,
-  "checked_ms": 1797314400000,
+  "checked_ms": 1797386400000,
   "symbol": "ADA",
   "pair": "ADAUSDT",
   "basket": "futures",
@@ -1336,7 +1336,7 @@
   "entry_ms": 1796583600000,
   "stop0": 0.138,
   "exit_by_ms": 1797447600000,
-  "last_px": 0.1182
+  "last_px": 0.1199
  },
  {
   "id": "2026-12-07 02:05-AAVE-short",
@@ -1409,7 +1409,7 @@
   "id": "2026-12-07 08:03-SUI-short",
   "report_id": "2026-12-07 08:03",
   "created_ms": 1796624302240,
-  "checked_ms": 1797314400000,
+  "checked_ms": 1797386400000,
   "symbol": "SUI",
   "pair": "SUIUSDT",
   "basket": "futures",
@@ -1467,7 +1467,7 @@
   "entry_ms": 1796626800000,
   "stop0": 0.639,
   "exit_by_ms": 1797490800000,
-  "last_px": 0.5449
+  "last_px": 0.5294
  },
  {
   "id": "2026-12-07 20:03-FIL-short",
@@ -2476,7 +2476,7 @@
   "id": "2026-12-12 23:58-ONDO-short",
   "report_id": "2026-12-12 23:58",
   "created_ms": 1797113257172,
-  "checked_ms": 1797314400000,
+  "checked_ms": 1797386400000,
   "symbol": "ONDO",
   "pair": "ONDOUSDT",
   "basket": "swing",
@@ -2529,7 +2529,7 @@
     "изменена: стоп 0.2355 → 0.2245; цели 0.2042/0.194/0.1835 → 0.1901/0.1768/0.168; вход 0.225–0.2285 → 0.2145–0.2185"
    ]
   ],
-  "last_px": 0.2019
+  "last_px": 0.1999
  },
  {
   "id": "2026-12-13 08:03-ARB-short",
@@ -2666,7 +2666,7 @@
   "id": "2026-12-14 01:24-ENA-short",
   "report_id": "2026-12-14 01:24",
   "created_ms": 1797204976198,
-  "checked_ms": 1797314400000,
+  "checked_ms": 1797386400000,
   "symbol": "ENA",
   "pair": "ENAUSDT",
   "basket": "futures",
@@ -2712,7 +2712,7 @@
   "filter_bypass": null,
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "active",
+  "status": "stopped",
   "events": [
    [
     1797217200000,
@@ -2721,19 +2721,25 @@
    [
     1797264000000,
     "безубыток: стоп 0.1102 → 0.1058"
+   ],
+   [
+    1797336000000,
+    "стоп"
    ]
   ],
-  "last_px": 0.1017,
+  "last_px": 0.1036,
   "entry_px": 0.1058,
   "entry_ms": 1797217200000,
   "stop0": 0.1102,
-  "exit_by_ms": 1798081200000
+  "exit_by_ms": 1798081200000,
+  "r": -0.0,
+  "closed_ms": 1797336000000
  },
  {
   "id": "2026-12-15 03:22-LINK-short",
   "report_id": "2026-12-15 03:22",
   "created_ms": 1797298803093,
-  "checked_ms": 1797314400000,
+  "checked_ms": 1797386400000,
   "symbol": "LINK",
   "pair": "LINKUSDT",
   "basket": "swing",
@@ -2742,7 +2748,7 @@
    7.12,
    7.24
   ],
-  "stop": 7.42,
+  "stop": 7.18,
   "targets": [
    6.51,
    6.19,
@@ -2782,15 +2788,28 @@
   "filter_bypass": null,
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "pending",
-  "events": [],
-  "last_px": 6.871
+  "status": "active",
+  "events": [
+   [
+    1797357600000,
+    "вход"
+   ],
+   [
+    1797375600000,
+    "безубыток: стоп 7.42 → 7.18"
+   ]
+  ],
+  "last_px": 6.937,
+  "entry_px": 7.18,
+  "entry_ms": 1797357600000,
+  "stop0": 7.42,
+  "exit_by_ms": 1798221600000
  },
  {
   "id": "2026-12-15 03:22-INJ-short",
   "report_id": "2026-12-15 03:22",
   "created_ms": 1797298803093,
-  "checked_ms": 1797314400000,
+  "checked_ms": 1797386400000,
   "symbol": "INJ",
   "pair": "INJUSDT",
   "basket": "futures",
@@ -2840,7 +2859,7 @@
   "filter_bypass": null,
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "active",
+  "status": "stopped",
   "events": [
    [
     1797307200000,
@@ -2849,19 +2868,25 @@
    [
     1797307200000,
     "безубыток: стоп 5.06 → 4.895"
+   ],
+   [
+    1797325200000,
+    "стоп"
    ]
   ],
-  "last_px": 4.853,
+  "last_px": 4.773,
   "entry_px": 4.895,
   "entry_ms": 1797307200000,
   "stop0": 5.06,
-  "exit_by_ms": 1798171200000
+  "exit_by_ms": 1798171200000,
+  "r": -0.0,
+  "closed_ms": 1797325200000
  },
  {
   "id": "2026-12-15 03:22-AVAX-short-trg",
   "report_id": "2026-12-15 03:22",
   "created_ms": 1797310800000,
-  "checked_ms": 1797310800000,
+  "checked_ms": 1797386400000,
   "symbol": "AVAX",
   "pair": "AVAXUSDT",
   "basket": "futures",
@@ -2897,6 +2922,7 @@
     1797310800000,
     "вход"
    ]
-  ]
+  ],
+  "last_px": 5.511
  }
 ]
