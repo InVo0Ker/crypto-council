@@ -148,7 +148,7 @@
   "id": "2026-12-12 23:58-JST-long",
   "report_id": "2026-12-12 23:58",
   "created_ms": 1797113257172,
-  "checked_ms": 1797300000000,
+  "checked_ms": 1797415200000,
   "symbol": "JST",
   "pair": "JSTUSDT",
   "basket": "spot_long",
@@ -199,7 +199,7 @@
   "filter_bypass": null,
   "hold_h": 1440,
   "hold_text": "60 дн",
-  "status": "active",
+  "status": "stopped",
   "events": [
    [
     1797246000000,
@@ -212,16 +212,22 @@
    [
     1797260400000,
     "безубыток: стоп 0.15 → 0.15"
+   ],
+   [
+    1797325200000,
+    "стоп"
    ]
   ],
   "filtered_by": [
    "btc"
   ],
   "reject": "BTC против лонгов (дневка down, 4h range) — новые лонги альтов не открываем",
-  "last_px": 0.15219,
+  "last_px": 0.15099,
   "entry_px": 0.15000000000000002,
   "entry_ms": 1797246000000,
   "stop0": 0.1458,
-  "exit_by_ms": 1802430000000
+  "exit_by_ms": 1802430000000,
+  "r": -0.0,
+  "closed_ms": 1797325200000
  }
 ]
