@@ -1289,7 +1289,7 @@
   "id": "2026-12-06 20:03-ADA-short",
   "report_id": "2026-12-06 20:03",
   "created_ms": 1796581161899,
-  "checked_ms": 1797447600000,
+  "checked_ms": 1797451200000,
   "symbol": "ADA",
   "pair": "ADAUSDT",
   "basket": "futures",
@@ -1333,7 +1333,7 @@
   "filter_bypass": null,
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "active",
+  "status": "timeout",
   "events": [
    [
     1796583600000,
@@ -1342,13 +1342,19 @@
    [
     1797001200000,
     "безубыток: стоп 0.138 → 0.1305"
+   ],
+   [
+    1797448674620,
+    "время сделки вышло"
    ]
   ],
   "entry_px": 0.1305,
   "entry_ms": 1796583600000,
   "stop0": 0.138,
   "exit_by_ms": 1797447600000,
-  "last_px": 0.1174
+  "last_px": 0.1192,
+  "r": 1.51,
+  "closed_ms": 1797448674620
  },
  {
   "id": "2026-12-07 02:05-AAVE-short",
@@ -1421,7 +1427,7 @@
   "id": "2026-12-07 08:03-SUI-short",
   "report_id": "2026-12-07 08:03",
   "created_ms": 1796624302240,
-  "checked_ms": 1797447600000,
+  "checked_ms": 1797451200000,
   "symbol": "SUI",
   "pair": "SUIUSDT",
   "basket": "futures",
@@ -1479,7 +1485,7 @@
   "entry_ms": 1796626800000,
   "stop0": 0.639,
   "exit_by_ms": 1797490800000,
-  "last_px": 0.5181
+  "last_px": 0.5261
  },
  {
   "id": "2026-12-07 20:03-FIL-short",
@@ -2488,7 +2494,7 @@
   "id": "2026-12-12 23:58-ONDO-short",
   "report_id": "2026-12-12 23:58",
   "created_ms": 1797113257172,
-  "checked_ms": 1797447600000,
+  "checked_ms": 1797451200000,
   "symbol": "ONDO",
   "pair": "ONDOUSDT",
   "basket": "swing",
@@ -2541,7 +2547,7 @@
     "изменена: стоп 0.2355 → 0.2245; цели 0.2042/0.194/0.1835 → 0.1901/0.1768/0.168; вход 0.225–0.2285 → 0.2145–0.2185"
    ]
   ],
-  "last_px": 0.1962
+  "last_px": 0.1992
  },
  {
   "id": "2026-12-13 08:03-ARB-short",
@@ -2751,7 +2757,7 @@
   "id": "2026-12-15 03:22-LINK-short",
   "report_id": "2026-12-15 03:22",
   "created_ms": 1797298803093,
-  "checked_ms": 1797447600000,
+  "checked_ms": 1797451200000,
   "symbol": "LINK",
   "pair": "LINKUSDT",
   "basket": "swing",
@@ -2811,7 +2817,7 @@
     "безубыток: стоп 7.42 → 7.18"
    ]
   ],
-  "last_px": 6.752,
+  "last_px": 6.855,
   "entry_px": 7.18,
   "entry_ms": 1797357600000,
   "stop0": 7.42,
@@ -2898,7 +2904,7 @@
   "id": "2026-12-15 03:22-AVAX-short-trg",
   "report_id": "2026-12-15 03:22",
   "created_ms": 1797310800000,
-  "checked_ms": 1797447600000,
+  "checked_ms": 1797451200000,
   "symbol": "AVAX",
   "pair": "AVAXUSDT",
   "basket": "futures",
@@ -2935,14 +2941,14 @@
     "вход"
    ]
   ],
-  "last_px": 5.482,
+  "last_px": 5.571,
   "quality": 83
  },
  {
   "id": "2026-12-16 19:01-BTC-short",
   "report_id": "2026-12-16 19:01",
   "created_ms": 1797441575348,
-  "checked_ms": 1797447600000,
+  "checked_ms": 1797451200000,
   "symbol": "BTC",
   "pair": "BTCUSDT",
   "basket": "futures",
@@ -2992,6 +2998,6 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 42586.25
+  "last_px": 43562.19
  }
 ]
