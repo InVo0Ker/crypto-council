@@ -145,5 +145,15 @@ class RiskRules(unittest.TestCase):
         self.assertTrue(rej[0]["shadow"])
 
 
+
+class TestAgentJunk(unittest.TestCase):
+    def test_string_items_dropped(self):
+        """16.12: ИИ вернул строку в списке идей → прогон упал с 'str' object has no attribute 'get'."""
+        from src import council
+        d = council._clean({"revised_ideas": ["SOL long", {"symbol": "SOL", "action": "long"}], "critique": "нет", "ideas": None})
+        self.assertEqual(d["revised_ideas"], [{"symbol": "SOL", "action": "long"}])
+        self.assertEqual(d["critique"], [])
+        council.tally({"A": d["revised_ideas"]}, {"A": d}, {"B": council._clean({"critique": ["ok"]})}, {})
+
 if __name__ == "__main__":
     unittest.main()

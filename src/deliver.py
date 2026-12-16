@@ -72,7 +72,7 @@ MODE = {"now": "входить сейчас", "limit": "выставить ли�
 BNAME = {"spot_long": "спот", "swing": "свинг", "futures": "фьючерс", "early_alts": "ранний альт"}
 
 
-SITE = "https://invo0ker.github.io/crypto-council/"
+SITE = "https://main-vskrynnyk.github.io/crypto-council/"
 SHORT_T = {"scalp": "скальп", "intraday": "интрадей", "swing": "свинг", "position": "позиционная", "spot": "спот"}
 
 

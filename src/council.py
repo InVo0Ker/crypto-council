@@ -87,13 +87,27 @@ def _why(errs: list[str]) -> str:
     return "ошибка ответа"
 
 
+LISTS = ("ideas", "revised_ideas", "critique", "watchlist", "avoid", "plan")
+
+
+def _clean(d) -> dict:
+    """ИИ иногда пишет в списке строку вместо объекта — такие элементы выкидываем, чтобы прогон не падал."""
+    if not isinstance(d, dict):
+        raise ValueError("ответ не JSON-объект")
+    for k in LISTS:
+        v = d.get(k)
+        if v is not None:
+            d[k] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+    return d
+
+
 def _run(agent: dict, system: str, user: str, log) -> dict | None:
     """Пробует модели по очереди: ошибка API или сломанный JSON → следующая модель."""
     errs = []
     for m in agent["models"]:
         try:
             text, model = llm.complete(agent["provider"], [m], system, user, web=agent.get("web", False))
-            data = llm.parse_json(text)
+            data = _clean(llm.parse_json(text))
             data["_model"] = model
             log(f"  ✓ {agent['name']} ({model})")
             return data
