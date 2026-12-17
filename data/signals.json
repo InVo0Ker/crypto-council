@@ -2529,7 +2529,7 @@
   "when": "Держать действующие sell-лимитки 0,2145–0,2185 (цена 0,2092, нужен отскок +2,5–4,5%). Снять, если входа нет к 17 дек 20:00.",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 82,
+  "quality": 86,
   "setup": "trend_pullback",
   "confluence": [
    "Фибо 0.5–0.618 импульса 0.2391→0.2112 = 0.2252–0.2284",
@@ -3004,7 +3004,7 @@
   "when": "Держать действующие sell-лимитки 45 800–46 400 (цена 45 115, нужен отскок +1,5–2,9%). В рынок не шортить. Снять, если входа нет к 19 дек 19:00.",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 86,
+  "quality": 88,
   "setup": "trend_pullback",
   "confluence": [
    "Фибо 0.5–0.618 импульса 48 745→42 667: 45 706–46 423",
@@ -3142,10 +3142,10 @@
   ],
   "expires_ms": 1797790750838,
   "valid_until_ms": 1797703200000,
-  "when": "Сейчас выставить sell-лимитки 693–710 (цена 677, нужен отскок +2,3–4,8%). В рынок не шортить. Снять, если входа нет к 19 дек 20:00.",
+  "when": "Держать выставленные sell-лимитки 693–710 (цена 678, нужен отскок +2,2–4,7%); в рынок не шортить; снять, если входа нет к 19 дек 20:00.",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 87,
+  "quality": 82,
   "setup": "trend_pullback",
   "confluence": [
    "FVG 691,4–693,8 + EMA50 4ч 691,6 + VAL 691,2",
@@ -3197,10 +3197,10 @@
   ],
   "expires_ms": 1798395550838,
   "valid_until_ms": 1797703200000,
-  "when": "Сейчас выставить sell-лимитки 0,2113–0,2160 (цена 0,2061, нужен отскок +2,5–4,8%). Снять, если входа нет к 19 дек 20:00.",
+  "when": "Держать выставленные sell-лимитки 0,2113–0,2160 (цена 0,2068, нужен отскок +2,2–4,5%); в рынок не шортить; снять, если входа нет к 19 дек 20:00.",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 81,
+  "quality": 89,
   "setup": "trend_pullback",
   "confluence": [
    "резист 0,2113 (4 касания) = D1 BOS down 0,2115",
@@ -3222,5 +3222,112 @@
   "status": "pending",
   "events": [],
   "last_px": 0.20678
+ },
+ {
+  "id": "2026-12-17 23:58-ETH-short",
+  "report_id": "2026-12-17 23:58",
+  "created_ms": 1797545313817,
+  "checked_ms": 1797545313817,
+  "symbol": "ETH",
+  "pair": "ETHUSDT",
+  "basket": "futures",
+  "action": "short",
+  "entry": [
+   1505.0,
+   1530.0
+  ],
+  "stop": 1562.0,
+  "targets": [
+   1412.5,
+   1381.0,
+   1315.0
+  ],
+  "rr": 2.36,
+  "confidence": 60,
+  "votes": [
+   "Claude",
+   "Nemotron",
+   "Muse",
+   "GPT-OSS",
+   "ChatGPT",
+   "Gemini"
+  ],
+  "expires_ms": 1797804513817,
+  "valid_until_ms": 1797703200000,
+  "when": "Сейчас выставить sell-лимитки 1 505–1 530 (цена 1 491, нужен отскок +0,9–2,6%); в рынок не шортить; снять, если входа нет к 19 дек 20:00.",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "quality": 81,
+  "setup": "smc_sweep",
+  "confluence": [
+   "sweep buy-side 1 497,8 с закрытием ниже",
+   "сопротивление 1 535,6 (5 касаний), верх range20 1 494,8",
+   "дневной LH+LL, ADX 1д 43 -DI, цена ниже EMA50 1д 1 741",
+   "отскок +10% на vol_x 0,5"
+  ],
+  "votes_against": [],
+  "votes_authors": [
+   "Claude",
+   "Nemotron",
+   "Muse",
+   "GPT-OSS"
+  ],
+  "filter_bypass": null,
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": []
+ },
+ {
+  "id": "2026-12-17 23:58-STX-short",
+  "report_id": "2026-12-17 23:58",
+  "created_ms": 1797545313817,
+  "checked_ms": 1797545313817,
+  "symbol": "STX",
+  "pair": "STXUSDT",
+  "basket": "swing",
+  "action": "short",
+  "entry": [
+   0.1855,
+   0.19
+  ],
+  "stop": 0.1975,
+  "targets": [
+   0.1656,
+   0.1589,
+   0.1503
+  ],
+  "rr": 2.27,
+  "confidence": 60,
+  "votes": [
+   "Claude",
+   "Gemini",
+   "Nemotron",
+   "ChatGPT"
+  ],
+  "expires_ms": 1798409313817,
+  "valid_until_ms": 1797703200000,
+  "when": "Сейчас выставить sell-лимитки 0,1855–0,1900 (цена 0,1770, нужен отскок +4,8–7,3%); в рынок не шортить; снять, если входа нет к 19 дек 20:00.",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "quality": 79,
+  "setup": "trend_pullback",
+  "confluence": [
+   "Фибо 0.618–0.786 = 0,1809–0,1850",
+   "FVG 4ч 0,1887–0,1904 + EMA50 4ч 0,1907",
+   "дневной CHoCH down 0,1709, оба ТФ -DI",
+   "RS vs BTC -11,2% за 7д"
+  ],
+  "votes_against": [],
+  "votes_authors": [
+   "Claude",
+   "Gemini",
+   "Nemotron"
+  ],
+  "filter_bypass": null,
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": []
  }
 ]
