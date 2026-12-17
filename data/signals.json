@@ -2500,7 +2500,7 @@
   "id": "2026-12-12 23:58-ONDO-short",
   "report_id": "2026-12-12 23:58",
   "created_ms": 1797113257172,
-  "checked_ms": 1797530400000,
+  "checked_ms": 1797534000000,
   "symbol": "ONDO",
   "pair": "ONDOUSDT",
   "basket": "swing",
@@ -2529,7 +2529,7 @@
   "when": "Держать действующие sell-лимитки 0,2145–0,2185 (цена 0,2092, нужен отскок +2,5–4,5%). Снять, если входа нет к 17 дек 20:00.",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 90,
+  "quality": 82,
   "setup": "trend_pullback",
   "confluence": [
    "Фибо 0.5–0.618 импульса 0.2391→0.2112 = 0.2252–0.2284",
@@ -2557,7 +2557,7 @@
     "вход"
    ]
   ],
-  "last_px": 0.2161,
+  "last_px": 0.2158,
   "entry_px": 0.2165,
   "entry_ms": 1797526800000,
   "stop0": 0.2245,
@@ -2974,7 +2974,7 @@
   "id": "2026-12-16 19:01-BTC-short",
   "report_id": "2026-12-16 19:01",
   "created_ms": 1797441575348,
-  "checked_ms": 1797530400000,
+  "checked_ms": 1797534000000,
   "symbol": "BTC",
   "pair": "BTCUSDT",
   "basket": "futures",
@@ -3004,7 +3004,7 @@
   "when": "Держать действующие sell-лимитки 45 800–46 400 (цена 45 115, нужен отскок +1,5–2,9%). В рынок не шортить. Снять, если входа нет к 19 дек 19:00.",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 89,
+  "quality": 86,
   "setup": "trend_pullback",
   "confluence": [
    "Фибо 0.5–0.618 импульса 48 745→42 667: 45 706–46 423",
@@ -3029,7 +3029,7 @@
     "вход"
    ]
   ],
-  "last_px": 46138.44,
+  "last_px": 46259.05,
   "entry_px": 46100.0,
   "entry_ms": 1797505200000,
   "stop0": 47600.0,
@@ -3109,5 +3109,116 @@
   "exit_by_ms": 1798354800000,
   "r": -1.0,
   "closed_ms": 1797526800000
+ },
+ {
+  "id": "2026-12-17 20:03-ZEC-short",
+  "report_id": "2026-12-17 20:03",
+  "created_ms": 1797531550838,
+  "checked_ms": 1797531550838,
+  "symbol": "ZEC",
+  "pair": "ZECUSDT",
+  "basket": "futures",
+  "action": "short",
+  "entry": [
+   693.0,
+   710.0
+  ],
+  "stop": 733.0,
+  "targets": [
+   625.0,
+   594.0,
+   554.0
+  ],
+  "rr": 2.43,
+  "confidence": 61,
+  "votes": [
+   "Claude",
+   "Gemini",
+   "Nemotron",
+   "ChatGPT",
+   "Muse",
+   "GPT-OSS",
+   "Qwen"
+  ],
+  "expires_ms": 1797790750838,
+  "valid_until_ms": 1797703200000,
+  "when": "Сейчас выставить sell-лимитки 693–710 (цена 677, нужен отскок +2,3–4,8%). В рынок не шортить. Снять, если входа нет к 19 дек 20:00.",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "quality": 87,
+  "setup": "trend_pullback",
+  "confluence": [
+   "FVG 691,4–693,8 + EMA50 4ч 691,6 + VAL 691,2",
+   "Фибо 0,786 = 707,5, резист 714,6 (5 касаний)",
+   "4ч ADX 40,8 -DI, D1 CHoCH down 722,4",
+   "RS к BTC −8,2% за 7д"
+  ],
+  "votes_against": [],
+  "votes_authors": [
+   "Claude",
+   "Gemini",
+   "Nemotron"
+  ],
+  "filter_bypass": null,
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": []
+ },
+ {
+  "id": "2026-12-17 20:03-MNT-short",
+  "report_id": "2026-12-17 20:03",
+  "created_ms": 1797531550838,
+  "checked_ms": 1797531550838,
+  "symbol": "MNT",
+  "pair": "HL:MNT",
+  "basket": "swing",
+  "action": "short",
+  "entry": [
+   0.2113,
+   0.216
+  ],
+  "stop": 0.2275,
+  "targets": [
+   0.1829,
+   0.1713,
+   0.1567
+  ],
+  "rr": 2.22,
+  "confidence": 61,
+  "votes": [
+   "Claude",
+   "Gemini",
+   "Nemotron",
+   "ChatGPT",
+   "Muse",
+   "GPT-OSS"
+  ],
+  "expires_ms": 1798395550838,
+  "valid_until_ms": 1797703200000,
+  "when": "Сейчас выставить sell-лимитки 0,2113–0,2160 (цена 0,2061, нужен отскок +2,5–4,8%). Снять, если входа нет к 19 дек 20:00.",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "quality": 81,
+  "setup": "trend_pullback",
+  "confluence": [
+   "резист 0,2113 (4 касания) = D1 BOS down 0,2115",
+   "FVG 0,2143–0,215, Фибо 0,786 0,2161, VAL 0,2162",
+   "D1 ADX 44,9 -DI, 4ч ADX 31,9 -DI",
+   "RS к BTC −11,7% за 7д, −17,2% за 30д"
+  ],
+  "votes_against": [
+   "Qwen"
+  ],
+  "votes_authors": [
+   "Claude",
+   "Gemini",
+   "Nemotron"
+  ],
+  "filter_bypass": null,
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": []
  }
 ]
