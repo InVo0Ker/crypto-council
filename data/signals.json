@@ -2500,7 +2500,7 @@
   "id": "2026-12-12 23:58-ONDO-short",
   "report_id": "2026-12-12 23:58",
   "created_ms": 1797113257172,
-  "checked_ms": 1797526800000,
+  "checked_ms": 1797530400000,
   "symbol": "ONDO",
   "pair": "ONDOUSDT",
   "basket": "swing",
@@ -2546,14 +2546,22 @@
   "filter_bypass": null,
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "pending",
+  "status": "active",
   "events": [
    [
     1797298803093,
     "изменена: стоп 0.2355 → 0.2245; цели 0.2042/0.194/0.1835 → 0.1901/0.1768/0.168; вход 0.225–0.2285 → 0.2145–0.2185"
+   ],
+   [
+    1797526800000,
+    "вход"
    ]
   ],
-  "last_px": 0.2123
+  "last_px": 0.2161,
+  "entry_px": 0.2165,
+  "entry_ms": 1797526800000,
+  "stop0": 0.2245,
+  "exit_by_ms": 1798390800000
  },
  {
   "id": "2026-12-13 08:03-ARB-short",
@@ -2966,7 +2974,7 @@
   "id": "2026-12-16 19:01-BTC-short",
   "report_id": "2026-12-16 19:01",
   "created_ms": 1797441575348,
-  "checked_ms": 1797526800000,
+  "checked_ms": 1797530400000,
   "symbol": "BTC",
   "pair": "BTCUSDT",
   "basket": "futures",
@@ -3021,7 +3029,7 @@
     "вход"
    ]
   ],
-  "last_px": 45555.5,
+  "last_px": 46138.44,
   "entry_px": 46100.0,
   "entry_ms": 1797505200000,
   "stop0": 47600.0,
@@ -3031,7 +3039,7 @@
   "id": "2026-12-17 01:57-SOL-short",
   "report_id": "2026-12-17 01:57",
   "created_ms": 1797466275671,
-  "checked_ms": 1797526800000,
+  "checked_ms": 1797530400000,
   "symbol": "SOL",
   "pair": "SOLUSDT",
   "basket": "futures",
@@ -3083,17 +3091,23 @@
   "filter_bypass": null,
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "active",
+  "status": "stopped",
   "events": [
    [
     1797490800000,
     "вход"
+   ],
+   [
+    1797526800000,
+    "стоп"
    ]
   ],
   "last_px": 57.31,
   "entry_px": 56.45,
   "entry_ms": 1797490800000,
   "stop0": 58.5,
-  "exit_by_ms": 1798354800000
+  "exit_by_ms": 1798354800000,
+  "r": -1.0,
+  "closed_ms": 1797526800000
  }
 ]
