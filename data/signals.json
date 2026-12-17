@@ -1427,7 +1427,7 @@
   "id": "2026-12-07 08:03-SUI-short",
   "report_id": "2026-12-07 08:03",
   "created_ms": 1796624302240,
-  "checked_ms": 1797490800000,
+  "checked_ms": 1797494400000,
   "symbol": "SUI",
   "pair": "SUIUSDT",
   "basket": "futures",
@@ -1470,7 +1470,7 @@
   "filter_bypass": null,
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "active",
+  "status": "timeout",
   "events": [
    [
     1796626800000,
@@ -1479,13 +1479,19 @@
    [
     1796655600000,
     "безубыток: стоп 0.639 → 0.606"
+   ],
+   [
+    1797491844244,
+    "время сделки вышло"
    ]
   ],
   "entry_px": 0.606,
   "entry_ms": 1796626800000,
   "stop0": 0.639,
   "exit_by_ms": 1797490800000,
-  "last_px": 0.5448
+  "last_px": 0.5478,
+  "r": 1.76,
+  "closed_ms": 1797491844244
  },
  {
   "id": "2026-12-07 20:03-FIL-short",
@@ -2494,7 +2500,7 @@
   "id": "2026-12-12 23:58-ONDO-short",
   "report_id": "2026-12-12 23:58",
   "created_ms": 1797113257172,
-  "checked_ms": 1797490800000,
+  "checked_ms": 1797494400000,
   "symbol": "ONDO",
   "pair": "ONDOUSDT",
   "basket": "swing",
@@ -2547,7 +2553,7 @@
     "изменена: стоп 0.2355 → 0.2245; цели 0.2042/0.194/0.1835 → 0.1901/0.1768/0.168; вход 0.225–0.2285 → 0.2145–0.2185"
    ]
   ],
-  "last_px": 0.2082
+  "last_px": 0.2079
  },
  {
   "id": "2026-12-13 08:03-ARB-short",
@@ -2960,7 +2966,7 @@
   "id": "2026-12-16 19:01-BTC-short",
   "report_id": "2026-12-16 19:01",
   "created_ms": 1797441575348,
-  "checked_ms": 1797490800000,
+  "checked_ms": 1797494400000,
   "symbol": "BTC",
   "pair": "BTCUSDT",
   "basket": "futures",
@@ -3010,13 +3016,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 45109.95
+  "last_px": 45164.15
  },
  {
   "id": "2026-12-17 01:57-SOL-short",
   "report_id": "2026-12-17 01:57",
   "created_ms": 1797466275671,
-  "checked_ms": 1797490800000,
+  "checked_ms": 1797494400000,
   "symbol": "SOL",
   "pair": "SOLUSDT",
   "basket": "futures",
@@ -3068,8 +3074,17 @@
   "filter_bypass": null,
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "pending",
-  "events": [],
-  "last_px": 55.8
+  "status": "active",
+  "events": [
+   [
+    1797490800000,
+    "вход"
+   ]
+  ],
+  "last_px": 55.98,
+  "entry_px": 56.45,
+  "entry_ms": 1797490800000,
+  "stop0": 58.5,
+  "exit_by_ms": 1798354800000
  }
 ]
