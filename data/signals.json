@@ -1427,7 +1427,7 @@
   "id": "2026-12-07 08:03-SUI-short",
   "report_id": "2026-12-07 08:03",
   "created_ms": 1796624302240,
-  "checked_ms": 1797472800000,
+  "checked_ms": 1797476400000,
   "symbol": "SUI",
   "pair": "SUIUSDT",
   "basket": "futures",
@@ -1485,7 +1485,7 @@
   "entry_ms": 1796626800000,
   "stop0": 0.639,
   "exit_by_ms": 1797490800000,
-  "last_px": 0.5302
+  "last_px": 0.5347
  },
  {
   "id": "2026-12-07 20:03-FIL-short",
@@ -2494,7 +2494,7 @@
   "id": "2026-12-12 23:58-ONDO-short",
   "report_id": "2026-12-12 23:58",
   "created_ms": 1797113257172,
-  "checked_ms": 1797472800000,
+  "checked_ms": 1797476400000,
   "symbol": "ONDO",
   "pair": "ONDOUSDT",
   "basket": "swing",
@@ -2547,7 +2547,7 @@
     "изменена: стоп 0.2355 → 0.2245; цели 0.2042/0.194/0.1835 → 0.1901/0.1768/0.168; вход 0.225–0.2285 → 0.2145–0.2185"
    ]
   ],
-  "last_px": 0.2001
+  "last_px": 0.2023
  },
  {
   "id": "2026-12-13 08:03-ARB-short",
@@ -2757,7 +2757,7 @@
   "id": "2026-12-15 03:22-LINK-short",
   "report_id": "2026-12-15 03:22",
   "created_ms": 1797298803093,
-  "checked_ms": 1797472800000,
+  "checked_ms": 1797476400000,
   "symbol": "LINK",
   "pair": "LINKUSDT",
   "basket": "swing",
@@ -2817,7 +2817,7 @@
     "безубыток: стоп 7.42 → 7.18"
    ]
   ],
-  "last_px": 7.005,
+  "last_px": 7.053,
   "entry_px": 7.18,
   "entry_ms": 1797357600000,
   "stop0": 7.42,
@@ -2954,7 +2954,7 @@
   "id": "2026-12-16 19:01-BTC-short",
   "report_id": "2026-12-16 19:01",
   "created_ms": 1797441575348,
-  "checked_ms": 1797472800000,
+  "checked_ms": 1797476400000,
   "symbol": "BTC",
   "pair": "BTCUSDT",
   "basket": "futures",
@@ -3004,13 +3004,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 44579.28
+  "last_px": 44879.51
  },
  {
   "id": "2026-12-17 01:57-SOL-short",
   "report_id": "2026-12-17 01:57",
   "created_ms": 1797466275671,
-  "checked_ms": 1797472800000,
+  "checked_ms": 1797476400000,
   "symbol": "SOL",
   "pair": "SOLUSDT",
   "basket": "futures",
@@ -3064,6 +3064,6 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 54.56
+  "last_px": 55.19
  }
 ]
