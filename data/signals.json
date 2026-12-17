@@ -2520,10 +2520,10 @@
   ],
   "expires_ms": 1797977257172,
   "valid_until_ms": 1797530400000,
-  "when": "Держать действующие sell-лимитки 0.2145–0.2185 (цена 0.1975). Снять, если входа нет к 17 дек 20:00.",
+  "when": "Держать действующие sell-лимитки 0,2145–0,2185 (цена 0,1996). Снять, если входа нет к 17 дек 20:00.",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 80,
+  "quality": 67,
   "setup": "trend_pullback",
   "confluence": [
    "Фибо 0.5–0.618 импульса 0.2391→0.2112 = 0.2252–0.2284",
@@ -2975,10 +2975,10 @@
   ],
   "expires_ms": 1797700775348,
   "valid_until_ms": 1797699600000,
-  "when": "Сейчас выставить sell-лимитки 45 800–46 400 (цена 43 038, нужен отскок +6.4–7.8%). В рынок не шортить. Снять, если входа нет к 19 дек 19:00.",
+  "when": "Держать действующие sell-лимитки 45 800–46 400 (цена 44 073, нужен отскок +3,9–5,3%). В рынок не шортить. Снять, если входа нет к 19 дек 19:00.",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 88,
+  "quality": 90,
   "setup": "trend_pullback",
   "confluence": [
    "Фибо 0.5–0.618 импульса 48 745→42 667: 45 706–46 423",
@@ -2999,5 +2999,64 @@
   "status": "pending",
   "events": [],
   "last_px": 43938.38
+ },
+ {
+  "id": "2026-12-17 01:57-SOL-short",
+  "report_id": "2026-12-17 01:57",
+  "created_ms": 1797466275671,
+  "checked_ms": 1797466275671,
+  "symbol": "SOL",
+  "pair": "SOLUSDT",
+  "basket": "futures",
+  "action": "short",
+  "entry": [
+   56.0,
+   56.9
+  ],
+  "stop": 58.5,
+  "targets": [
+   52.1,
+   50.17,
+   46.6
+  ],
+  "rr": 2.12,
+  "confidence": 60,
+  "votes": [
+   "Claude",
+   "ChatGPT",
+   "Gemini",
+   "Nemotron",
+   "Muse",
+   "GPT-OSS",
+   "Qwen"
+  ],
+  "expires_ms": 1797725475671,
+  "valid_until_ms": 1797699600000,
+  "when": "Сейчас выставить sell-лимитки 56,0–56,9 (цена 54,22, нужен отскок +3,3–4,9%). В рынок не шортить. Снять, если входа нет к 19 дек 19:00.",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "quality": 93,
+  "setup": "trend_pullback",
+  "confluence": [
+   "медвежий OB 54,75–55,96 и EMA20 4h 55,74",
+   "сопротивление 56,79 (3 касания) и Фибо 0.382 = 56,9",
+   "BOS вниз 54,62, ретест удержан (holding=true)",
+   "ADX 1d 40 и 4h 30,7 по -DI",
+   "сетап независимо нашли 6 аналитиков (SMC, тренд, уровни, пробои, деривативы)"
+  ],
+  "votes_against": [],
+  "votes_authors": [
+   "Claude",
+   "ChatGPT",
+   "Gemini",
+   "Nemotron",
+   "Muse",
+   "GPT-OSS"
+  ],
+  "filter_bypass": null,
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": []
  }
 ]
