@@ -2984,7 +2984,7 @@
   "id": "2026-12-16 19:01-BTC-short",
   "report_id": "2026-12-16 19:01",
   "created_ms": 1797441575348,
-  "checked_ms": 1797631200000,
+  "checked_ms": 1797634800000,
   "symbol": "BTC",
   "pair": "BTCUSDT",
   "basket": "futures",
@@ -3032,7 +3032,7 @@
   "filter_bypass": null,
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "active",
+  "status": "stopped",
   "events": [
    [
     1797505200000,
@@ -3041,13 +3041,19 @@
    [
     1797562800000,
     "безубыток: стоп 47600.0 → 46100"
+   ],
+   [
+    1797631200000,
+    "стоп"
    ]
   ],
   "last_px": 45574.7,
   "entry_px": 46100.0,
   "entry_ms": 1797505200000,
   "stop0": 47600.0,
-  "exit_by_ms": 1798369200000
+  "exit_by_ms": 1798369200000,
+  "r": -0.0,
+  "closed_ms": 1797631200000
  },
  {
   "id": "2026-12-17 01:57-SOL-short",
@@ -3128,7 +3134,7 @@
   "id": "2026-12-17 20:03-ZEC-short",
   "report_id": "2026-12-17 20:03",
   "created_ms": 1797531550838,
-  "checked_ms": 1797631200000,
+  "checked_ms": 1797634800000,
   "symbol": "ZEC",
   "pair": "ZECUSDT",
   "basket": "futures",
@@ -3178,13 +3184,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 661.3
+  "last_px": 681.0
  },
  {
   "id": "2026-12-17 20:03-MNT-short",
   "report_id": "2026-12-17 20:03",
   "created_ms": 1797531550838,
-  "checked_ms": 1797631200000,
+  "checked_ms": 1797634800000,
   "symbol": "MNT",
   "pair": "HL:MNT",
   "basket": "swing",
@@ -3235,13 +3241,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.19391
+  "last_px": 0.20032
  },
  {
   "id": "2026-12-17 23:58-ETH-short",
   "report_id": "2026-12-17 23:58",
   "created_ms": 1797545313817,
-  "checked_ms": 1797631200000,
+  "checked_ms": 1797634800000,
   "symbol": "ETH",
   "pair": "ETHUSDT",
   "basket": "futures",
@@ -3296,7 +3302,7 @@
     "вход"
    ]
   ],
-  "last_px": 1495.66,
+  "last_px": 1527.25,
   "entry_px": 1517.5,
   "entry_ms": 1797613200000,
   "stop0": 1562.0,
@@ -3374,7 +3380,7 @@
   "id": "2026-12-18 05:17-BNB-short",
   "report_id": "2026-12-18 05:17",
   "created_ms": 1797564657447,
-  "checked_ms": 1797631200000,
+  "checked_ms": 1797634800000,
   "symbol": "BNB",
   "pair": "BNBUSDT",
   "basket": "swing",
@@ -3430,7 +3436,7 @@
     "вход"
    ]
   ],
-  "last_px": 442.2,
+  "last_px": 445.2,
   "entry_px": 441.0,
   "entry_ms": 1797606000000,
   "stop0": 453.0,
