@@ -2500,7 +2500,7 @@
   "id": "2026-12-12 23:58-ONDO-short",
   "report_id": "2026-12-12 23:58",
   "created_ms": 1797113257172,
-  "checked_ms": 1797559200000,
+  "checked_ms": 1797562800000,
   "symbol": "ONDO",
   "pair": "ONDOUSDT",
   "basket": "swing",
@@ -2561,7 +2561,7 @@
     "безубыток: стоп 0.2245 → 0.2165"
    ]
   ],
-  "last_px": 0.2093,
+  "last_px": 0.2083,
   "entry_px": 0.2165,
   "entry_ms": 1797526800000,
   "stop0": 0.2245,
@@ -2978,7 +2978,7 @@
   "id": "2026-12-16 19:01-BTC-short",
   "report_id": "2026-12-16 19:01",
   "created_ms": 1797441575348,
-  "checked_ms": 1797559200000,
+  "checked_ms": 1797562800000,
   "symbol": "BTC",
   "pair": "BTCUSDT",
   "basket": "futures",
@@ -3033,7 +3033,7 @@
     "вход"
    ]
   ],
-  "last_px": 45301.74,
+  "last_px": 44903.16,
   "entry_px": 46100.0,
   "entry_ms": 1797505200000,
   "stop0": 47600.0,
@@ -3118,7 +3118,7 @@
   "id": "2026-12-17 20:03-ZEC-short",
   "report_id": "2026-12-17 20:03",
   "created_ms": 1797531550838,
-  "checked_ms": 1797559200000,
+  "checked_ms": 1797562800000,
   "symbol": "ZEC",
   "pair": "ZECUSDT",
   "basket": "futures",
@@ -3168,13 +3168,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 660.0
+  "last_px": 653.1
  },
  {
   "id": "2026-12-17 20:03-MNT-short",
   "report_id": "2026-12-17 20:03",
   "created_ms": 1797531550838,
-  "checked_ms": 1797559200000,
+  "checked_ms": 1797562800000,
   "symbol": "MNT",
   "pair": "HL:MNT",
   "basket": "swing",
@@ -3225,13 +3225,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.19508
+  "last_px": 0.1943
  },
  {
   "id": "2026-12-17 23:58-ETH-short",
   "report_id": "2026-12-17 23:58",
   "created_ms": 1797545313817,
-  "checked_ms": 1797559200000,
+  "checked_ms": 1797562800000,
   "symbol": "ETH",
   "pair": "ETHUSDT",
   "basket": "futures",
@@ -3281,13 +3281,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 1451.32
+  "last_px": 1437.65
  },
  {
   "id": "2026-12-17 23:58-STX-short",
   "report_id": "2026-12-17 23:58",
   "created_ms": 1797545313817,
-  "checked_ms": 1797559200000,
+  "checked_ms": 1797562800000,
   "symbol": "STX",
   "pair": "STXUSDT",
   "basket": "swing",
@@ -3334,6 +3334,6 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.1802
+  "last_px": 0.1829
  }
 ]
