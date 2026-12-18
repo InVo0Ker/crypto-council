@@ -2500,7 +2500,7 @@
   "id": "2026-12-12 23:58-ONDO-short",
   "report_id": "2026-12-12 23:58",
   "created_ms": 1797113257172,
-  "checked_ms": 1797562800000,
+  "checked_ms": 1797566400000,
   "symbol": "ONDO",
   "pair": "ONDOUSDT",
   "basket": "swing",
@@ -2561,7 +2561,7 @@
     "безубыток: стоп 0.2245 → 0.2165"
    ]
   ],
-  "last_px": 0.2083,
+  "last_px": 0.2069,
   "entry_px": 0.2165,
   "entry_ms": 1797526800000,
   "stop0": 0.2245,
@@ -2978,7 +2978,7 @@
   "id": "2026-12-16 19:01-BTC-short",
   "report_id": "2026-12-16 19:01",
   "created_ms": 1797441575348,
-  "checked_ms": 1797562800000,
+  "checked_ms": 1797566400000,
   "symbol": "BTC",
   "pair": "BTCUSDT",
   "basket": "futures",
@@ -2987,7 +2987,7 @@
    45800.0,
    46400.0
   ],
-  "stop": 47600.0,
+  "stop": 46100.0,
   "targets": [
    42660.0,
    41000.0,
@@ -3031,9 +3031,13 @@
    [
     1797505200000,
     "вход"
+   ],
+   [
+    1797562800000,
+    "безубыток: стоп 47600.0 → 46100"
    ]
   ],
-  "last_px": 44903.16,
+  "last_px": 44464.07,
   "entry_px": 46100.0,
   "entry_ms": 1797505200000,
   "stop0": 47600.0,
@@ -3118,7 +3122,7 @@
   "id": "2026-12-17 20:03-ZEC-short",
   "report_id": "2026-12-17 20:03",
   "created_ms": 1797531550838,
-  "checked_ms": 1797562800000,
+  "checked_ms": 1797566400000,
   "symbol": "ZEC",
   "pair": "ZECUSDT",
   "basket": "futures",
@@ -3146,10 +3150,10 @@
   ],
   "expires_ms": 1797790750838,
   "valid_until_ms": 1797703200000,
-  "when": "Держать выставленные sell-лимитки 693–710 (цена 678, нужен отскок +2,2–4,7%); в рынок не шортить; снять, если входа нет к 19 дек 20:00.",
+  "when": "Держать выставленные sell-лимитки 693–710 (цена 646, нужен отскок +7,3–9,9%); в рынок не шортить; снять, если входа нет к 19 дек 20:00.",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 82,
+  "quality": 84,
   "setup": "trend_pullback",
   "confluence": [
    "FVG 691,4–693,8 + EMA50 4ч 691,6 + VAL 691,2",
@@ -3168,13 +3172,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 653.1
+  "last_px": 646.4
  },
  {
   "id": "2026-12-17 20:03-MNT-short",
   "report_id": "2026-12-17 20:03",
   "created_ms": 1797531550838,
-  "checked_ms": 1797562800000,
+  "checked_ms": 1797566400000,
   "symbol": "MNT",
   "pair": "HL:MNT",
   "basket": "swing",
@@ -3201,10 +3205,10 @@
   ],
   "expires_ms": 1798395550838,
   "valid_until_ms": 1797703200000,
-  "when": "Держать выставленные sell-лимитки 0,2113–0,2160 (цена 0,2068, нужен отскок +2,2–4,5%); в рынок не шортить; снять, если входа нет к 19 дек 20:00.",
+  "when": "Держать выставленные sell-лимитки 0,2113–0,2160 (цена 0,1998, нужен отскок +5,8–8,1%); в рынок не шортить; снять, если входа нет к 19 дек 20:00.",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 89,
+  "quality": 88,
   "setup": "trend_pullback",
   "confluence": [
    "резист 0,2113 (4 касания) = D1 BOS down 0,2115",
@@ -3225,13 +3229,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.1943
+  "last_px": 0.19976
  },
  {
   "id": "2026-12-17 23:58-ETH-short",
   "report_id": "2026-12-17 23:58",
   "created_ms": 1797545313817,
-  "checked_ms": 1797562800000,
+  "checked_ms": 1797566400000,
   "symbol": "ETH",
   "pair": "ETHUSDT",
   "basket": "futures",
@@ -3258,10 +3262,10 @@
   ],
   "expires_ms": 1797804513817,
   "valid_until_ms": 1797703200000,
-  "when": "Сейчас выставить sell-лимитки 1 505–1 530 (цена 1 491, нужен отскок +0,9–2,6%); в рынок не шортить; снять, если входа нет к 19 дек 20:00.",
+  "when": "Держать выставленные sell-лимитки 1 505–1 530 (цена 1 419, нужен отскок +6–7,9%); в рынок не шортить; снять, если входа нет к 19 дек 20:00.",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 81,
+  "quality": 65,
   "setup": "smc_sweep",
   "confluence": [
    "sweep buy-side 1 497,8 с закрытием ниже",
@@ -3281,13 +3285,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 1437.65
+  "last_px": 1419.12
  },
  {
   "id": "2026-12-17 23:58-STX-short",
   "report_id": "2026-12-17 23:58",
   "created_ms": 1797545313817,
-  "checked_ms": 1797562800000,
+  "checked_ms": 1797566400000,
   "symbol": "STX",
   "pair": "STXUSDT",
   "basket": "swing",
@@ -3312,10 +3316,10 @@
   ],
   "expires_ms": 1798409313817,
   "valid_until_ms": 1797703200000,
-  "when": "Сейчас выставить sell-лимитки 0,1855–0,1900 (цена 0,1770, нужен отскок +4,8–7,3%); в рынок не шортить; снять, если входа нет к 19 дек 20:00.",
+  "when": "Держать выставленные sell-лимитки 0,1855–0,1900 (цена 0,1823, нужен отскок +1,8–4,2%); в рынок не шортить; снять, если входа нет к 19 дек 20:00.",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 79,
+  "quality": 78,
   "setup": "trend_pullback",
   "confluence": [
    "Фибо 0.618–0.786 = 0,1809–0,1850",
@@ -3334,6 +3338,62 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.1829
+  "last_px": 0.1823
+ },
+ {
+  "id": "2026-12-18 05:17-BNB-short",
+  "report_id": "2026-12-18 05:17",
+  "created_ms": 1797564657447,
+  "checked_ms": 1797564657447,
+  "symbol": "BNB",
+  "pair": "BNBUSDT",
+  "basket": "swing",
+  "action": "short",
+  "entry": [
+   438.0,
+   444.0
+  ],
+  "stop": 453.0,
+  "targets": [
+   416.5,
+   404.2,
+   389.0
+  ],
+  "rr": 2.04,
+  "confidence": 64,
+  "votes": [
+   "Claude",
+   "Gemini",
+   "Nemotron",
+   "ChatGPT",
+   "Muse",
+   "GPT-OSS"
+  ],
+  "expires_ms": 1798428657447,
+  "valid_until_ms": 1797703200000,
+  "when": "Сейчас выставить sell-лимитки 438–444 (цена 431,2, нужен отскок +1,6–3%); в рынок не шортить; снять, если входа нет к 19 дек 20:00.",
+  "entry_mode": "limit",
+  "trade_type": "swing",
+  "quality": 84,
+  "setup": "trend_pullback",
+  "confluence": [
+   "ADX 1д 50,3 −DI — сильнейший тренд в выборке",
+   "Equal highs 439,9 + fib 0.5–0.618 438,1–443,2",
+   "EMA50 4h 443,4, EMA20 4h 435,6",
+   "Ниже EMA50 1д 543,6 / EMA200 631"
+  ],
+  "votes_against": [
+   "Qwen"
+  ],
+  "votes_authors": [
+   "Claude",
+   "Gemini",
+   "Nemotron"
+  ],
+  "filter_bypass": null,
+  "hold_h": 240,
+  "hold_text": "10 дн",
+  "status": "pending",
+  "events": []
  }
 ]
