@@ -2500,7 +2500,7 @@
   "id": "2026-12-12 23:58-ONDO-short",
   "report_id": "2026-12-12 23:58",
   "created_ms": 1797113257172,
-  "checked_ms": 1797620400000,
+  "checked_ms": 1797624000000,
   "symbol": "ONDO",
   "pair": "ONDOUSDT",
   "basket": "swing",
@@ -2561,7 +2561,7 @@
     "безубыток: стоп 0.2245 → 0.2165"
    ]
   ],
-  "last_px": 0.2151,
+  "last_px": 0.2152,
   "entry_px": 0.2165,
   "entry_ms": 1797526800000,
   "stop0": 0.2245,
@@ -2978,7 +2978,7 @@
   "id": "2026-12-16 19:01-BTC-short",
   "report_id": "2026-12-16 19:01",
   "created_ms": 1797441575348,
-  "checked_ms": 1797620400000,
+  "checked_ms": 1797624000000,
   "symbol": "BTC",
   "pair": "BTCUSDT",
   "basket": "futures",
@@ -3037,7 +3037,7 @@
     "безубыток: стоп 47600.0 → 46100"
    ]
   ],
-  "last_px": 45773.69,
+  "last_px": 45780.0,
   "entry_px": 46100.0,
   "entry_ms": 1797505200000,
   "stop0": 47600.0,
@@ -3122,7 +3122,7 @@
   "id": "2026-12-17 20:03-ZEC-short",
   "report_id": "2026-12-17 20:03",
   "created_ms": 1797531550838,
-  "checked_ms": 1797620400000,
+  "checked_ms": 1797624000000,
   "symbol": "ZEC",
   "pair": "ZECUSDT",
   "basket": "futures",
@@ -3172,13 +3172,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 667.2
+  "last_px": 660.2
  },
  {
   "id": "2026-12-17 20:03-MNT-short",
   "report_id": "2026-12-17 20:03",
   "created_ms": 1797531550838,
-  "checked_ms": 1797620400000,
+  "checked_ms": 1797624000000,
   "symbol": "MNT",
   "pair": "HL:MNT",
   "basket": "swing",
@@ -3229,13 +3229,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.19655
+  "last_px": 0.19742
  },
  {
   "id": "2026-12-17 23:58-ETH-short",
   "report_id": "2026-12-17 23:58",
   "created_ms": 1797545313817,
-  "checked_ms": 1797620400000,
+  "checked_ms": 1797624000000,
   "symbol": "ETH",
   "pair": "ETHUSDT",
   "basket": "futures",
@@ -3290,7 +3290,7 @@
     "вход"
    ]
   ],
-  "last_px": 1500.14,
+  "last_px": 1495.32,
   "entry_px": 1517.5,
   "entry_ms": 1797613200000,
   "stop0": 1562.0,
@@ -3300,7 +3300,7 @@
   "id": "2026-12-17 23:58-STX-short",
   "report_id": "2026-12-17 23:58",
   "created_ms": 1797545313817,
-  "checked_ms": 1797620400000,
+  "checked_ms": 1797624000000,
   "symbol": "STX",
   "pair": "STXUSDT",
   "basket": "swing",
@@ -3345,24 +3345,30 @@
   "filter_bypass": null,
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "active",
+  "status": "stopped",
   "events": [
    [
     1797566400000,
     "вход"
+   ],
+   [
+    1797620400000,
+    "стоп"
    ]
   ],
   "last_px": 0.1931,
   "entry_px": 0.18775,
   "entry_ms": 1797566400000,
   "stop0": 0.1975,
-  "exit_by_ms": 1798430400000
+  "exit_by_ms": 1798430400000,
+  "r": -1.0,
+  "closed_ms": 1797620400000
  },
  {
   "id": "2026-12-18 05:17-BNB-short",
   "report_id": "2026-12-18 05:17",
   "created_ms": 1797564657447,
-  "checked_ms": 1797620400000,
+  "checked_ms": 1797624000000,
   "symbol": "BNB",
   "pair": "BNBUSDT",
   "basket": "swing",
@@ -3418,7 +3424,7 @@
     "вход"
    ]
   ],
-  "last_px": 443.5,
+  "last_px": 443.8,
   "entry_px": 441.0,
   "entry_ms": 1797606000000,
   "stop0": 453.0,
