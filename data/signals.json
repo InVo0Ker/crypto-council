@@ -3541,7 +3541,7 @@
   "id": "2026-12-19 20:03-BCH-short",
   "report_id": "2026-12-19 20:03",
   "created_ms": 1797704066474,
-  "checked_ms": 1797710400000,
+  "checked_ms": 1797714000000,
   "symbol": "BCH",
   "pair": "BCHUSDT",
   "basket": "futures",
@@ -3589,13 +3589,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 181.5
+  "last_px": 181.0
  },
  {
   "id": "2026-12-19 20:03-MNT-short",
   "report_id": "2026-12-19 20:03",
   "created_ms": 1797704066474,
-  "checked_ms": 1797710400000,
+  "checked_ms": 1797714000000,
   "symbol": "MNT",
   "pair": "HL:MNT",
   "basket": "swing",
@@ -3648,6 +3648,6 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.20109
+  "last_px": 0.19938
  }
 ]
