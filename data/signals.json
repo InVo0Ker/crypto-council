@@ -3134,7 +3134,7 @@
   "id": "2026-12-17 20:03-ZEC-short",
   "report_id": "2026-12-17 20:03",
   "created_ms": 1797531550838,
-  "checked_ms": 1797674400000,
+  "checked_ms": 1797678000000,
   "symbol": "ZEC",
   "pair": "ZECUSDT",
   "basket": "futures",
@@ -3184,13 +3184,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 680.5
+  "last_px": 677.7
  },
  {
   "id": "2026-12-17 20:03-MNT-short",
   "report_id": "2026-12-17 20:03",
   "created_ms": 1797531550838,
-  "checked_ms": 1797674400000,
+  "checked_ms": 1797678000000,
   "symbol": "MNT",
   "pair": "HL:MNT",
   "basket": "swing",
@@ -3241,7 +3241,7 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.20477
+  "last_px": 0.20727
  },
  {
   "id": "2026-12-17 23:58-ETH-short",
@@ -3458,7 +3458,7 @@
   "id": "2026-12-18 23:51-SOL-short",
   "report_id": "2026-12-18 23:51",
   "created_ms": 1797631311242,
-  "checked_ms": 1797674400000,
+  "checked_ms": 1797678000000,
   "symbol": "SOL",
   "pair": "SOLUSDT",
   "basket": "futures",
@@ -3515,7 +3515,7 @@
     "вход"
    ]
   ],
-  "last_px": 60.37,
+  "last_px": 60.08,
   "entry_px": 58.75,
   "entry_ms": 1797642000000,
   "stop0": 60.5,
