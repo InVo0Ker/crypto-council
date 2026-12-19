@@ -3594,7 +3594,7 @@
   "id": "2026-12-19 20:03-MNT-short",
   "report_id": "2026-12-19 20:03",
   "created_ms": 1797704066474,
-  "checked_ms": 1797704066474,
+  "checked_ms": 1797706800000,
   "symbol": "MNT",
   "pair": "HL:MNT",
   "basket": "swing",
@@ -3646,6 +3646,7 @@
   "hold_h": 240,
   "hold_text": "10 дн",
   "status": "pending",
-  "events": []
+  "events": [],
+  "last_px": 0.19964
  }
 ]
