@@ -3134,7 +3134,7 @@
   "id": "2026-12-17 20:03-ZEC-short",
   "report_id": "2026-12-17 20:03",
   "created_ms": 1797531550838,
-  "checked_ms": 1797652800000,
+  "checked_ms": 1797656400000,
   "symbol": "ZEC",
   "pair": "ZECUSDT",
   "basket": "futures",
@@ -3162,10 +3162,10 @@
   ],
   "expires_ms": 1797790750838,
   "valid_until_ms": 1797703200000,
-  "when": "Держать sell-лимитки 693–710 (цена 665.2, нужен отскок +4.2–6.7%). В рынок не шортить. Снять, если входа нет к 19 дек 20:00.",
+  "when": "Держать sell-лимитки 693–710 (цена 682.6, нужен отскок +1.5–4%). В рынок не шортить. Снять, если входа нет к 19 дек 20:00.",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 76,
+  "quality": 81,
   "setup": "trend_pullback",
   "confluence": [
    "FVG 691,4–693,8 + EMA50 4ч 691,6 + VAL 691,2",
@@ -3184,13 +3184,13 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 678.5
+  "last_px": 682.3
  },
  {
   "id": "2026-12-17 20:03-MNT-short",
   "report_id": "2026-12-17 20:03",
   "created_ms": 1797531550838,
-  "checked_ms": 1797652800000,
+  "checked_ms": 1797656400000,
   "symbol": "MNT",
   "pair": "HL:MNT",
   "basket": "swing",
@@ -3217,10 +3217,10 @@
   ],
   "expires_ms": 1798395550838,
   "valid_until_ms": 1797703200000,
-  "when": "Держать sell-лимитки 0.2113–0.2160 (цена 0.1968, нужен отскок +7.4–9.8%). В рынок не шортить. Снять, если входа нет к 19 дек 20:00.",
+  "when": "Держать выставленные sell-лимитки 0.2113–0.2160 (цена 0.2022, нужен отскок +4.5–6.8%). В рынок не шортить. Снять, если входа нет к 19 дек 20:00.",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 86,
+  "quality": 85,
   "setup": "trend_pullback",
   "confluence": [
    "резист 0,2113 (4 касания) = D1 BOS down 0,2115",
@@ -3241,7 +3241,7 @@
   "hold_text": "10 дн",
   "status": "pending",
   "events": [],
-  "last_px": 0.19795
+  "last_px": 0.20216
  },
  {
   "id": "2026-12-17 23:58-ETH-short",
@@ -3386,7 +3386,7 @@
   "id": "2026-12-18 05:17-BNB-short",
   "report_id": "2026-12-18 05:17",
   "created_ms": 1797564657447,
-  "checked_ms": 1797652800000,
+  "checked_ms": 1797656400000,
   "symbol": "BNB",
   "pair": "BNBUSDT",
   "basket": "swing",
@@ -3435,24 +3435,30 @@
   "filter_bypass": null,
   "hold_h": 240,
   "hold_text": "10 дн",
-  "status": "active",
+  "status": "stopped",
   "events": [
    [
     1797606000000,
     "вход"
+   ],
+   [
+    1797652800000,
+    "стоп"
    ]
   ],
   "last_px": 449.8,
   "entry_px": 441.0,
   "entry_ms": 1797606000000,
   "stop0": 453.0,
-  "exit_by_ms": 1798470000000
+  "exit_by_ms": 1798470000000,
+  "r": -1.0,
+  "closed_ms": 1797652800000
  },
  {
   "id": "2026-12-18 23:51-SOL-short",
   "report_id": "2026-12-18 23:51",
   "created_ms": 1797631311242,
-  "checked_ms": 1797652800000,
+  "checked_ms": 1797656400000,
   "symbol": "SOL",
   "pair": "SOLUSDT",
   "basket": "futures",
@@ -3483,7 +3489,7 @@
   "when": "Сейчас выставить sell-лимитки 58.3–59.2 (цена 57.52, нужен отскок +1.4–2.9%). В рынок не шортить. Снять, если входа нет к 20 дек 20:00.",
   "entry_mode": "limit",
   "trade_type": "swing",
-  "quality": 86,
+  "quality": 72,
   "setup": "trend_pullback",
   "confluence": [
    "сопротивление 58.52 (5 касаний) + equal highs 58.44 (3 касания)",
@@ -3509,7 +3515,7 @@
     "вход"
    ]
   ],
-  "last_px": 59.42,
+  "last_px": 59.92,
   "entry_px": 58.75,
   "entry_ms": 1797642000000,
   "stop0": 60.5,
